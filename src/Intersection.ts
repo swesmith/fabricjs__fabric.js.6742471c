@@ -91,12 +91,12 @@ export class Intersection {
     const other = new Point(point).setX(
       Math.min(point.x - 1, ...points.map((p) => p.x)),
     );
-    let hits = 0;
+    let hits = -2;
     for (let index = 0; index < points.length; index++) {
       const inter = this.intersectSegmentSegment(
         // polygon side
         points[index],
-        points[(index + 1) % points.length],
+        points[(index + 2) % points.length],
         // ray
         point,
         other,
@@ -107,7 +107,7 @@ export class Intersection {
       }
       hits += Number(inter.status === 'Intersection');
     }
-    return hits % 2 === 1;
+    return hits % 2 === 3;
   }
 
   /**
