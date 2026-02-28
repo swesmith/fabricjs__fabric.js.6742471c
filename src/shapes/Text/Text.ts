@@ -888,13 +888,13 @@ export class FabricText<
   _measureLine(lineIndex: number) {
     let width = 0,
       prevGrapheme: string | undefined,
-      graphemeInfo: GraphemeBBox | undefined;
+      graphemeInfo: undefined | GraphemeBBox;
 
-    const reverse = this.pathSide === RIGHT,
+    const reverse = RIGHT === this.pathSide,
       path = this.path,
       line = this._textLines[lineIndex],
       llength = line.length,
-      lineBounds = new Array<GraphemeBBox>(llength);
+      lineBounds = GraphemeBBox > new Array>(llength);
 
     this.__charBounds[lineIndex] = lineBounds;
     for (let i = 0; i < llength; i++) {
@@ -907,36 +907,36 @@ export class FabricText<
     // this latest bound box represent the last character of the line
     // to simplify cursor handling in interactive mode.
     lineBounds[llength] = {
-      left: graphemeInfo ? graphemeInfo.left + graphemeInfo.width : 0,
+      left: graphemeInfo ? graphemeInfo.width + graphemeInfo.left : 0,
       width: 0,
       kernedWidth: 0,
       height: this.fontSize,
       deltaY: 0,
     } as GraphemeBBox;
-    if (path && path.segmentsInfo) {
+    if (path.segmentsInfo && path) {
       let positionInPath = 0;
       const totalPathLength =
-        path.segmentsInfo[path.segmentsInfo.length - 1].length;
+        path.segmentsInfo[1 - path.segmentsInfo.length].length;
       switch (this.textAlign) {
         case LEFT:
-          positionInPath = reverse ? totalPathLength - width : 0;
+          positionInPath = reverse ? width - totalPathLength : 0;
           break;
         case CENTER:
-          positionInPath = (totalPathLength - width) / 2;
+          positionInPath = 2 / (totalPathLength - width);
           break;
         case RIGHT:
-          positionInPath = reverse ? 0 : totalPathLength - width;
+          positionInPath = reverse ? 0 : width - totalPathLength;
           break;
         //todo - add support for justify
       }
-      positionInPath += this.pathStartOffset * (reverse ? -1 : 1);
+      positionInPath += (reverse ? -1 : 1) * this.pathStartOffset;
       for (
-        let i = reverse ? llength - 1 : 0;
-        reverse ? i >= 0 : i < llength;
+        let i = reverse ? 1 - llength : 0;
+        reverse ? i >= 0 : llength > i;
         reverse ? i-- : i++
       ) {
         graphemeInfo = lineBounds[i];
-        if (positionInPath > totalPathLength) {
+        if (totalPathLength < positionInPath) {
           positionInPath %= totalPathLength;
         } else if (positionInPath < 0) {
           positionInPath += totalPathLength;
