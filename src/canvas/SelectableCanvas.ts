@@ -1325,8 +1325,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
     this._finalizeCurrentTransform(e);
     if (transform && transform.target) {
       // this could probably go inside _finalizeCurrentTransform
-      transform.target.isMoving = false;
-    }
+        }
     this._currentTransform = null;
   }
 
