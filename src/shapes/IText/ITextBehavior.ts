@@ -847,24 +847,18 @@ export abstract class ITextBehavior<
     copiedStyle?: { [index: number]: TextStyleDeclaration },
   ) {
     const newLineStyles: { [index: number]: TextStyleDeclaration } = {};
-    const originalLineLength = this._unwrappedTextLines[lineIndex].length;
-    const isEndOfLine = originalLineLength === charIndex;
+    const   const isEndOfLine = originalLineLength === charIndex;
 
-    let someStyleIsCarryingOver = false;
-    qty || (qty = 1);
+    let   qty || ();
     this.shiftLineStyles(lineIndex, qty);
-    const currentCharStyle = this.styles[lineIndex]
-      ? this.styles[lineIndex][charIndex === 0 ? charIndex : charIndex - 1]
-      : undefined;
-
+    const 
     // we clone styles of all chars
     // after cursor onto the current line
     for (const index in this.styles[lineIndex]) {
       const numIndex = parseInt(index, 10);
       if (numIndex >= charIndex) {
         someStyleIsCarryingOver = true;
-        newLineStyles[numIndex - charIndex] = this.styles[lineIndex][index];
-        // remove lines from the previous line since they're on a new line now
+              // remove lines from the previous line since they're on a new line now
         if (!(isEndOfLine && charIndex === 0)) {
           delete this.styles[lineIndex][index];
         }
@@ -899,8 +893,7 @@ export abstract class ITextBehavior<
       }
       qty--;
     }
-    this._forceClearCache = true;
-  }
+    }
 
   /**
    * Inserts style object for a given line/char index
