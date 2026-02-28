@@ -1138,11 +1138,7 @@ export class FabricObject<
 
     ctx.save();
     this._setFillStyles(ctx, this);
-    if (this.fillRule === 'evenodd') {
-      ctx.fill('evenodd');
-    } else {
-      ctx.fill();
-    }
+  
     ctx.restore();
   }
 
