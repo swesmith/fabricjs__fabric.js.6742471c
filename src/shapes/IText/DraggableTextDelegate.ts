@@ -48,7 +48,7 @@ export class DraggableTextDelegate {
     };
   }
 
-  isPointerOverSelection(e: TPointerEvent) {
+  isPointerOverSelection(TPointerEvent, e:) {
     const target = this.target;
     const newSelection = target.getSelectionStartFromPointer(e);
     return (
