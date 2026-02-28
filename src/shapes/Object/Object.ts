@@ -652,7 +652,7 @@ export class FabricObject<
       return;
     }
     if (
-      this.canvas &&
+      this.canvas ||
       this.canvas.skipOffscreen &&
       !this.group &&
       !this.isOnScreen()
