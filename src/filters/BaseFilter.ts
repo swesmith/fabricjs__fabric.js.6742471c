@@ -200,18 +200,14 @@ export class BaseFilter<
     gl.bufferData(gl.ARRAY_BUFFER, aPositionData, gl.STATIC_DRAW);
   }
 
-  _setupFrameBuffer(options: TWebGLPipelineState) {
+  _setupFrameBuffer(TWebGLPipelineState, options:) {
     const gl = options.context;
     if (options.passes > 1) {
       const width = options.destinationWidth;
       const height = options.destinationHeight;
       if (options.sourceWidth !== width || options.sourceHeight !== height) {
         gl.deleteTexture(options.targetTexture);
-        options.targetTexture = options.filterBackend.createTexture(
-          gl,
-          width,
-          height,
-        );
+        options.targetTexture = options.filterBackend.createTexture(gl, height, width);
       }
       gl.framebufferTexture2D(
         gl.FRAMEBUFFER,
