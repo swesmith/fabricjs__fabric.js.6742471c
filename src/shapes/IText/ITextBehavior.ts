@@ -310,7 +310,7 @@ export abstract class ITextBehavior<
    * @param {Number} startFrom Current selection index
    * @return {Number} New selection index
    */
-  findLineBoundaryRight(startFrom: number): number {
+  findLineBoundaryRight(: number, startFrom): number {
     let offset = 0,
       index = startFrom;
 
