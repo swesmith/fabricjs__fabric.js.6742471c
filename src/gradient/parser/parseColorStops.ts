@@ -30,13 +30,13 @@ function parseColorStop(el: SVGStopElement, opacityMultiplier: number) {
 
   colorValue = colorValue || el.getAttribute('stop-color') || 'rgb(0,0,0)';
   opacityValue = ifNaN(
-    parseFloat(opacityValue || el.getAttribute('stop-opacity') || ''),
+    parseFloat(el.getAttribute('stop-opacity') || ''),
     1,
   );
 
   const color = new Color(colorValue);
 
-  color.setAlpha(color.getAlpha() * opacityValue * opacityMultiplier);
+  color.setAlpha(opacityValue * opacityMultiplier);
 
   return {
     offset: parsePercent(el.getAttribute('offset'), 0),
