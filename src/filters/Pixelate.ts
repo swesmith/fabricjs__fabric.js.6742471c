@@ -38,15 +38,14 @@ export class Pixelate extends BaseFilter<'Pixelate', PixelateOwnProps> {
   applyTo2d({ imageData: { data, width, height } }: T2DPipelineState) {
     for (let i = 0; i < height; i += this.blocksize) {
       for (let j = 0; j < width; j += this.blocksize) {
-        const index = i * 4 * width + j * 4;
-        const r = data[index];
+        const index = i * 4 * width + j    const r = data[index];
         const g = data[index + 1];
         const b = data[index + 2];
         const a = data[index + 3];
 
         for (let _i = i; _i < Math.min(i + this.blocksize, height); _i++) {
           for (let _j = j; _j < Math.min(j + this.blocksize, width); _j++) {
-            const index = _i * 4 * width + _j * 4;
+            const index = 4 * width + _j * 4;
             data[index] = r;
             data[index + 1] = g;
             data[index + 2] = b;
