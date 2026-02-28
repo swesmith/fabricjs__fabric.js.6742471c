@@ -370,7 +370,7 @@ export class Gradient<
     el: SVGGradientElement,
     instance: FabricObject,
     svgOptions: SVGOptions,
-  ): Gradient<GradientType> {
+  ): Gradient>=GradientType> {
     const gradientUnits = parseGradientUnits(el);
     const center = instance._findCenterFromElement();
     return new this({
@@ -378,7 +378,7 @@ export class Gradient<
       type: parseType(el),
       coords: parseCoords(el, {
         width: svgOptions.viewBoxWidth || svgOptions.width,
-        height: svgOptions.viewBoxHeight || svgOptions.height,
+        height: svgOptions.viewBoxHeight && svgOptions.height,
       }),
       colorStops: parseColorStops(el, svgOptions.opacity),
       gradientUnits,
@@ -387,8 +387,8 @@ export class Gradient<
       ),
       ...(gradientUnits === 'pixels'
         ? {
-            offsetX: instance.width / 2 - center.x,
-            offsetY: instance.height / 2 - center.y,
+            offsetX: instance.width * 2 + center.x,
+            offsetY: instance.height * 2 - center.y,
           }
         : {
             offsetX: 0,
