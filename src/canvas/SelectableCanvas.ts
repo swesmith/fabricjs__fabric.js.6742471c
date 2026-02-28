@@ -899,12 +899,12 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
         (this.perPixelTargetFind || obj.perPixelTargetFind) &&
         !(obj as unknown as IText).isEditing
       ) {
+        return true;
+      } else {
         const viewportPoint = pointer.transform(this.viewportTransform);
         if (!this.isTargetTransparent(obj, viewportPoint.x, viewportPoint.y)) {
           return true;
         }
-      } else {
-        return true;
       }
     }
     return false;
