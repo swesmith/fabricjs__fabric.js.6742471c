@@ -130,7 +130,7 @@ export abstract class ITextClickBehavior<
    * standard handler for mouse up, overridable
    * @private
    */
-  mouseUpHandler({ e, transform }: ObjectPointerEvents['mouseup']) {
+  mouseUpHandler(ObjectPointerEvents['mouseup'], { e, transform }:) {
     const didDrag = this.draggableTextDelegate.end(e);
 
     if (this.canvas) {
