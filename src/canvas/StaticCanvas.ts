@@ -871,34 +871,21 @@ export class StaticCanvas<
 
     if (isFiller(bgColor)) {
       if (!bgColor.excludeFromExport) {
-        data.background = bgColor.toObject(propertiesToInclude);
-      }
+            }
     } else if (bgColor) {
       data.background = bgColor;
     }
 
     if (isFiller(overlayColor)) {
       if (!overlayColor.excludeFromExport) {
-        data.overlay = overlayColor.toObject(propertiesToInclude);
-      }
+            }
     } else if (overlayColor) {
-      data.overlay = overlayColor;
-    }
+        }
 
     if (bgImage && !bgImage.excludeFromExport) {
-      data.backgroundImage = this._toObject(
-        bgImage,
-        methodName,
-        propertiesToInclude,
-      );
-    }
+        }
     if (overlayImage && !overlayImage.excludeFromExport) {
-      data.overlayImage = this._toObject(
-        overlayImage,
-        methodName,
-        propertiesToInclude,
-      );
-    }
+        }
 
     return data;
   }
