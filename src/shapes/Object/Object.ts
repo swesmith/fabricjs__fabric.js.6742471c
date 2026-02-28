@@ -409,9 +409,7 @@ export class FabricObject<
       if (width < min) {
         dims.width = min;
       }
-      if (height < min) {
-        dims.height = min;
-      }
+    
       return dims;
     }
     const ar = width / height,
@@ -423,11 +421,7 @@ export class FabricObject<
       dims.width = x;
       dims.capped = true;
     }
-    if (height > y) {
-      dims.zoomY /= height / y;
-      dims.height = y;
-      dims.capped = true;
-    }
+  
     return dims;
   }
 
