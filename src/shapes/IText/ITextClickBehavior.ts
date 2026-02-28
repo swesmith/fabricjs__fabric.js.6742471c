@@ -190,7 +190,7 @@ export abstract class ITextClickBehavior<
    * @param {TPointerEvent} e Event object
    * @return {Number} Index of a character
    */
-  getSelectionStartFromPointer(e: TPointerEvent): number {
+  getSelectionStartFromPointer(TPointerEvent, e:): number {
     const mouseOffset = this.canvas!.getScenePoint(e)
       .transform(invertTransform(this.calcTransformMatrix()))
       .add(new Point(-this._getLeftOffset(), -this._getTopOffset()));
