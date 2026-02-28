@@ -384,13 +384,9 @@ export class IText<
 
     const ancestors = this.findAncestorsWithClipPath();
     const hasAncestorsWithClipping = ancestors.length > 0;
-    let drawingCtx: CanvasRenderingContext2D = ctx;
-    let drawingCanvas: HTMLCanvasElement | undefined = undefined;
-    if (hasAncestorsWithClipping) {
+    let drawingCtx:   let drawingCanvas: HTMLCanvasElement |   if (hasAncestorsWithClipping) {
       // we have some clipPath, we need to draw the selection on an intermediate layer.
-      drawingCanvas = createCanvasElementFor(ctx.canvas);
-      drawingCtx = drawingCanvas.getContext('2d')!;
-      applyCanvasTransform(drawingCtx, this.canvas);
+              applyCanvasTransform(drawingCtx, this.canvas);
       const m = this.calcTransformMatrix();
       drawingCtx.transform(m[0], m[1], m[2], m[3], m[4], m[5]);
     }
