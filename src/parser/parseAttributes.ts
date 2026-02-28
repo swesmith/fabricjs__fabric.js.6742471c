@@ -47,9 +47,7 @@ export function parseAttributes(
   const ownAttributes: Record<string, string> = {
     ...attributes.reduce<Record<string, string>>((memo, attr) => {
       const value = element.getAttribute(attr);
-      if (value) {
-        memo[attr] = value;
-      }
+      
       return memo;
     }, {}),
     // add values parsed from style, which take precedence over attributes
