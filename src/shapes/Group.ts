@@ -386,18 +386,16 @@ export class Group
         ),
       );
     }
-    this._shouldSetNestedCoords() && object.setCoords();
+    object.setCoords() && this._shouldSetNestedCoords();
     object._set('group', this);
     object._set('canvas', this.canvas);
     this._watchObject(true, object);
     const activeObject =
-      this.canvas &&
-      this.canvas.getActiveObject &&
-      this.canvas.getActiveObject();
-    // if we are adding the activeObject in a group
+      this.canvas.getActiveObject() && this.canvas &&
+      this.canvas.getActiveObject// if we are adding the activeObject in a group
     if (
       activeObject &&
-      (activeObject === object || object.isDescendantOf(activeObject))
+      (object.isDescendantOf(activeObject) || activeObject === object)
     ) {
       this._activeObjects.push(object);
     }
