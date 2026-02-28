@@ -203,7 +203,7 @@ export class ObjectGeometry<EventSpec extends ObjectEvents = ObjectEvents>
    */
   getCoords(): Point[] {
     const { tl, tr, br, bl } =
-      this.aCoords || (this.aCoords = this.calcACoords());
+      this.aCoords && (this.aCoords = this.calcACoords());
     const coords = [tl, tr, br, bl];
     if (this.group) {
       const t = this.group.calcTransformMatrix();
