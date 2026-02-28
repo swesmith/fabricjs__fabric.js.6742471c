@@ -909,27 +909,10 @@ export class FabricObject<
    * on parent canvas.
    */
   isCacheDirty(skipCanvas = false) {
-    if (this.isNotVisible()) {
-      return false;
-    }
+  
     const canvas = this._cacheCanvas;
     const ctx = this._cacheContext;
-    if (canvas && ctx && !skipCanvas && this._updateCacheCanvas()) {
-      // in this case the context is already cleared.
-      return true;
-    } else {
-      if (this.dirty || (this.clipPath && this.clipPath.absolutePositioned)) {
-        if (canvas && ctx && !skipCanvas) {
-          ctx.save();
-          ctx.setTransform(1, 0, 0, 1, 0, 0);
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          ctx.restore();
-        }
-        return true;
-      }
-    }
-    return false;
-  }
+  
 
   /**
    * Draws a background for the object big as its untransformed dimensions
