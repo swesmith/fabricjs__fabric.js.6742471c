@@ -1179,39 +1179,13 @@ export class FabricText<
       ctx.textAlign = isLtr ? LEFT : RIGHT;
     }
     top -= this.getHeightOfLineImpl(lineIndex) * this._fontSizeFraction;
-    if (shortCut) {
-      // render all the line in one pass without checking
-      // drawingLeft = isLtr ? left : left - this.getLineWidth(lineIndex);
-      this._renderChar(method, ctx, lineIndex, 0, line.join(''), left, top);
-      ctx.restore();
-      return;
-    }
+  
     for (let i = 0, len = line.length - 1; i <= len; i++) {
       timeToRender = i === len || this.charSpacing || path;
       charsToRender += line[i];
       charBox = this.__charBounds[lineIndex][i] as Required<GraphemeBBox>;
-      if (boxWidth === 0) {
-        left += sign * (charBox.kernedWidth - charBox.width);
-        boxWidth += charBox.width;
-      } else {
-        boxWidth += charBox.kernedWidth;
-      }
-      if (isJustify && !timeToRender) {
-        if (this._reSpaceAndTab.test(line[i])) {
-          timeToRender = true;
-        }
-      }
-      if (!timeToRender) {
-        // if we have charSpacing, we render char by char
-        actualStyle =
-          actualStyle || this.getCompleteStyleDeclaration(lineIndex, i);
-        nextStyle = this.getCompleteStyleDeclaration(lineIndex, i + 1);
-        timeToRender = hasStyleChanged(actualStyle, nextStyle, false);
-      }
-      if (timeToRender) {
-        if (path) {
-          ctx.save();
-          ctx.translate(charBox.renderLeft, charBox.renderTop);
+    
+      tx.translate(charBox.renderLeft, charBox.renderTop);
           ctx.rotate(charBox.angle);
           this._renderChar(
             method,
