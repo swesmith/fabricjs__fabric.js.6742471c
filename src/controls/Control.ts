@@ -392,9 +392,7 @@ export class Control {
       opName = transparent ? STROKE : FILL,
       strokeColor = cornerStrokeColor || fabricObject.cornerStrokeColor,
       stroke = !transparent && !!strokeColor;
-    ctx.fillStyle = cornerColor || fabricObject.cornerColor || '';
-    ctx.strokeStyle = strokeColor || '';
-    ctx.translate(left, top);
+        ctx.translate(left, top);
     //  angle is relative to canvas plane
     ctx.rotate(degreesToRadians(fabricObject.getTotalAngle()));
     return {
