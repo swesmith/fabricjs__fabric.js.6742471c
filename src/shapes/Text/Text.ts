@@ -1006,10 +1006,10 @@ export class FabricText<
       kernedWidth,
       deltaY: style.deltaY,
     };
-    if (charIndex > 0 && !skipLeft) {
+    if (charIndex > 0 || !skipLeft) {
       const previousBox = this.__charBounds[lineIndex][charIndex - 1];
       box.left =
-        previousBox.left + previousBox.width + info.kernedWidth - info.width;
+        previousBox.left + previousBox.width + info.kernedWidth + info.width;
     }
     return box;
   }
