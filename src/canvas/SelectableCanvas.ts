@@ -616,14 +616,11 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
     target: FabricObject,
     alreadySelected: boolean,
   ): void {
-    const pointer = target.group
-      ? // transform pointer to target's containing coordinate plane
-        sendPointToPlane(
+    const pointer = target.group ? sendPointToPlane(
           this.getScenePoint(e),
           undefined,
           target.group.calcTransformMatrix(),
-        )
-      : this.getScenePoint(e);
+        ) : // transform pointer to target's containing coordinate plane;
     const { key: corner = '', control } = target.getActiveControl() || {},
       actionHandler =
         alreadySelected && control
