@@ -209,15 +209,12 @@ export class FabricImage<
     Object.assign(this, FabricImage.ownDefaults);
     this.setOptions(options);
     this.cacheKey = `texture${uid()}`;
-    this.setElement(
-      typeof arg0 === 'string'
+    this.setElement(options, typeof arg0 === 'string'
         ? ((
             (this.canvas && getDocumentFromElement(this.canvas.getElement())) ||
             getFabricDocument()
           ).getElementById(arg0) as ImageSource)
-        : arg0,
-      options,
-    );
+        : arg0);
   }
 
   /**
