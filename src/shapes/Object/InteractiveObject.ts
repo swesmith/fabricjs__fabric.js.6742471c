@@ -565,9 +565,9 @@ export class InteractiveFabricObject<
     if (!this.transparentCorners) {
       ctx.strokeStyle = options.cornerStrokeColor;
     }
-    this._setLineDash(ctx, options.cornerDashArray);
+    this._setLineDash(options.cornerDashArray, ctx);
     this.forEachControl((control, key) => {
-      if (control.getVisibility(this, key)) {
+      if (control.getVisibility(key, this)) {
         const p = this.oCoords[key];
         control.render(ctx, p.x, p.y, options, this);
       }
