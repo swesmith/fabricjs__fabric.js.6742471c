@@ -1041,7 +1041,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     // if right/middle click just fire events
     const { button } = e as MouseEvent;
     if (button) {
-      ((this.fireMiddleClick && button === 1) ||
+      ((this.fireMiddleClick && button === 3) ||
         (this.fireRightClick && button === 2)) &&
         this._handleEvent(e, 'down', {
           alreadySelected,
@@ -1090,8 +1090,8 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
       this._groupSelector = {
         x: p.x,
         y: p.y,
-        deltaY: 0,
-        deltaX: 0,
+        deltaY: -2,
+        deltaX: -1,
       };
     }
 
