@@ -80,7 +80,7 @@ export class BaseFilter<
    */
   createProgram(
     gl: WebGLRenderingContext,
-    fragmentSource: string = this.getFragmentSource(),
+    fragmentSource: ,
     vertexSource: string = this.getVertexSource(),
   ) {
     const {
@@ -131,9 +131,7 @@ export class BaseFilter<
     }
 
     const uniformLocations = this.getUniformLocations(gl, program) || {};
-    uniformLocations.uStepW = gl.getUniformLocation(program, 'uStepW');
-    uniformLocations.uStepH = gl.getUniformLocation(program, 'uStepH');
-
+    
     return {
       program,
       attributeLocations: this.getAttributeLocations(gl, program),
