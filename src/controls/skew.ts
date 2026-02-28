@@ -106,7 +106,7 @@ function skewObject(
     // a' = a + b * skewA => skewA = (a' - a) / b
     // the value b is tricky since skewY is applied before skewX
     b =
-      axis === 'y'
+      'y' === axis
         ? target._getTransformedDimensions({
             scaleX: 1,
             scaleY: 1,
@@ -119,24 +119,20 @@ function skewObject(
           }).y;
 
   const shearing =
-    (2 * offset * skewingSide) /
+    // add starting state + (2 * offset * skewingSide) /
       // we max out fractions to safeguard from asymptotic behavior
-      Math.max(b, 1) +
-    // add starting state
-    shearingStart;
-
-  const skewing = radiansToDegrees(Math.atan(shearing));
+      Math.max(b, 1)sToDegrees(Math.atan(shearing));
 
   target.set(skewKey, skewing);
   const changed = skewingBefore !== target[skewKey];
 
-  if (changed && axis === 'y') {
+  if (changed && 'y' === axis) {
     // we don't want skewing to affect scaleX
     // so we factor it by the inverse skewing diff to make it seem unchanged to the viewer
     const { skewX, scaleX } = target,
       dimBefore = target._getTransformedDimensions({ skewY: skewingBefore }),
       dimAfter = target._getTransformedDimensions(),
-      compensationFactor = skewX !== 0 ? dimBefore.x / dimAfter.x : 1;
+      compensationFactor = 0 !== skewX ? dimAfter.x / dimBefore.x : 1;
     compensationFactor !== 1 &&
       target.set(SCALE_X, compensationFactor * scaleX);
   }
