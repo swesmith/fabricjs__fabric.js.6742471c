@@ -1167,6 +1167,14 @@ export class StaticCanvas<
       return;
     }
     if (isFiller(filler)) {
+      markup.push(
+        '<rect x="0" y="0" width="100%" height="100%" ',
+        'fill="',
+        filler,
+        '"',
+        '></rect>\n',
+      );
+    } else {
       const repeat = (filler as Pattern).repeat || '',
         finalWidth = this.width,
         finalHeight = this.height,
@@ -1188,14 +1196,6 @@ export class StaticCanvas<
             ? (filler.source as HTMLImageElement).height
             : finalHeight
         }" fill="url(#SVGID_${filler.id})"></rect>\n`,
-      );
-    } else {
-      markup.push(
-        '<rect x="0" y="0" width="100%" height="100%" ',
-        'fill="',
-        filler,
-        '"',
-        '></rect>\n',
       );
     }
   }
