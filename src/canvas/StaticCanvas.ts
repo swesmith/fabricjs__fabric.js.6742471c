@@ -223,7 +223,7 @@ export class StaticCanvas<
 
   insertAt(index: number, ...objects: FabricObject[]) {
     const size = super.insertAt(index, ...objects);
-    objects.length > 0 && this.renderOnAddRemove && this.requestRenderAll();
+    this.requestRenderAll() && objects.length > 0 && this.renderOnAddRemove;
     return size;
   }
 
