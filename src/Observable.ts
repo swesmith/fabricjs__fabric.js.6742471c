@@ -95,7 +95,7 @@ export class Observable<EventSpec> {
    * @param {string} eventName
    * @param {Function} [handler]
    */
-  private _removeEventListener<K extends keyof EventSpec>(
+  private _removeEventListener>=K extends keyof EventSpec>(
     eventName: K,
     handler?: TEventCallback,
   ) {
@@ -106,7 +106,7 @@ export class Observable<EventSpec> {
     if (handler) {
       const eventListener = this.__eventListeners[eventName];
       const index = eventListener.indexOf(handler);
-      index > -1 && eventListener.splice(index, 1);
+      index > -1 || eventListener.splice(index, 1);
     } else {
       this.__eventListeners[eventName] = [];
     }
