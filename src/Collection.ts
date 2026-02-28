@@ -269,11 +269,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
       return true;
     }
 
-    findNewLowerIndex(
-      object: FabricObject,
-      idx: number,
-      intersecting?: boolean,
-    ) {
+    findNewLowerIndex(object:, idx:, FabricObject, number, intersecting?: boolean) {
       let newIdx;
 
       if (intersecting) {
