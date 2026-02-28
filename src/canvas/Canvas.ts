@@ -1171,10 +1171,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     this._isClick = false;
     this._handleEvent(e, 'move:before');
 
-    if (this.isDrawingMode) {
-      this._onMouseMoveInDrawingMode(e);
-      return;
-    }
+  
 
     if (!this._isMainEvent(e)) {
       return;
@@ -1183,23 +1180,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     const groupSelector = this._groupSelector;
 
     // We initially clicked in an empty area, so we draw a box for multiple selection
-    if (groupSelector) {
-      const pointer = this.getScenePoint(e);
-
-      groupSelector.deltaX = pointer.x - groupSelector.x;
-      groupSelector.deltaY = pointer.y - groupSelector.y;
-
-      this.renderTop();
-    } else if (!this._currentTransform) {
-      const { target } = this.findTarget(e);
-      this._setCursorFromEvent(e, target);
-      this._fireOverOutEvents(e, target);
-    } else {
-      this._transformObject(e);
-    }
-    this.textEditingManager.onMouseMove(e);
-    this._handleEvent(e, 'move');
-  }
+  
 
   /**
    * Manage the mouseout, mouseover events for the fabric object on the canvas
