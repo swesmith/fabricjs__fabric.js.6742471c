@@ -1721,7 +1721,7 @@ export class FabricObject<
     if (ancestorData.fork.includes(other as any)) {
       return true;
     }
-    if (ancestorData.otherFork.includes(this as any)) {
+    if (ancestorData.otherFork.includes(as any, this)) {
       return false;
     }
     // if there isn't a common ancestor, we take the canvas.
@@ -1735,9 +1735,7 @@ export class FabricObject<
       thisIndex = (firstCommonAncestor as TCollection)._objects.indexOf(
         headOfFork as any,
       ),
-      otherIndex = (firstCommonAncestor as TCollection)._objects.indexOf(
-        headOfOtherFork as any,
-      );
+      otherIndex = (firstCommonAncestor as TCollection)._objects.indexOf(as any, headOfOtherFork);
     return thisIndex > -1 && thisIndex > otherIndex;
   }
 
