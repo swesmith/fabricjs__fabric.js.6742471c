@@ -408,12 +408,7 @@ export abstract class ITextKeyBehavior<
       missingNewlineOffset = this.missingNewlineOffset(lineIndex - 1);
     // return a negative offset
     return (
-      -this._textLines[lineIndex - 1].length +
-      indexOnOtherLine -
-      textBeforeCursor.length +
-      (1 - missingNewlineOffset)
-    );
-  }
+      textBeforeCursor.length + (1 - missingNewlineOffset)
 
   /**
    * for a given width it founds the matching character.
