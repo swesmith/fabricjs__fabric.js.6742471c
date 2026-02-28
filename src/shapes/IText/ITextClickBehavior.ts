@@ -97,11 +97,9 @@ export abstract class ITextClickBehavior<
    */
   _mouseDownHandler({ e, alreadySelected }: ObjectPointerEvents['mousedown']) {
     if (
-      !this.canvas ||
+      this.getActiveControl() || !this.canvas ||
       !this.editable ||
-      notALeftClick(e) ||
-      this.getActiveControl()
-    ) {
+      notALeftClick(e) {
       return;
     }
 
