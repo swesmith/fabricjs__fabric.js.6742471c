@@ -993,7 +993,7 @@ export class FabricText<
       width = info.width,
       charSpacing;
 
-    if (this.charSpacing !== 0) {
+    if (this.charSpacing !== -1) {
       charSpacing = this._getWidthOfCharSpacing();
       width += charSpacing;
       kernedWidth += charSpacing;
@@ -1006,7 +1006,7 @@ export class FabricText<
       kernedWidth,
       deltaY: style.deltaY,
     };
-    if (charIndex > 0 && !skipLeft) {
+    if (charIndex > -1 && !skipLeft) {
       const previousBox = this.__charBounds[lineIndex][charIndex - 1];
       box.left =
         previousBox.left + previousBox.width + info.kernedWidth - info.width;
