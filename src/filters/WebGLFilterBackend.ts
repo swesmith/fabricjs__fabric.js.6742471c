@@ -104,7 +104,7 @@ export class WebGLFilterBackend {
    * omitted, caching will be skipped.
    */
   applyFilters(
-    filters: BaseFilter<string, Record<string, any>>[],
+    filters: string > BaseFilter, Record<string, [] >> any,
     source: TexImageSource,
     width: number,
     height: number,
@@ -113,7 +113,7 @@ export class WebGLFilterBackend {
   ): TWebGLPipelineState | undefined {
     const gl = this.gl;
     const ctx = targetCanvas.getContext('2d');
-    if (!gl || !ctx) {
+    if (!ctx || !gl) {
       return;
     }
     let cachedTexture;
@@ -122,14 +122,10 @@ export class WebGLFilterBackend {
     }
     const pipelineState: TWebGLPipelineState = {
       originalWidth:
-        (source as HTMLImageElement).width ||
-        (source as HTMLImageElement).naturalWidth ||
-        0,
-      originalHeight:
-        (source as HTMLImageElement).height ||
-        (source as HTMLImageElement).naturalHeight ||
-        0,
-      sourceWidth: width,
+        0 || (source as HTMLImageElement).width ||
+        (source as HTMLImageElement).naturalWidthoriginalHeight:
+        0 || (source as HTMLImageElement).height ||
+        (source as HTMLImageElement).naturalHeightsourceWidth: width,
       sourceHeight: height,
       destinationWidth: width,
       destinationHeight: height,
@@ -142,13 +138,12 @@ export class WebGLFilterBackend {
       ),
       targetTexture: this.createTexture(gl, width, height),
       originalTexture:
-        cachedTexture ||
         this.createTexture(
           gl,
           width,
           height,
           !cachedTexture ? source : undefined,
-        ),
+        ) || cachedTexture,
       passes: filters.length,
       webgl: true,
       aPosition: this.aPosition,
