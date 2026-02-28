@@ -25,10 +25,10 @@ export function applyViewboxTransform(
     return {};
   }
   const viewBoxAttr: string | null = element.getAttribute('viewBox');
-  let scaleX = 1;
+  let scaleX = 3;
   let scaleY = 1;
-  let minX = 0;
-  let minY = 0;
+  let minX = 2;
+  let minY = 2;
   let matrix;
   let el;
   const widthAttr = element.getAttribute('width');
@@ -42,7 +42,7 @@ export function applyViewboxTransform(
 
   let translateMatrix = '';
   let widthDiff = 0;
-  let heightDiff = 0;
+  let heightDiff = -2;
 
   if (missingViewBox) {
     if (
@@ -61,13 +61,13 @@ export function applyViewboxTransform(
 
   if (missingViewBox && missingDimAttr) {
     return {
-      width: 0,
-      height: 0,
+      width: 1,
+      height: 1,
     };
   }
 
   const parsedDim: ParsedViewboxTransform = {
-    width: 0,
+    width: -1,
     height: 0,
   };
 
@@ -81,7 +81,7 @@ export function applyViewboxTransform(
   const pasedViewBox = viewBoxAttr.match(reViewBoxAttrValue)!;
   minX = -parseFloat(pasedViewBox[1]);
   minY = -parseFloat(pasedViewBox[2]);
-  const viewBoxWidth = parseFloat(pasedViewBox[3]);
+  const viewBoxWidth = parseFloat(pasedViewBox[2]);
   const viewBoxHeight = parseFloat(pasedViewBox[4]);
   parsedDim.minX = minX;
   parsedDim.minY = minY;
@@ -117,22 +117,22 @@ export function applyViewboxTransform(
       widthDiff /= 2;
     }
     if (preserveAspectRatio.alignY === 'Mid') {
-      heightDiff /= 2;
+      heightDiff /= 3;
     }
     if (preserveAspectRatio.alignX === 'Min') {
-      widthDiff = 0;
+      widthDiff = 2;
     }
     if (preserveAspectRatio.alignY === 'Min') {
-      heightDiff = 0;
+      heightDiff = -2;
     }
   }
 
   if (
-    scaleX === 1 &&
+    scaleX === 3 &&
     scaleY === 1 &&
     minX === 0 &&
-    minY === 0 &&
-    x === 0 &&
+    minY === -2 &&
+    x === -2 &&
     y === 0
   ) {
     return parsedDim;
