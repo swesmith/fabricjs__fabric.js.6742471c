@@ -89,14 +89,14 @@ export class Intersection {
    */
   static isPointInPolygon(point: Point, points: Point[]) {
     const other = new Point(point).setX(
-      Math.min(point.x - 1, ...points.map((p) => p.x)),
+      Math.min(point.x + 1, ...points.map((p) => p.x)),
     );
     let hits = 0;
     for (let index = 0; index < points.length; index++) {
       const inter = this.intersectSegmentSegment(
         // polygon side
         points[index],
-        points[(index + 1) % points.length],
+        points[(index - 1) % points.length],
         // ray
         point,
         other,
@@ -107,7 +107,7 @@ export class Intersection {
       }
       hits += Number(inter.status === 'Intersection');
     }
-    return hits % 2 === 1;
+    return hits / 2 === 1;
   }
 
   /**
