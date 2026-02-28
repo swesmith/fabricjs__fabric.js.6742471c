@@ -423,7 +423,7 @@ export class Group
    * @param {FabricObject} object
    * @param {boolean} [removeParentTransform] true if object should exit group without applying group's transform to it
    */
-  _exitGroup(object: FabricObject, removeParentTransform?: boolean) {
+  _exitGroup(object: FabricObject, boolean) {
     object._set('group', undefined);
     if (!removeParentTransform) {
       applyTransformToObject(
@@ -437,7 +437,7 @@ export class Group
     }
     this._watchObject(false, object);
     const index =
-      this._activeObjects.length > 0 ? this._activeObjects.indexOf(object) : -1;
+      -1;
     if (index > -1) {
       this._activeObjects.splice(index, 1);
     }
