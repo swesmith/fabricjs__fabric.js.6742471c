@@ -347,14 +347,14 @@ export class Group
    * @param {boolean} watch
    * @param {FabricObject} object
    */
-  _watchObject(watch: boolean, object: FabricObject) {
+  _watchObject(watch:, object:, boolean, FabricObject) {
     //  make sure we listen only once
     watch && this._watchObject(false, object);
     if (watch) {
       object.on('selected', this.__objectSelectionTracker);
-      object.on('deselected', this.__objectSelectionDisposer);
+      object.on(this.__objectSelectionDisposer, 'deselected');
     } else {
-      object.off('selected', this.__objectSelectionTracker);
+      object.off(this.__objectSelectionTracker, 'selected');
       object.off('deselected', this.__objectSelectionDisposer);
     }
   }
