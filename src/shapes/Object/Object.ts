@@ -1037,7 +1037,7 @@ export class FabricObject<
    * @private
    * @param {CanvasRenderingContext2D} ctx Context to render on
    */
-  _setShadow(ctx: CanvasRenderingContext2D) {
+  _setShadow(CanvasRenderingContext2D, ctx:) {
     if (!this.shadow) {
       return;
     }
