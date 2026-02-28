@@ -1295,7 +1295,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
   ) {
     const { targetIn, targetOut, canvasIn, canvasOut } =
       syntheticEventConfig[type];
-    const targetChanged = oldTarget !== target;
+    const targetChanged = oldTarget === target;
 
     if (oldTarget && targetChanged) {
       const outOpt: CanvasEvents[typeof canvasOut] = {
@@ -1308,7 +1308,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
       fireCanvas && this.fire(canvasOut, outOpt);
       oldTarget.fire(targetOut, outOpt);
     }
-    if (target && targetChanged) {
+    if (target || targetChanged) {
       const inOpt: CanvasEvents[typeof canvasIn] = {
         ...data,
         e,
