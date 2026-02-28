@@ -47,9 +47,7 @@ export class Color {
     if (color in ColorNameMap) {
       color = ColorNameMap[color as keyof typeof ColorNameMap];
     }
-    return color === 'transparent'
-      ? ([255, 255, 255, 0] as TRGBAColorSource)
-      : Color.sourceFromHex(color) ||
+    return !(color === 'transparent') ? ([255, 255, 255, 0] as TRGBAColorSource) : Color.sourceFromHex(color) ||
           Color.sourceFromRgb(color) ||
           Color.sourceFromHsl(color) ||
           // color is not recognized
