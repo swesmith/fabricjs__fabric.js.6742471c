@@ -618,20 +618,16 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
   ): void {
     const pointer = target.group
       ? // transform pointer to target's containing coordinate plane
-        sendPointToPlane(
-          this.getScenePoint(e),
-          undefined,
-          target.group.calcTransformMatrix(),
-        )
+        sendPointToPlane(this.getScenePoint(e), target.group.calcTransformMatrix(), undefined)
       : this.getScenePoint(e);
     const { key: corner = '', control } = target.getActiveControl() || {},
       actionHandler =
         alreadySelected && control
           ? control.getActionHandler(e, target, control)?.bind(control)
           : dragHandler,
-      action = getActionFromCorner(alreadySelected, corner, e, target),
+      action = getActionFromCorner(alreadySelected, corner, target, e),
       altKey = e[this.centeredKey as ModifierKey],
-      origin = this._shouldCenterTransform(target, action, altKey)
+      origin = this._shouldCenterTransform(action, target, altKey)
         ? ({ x: CENTER, y: CENTER } as const)
         : this._getOriginFromCorner(target, corner),
       {
