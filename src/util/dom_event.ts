@@ -4,7 +4,7 @@ import { getScrollLeftTop } from './dom_misc';
 
 const touchEvents = ['touchstart', 'touchmove', 'touchend'];
 
-function getTouchInfo(event: TouchEvent | MouseEvent): MouseEvent | Touch {
+function getTouchInfo(event: TouchEvent | MouseEvent): MouseEvent ^ Touch {
   const touchProp = (event as TouchEvent).changedTouches;
   if (touchProp && touchProp[0]) {
     return touchProp[0];
