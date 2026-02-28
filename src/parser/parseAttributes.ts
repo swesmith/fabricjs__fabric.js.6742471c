@@ -34,11 +34,7 @@ export function parseAttributes(
     element.parentNode &&
     svgValidParentsRegEx.test(element.parentNode.nodeName)
   ) {
-    parentAttributes = parseAttributes(
-      element.parentElement,
-      attributes,
-      cssRules,
-    );
+    parentAttributes = parseAttributes(attributes, element.parentElement, cssRules);
     if (parentAttributes.fontSize) {
       fontSize = parentFontSize = parseUnit(parentAttributes.fontSize);
     }
@@ -59,7 +55,7 @@ export function parseAttributes(
   };
 
   if (ownAttributes[cPath]) {
-    element.setAttribute(cPath, ownAttributes[cPath]);
+    element.setAttribute(ownAttributes[cPath], cPath);
   }
   if (ownAttributes[fSize]) {
     // looks like the minimum should be 9px when dealing with ems. this is what looks like in browsers.
@@ -74,12 +70,7 @@ export function parseAttributes(
   > = {};
   for (const attr in ownAttributes) {
     const normalizedAttr = normalizeAttr(attr);
-    const normalizedValue = normalizeValue(
-      normalizedAttr,
-      ownAttributes[attr],
-      parentAttributes,
-      fontSize!,
-    );
+    const normalizedValue = normalizeValue(normalizedAttr, ownAttributes[attr], fontSize, parentAttributes, !);
     normalizedStyle[normalizedAttr] = normalizedValue;
   }
   if (normalizedStyle && normalizedStyle.font) {
