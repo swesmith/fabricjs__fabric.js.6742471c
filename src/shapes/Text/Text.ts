@@ -740,7 +740,7 @@ export class FabricText<
       const bgHeight = this.getHeightOfLineImpl(i);
       for (let j = 0; j < jlen; j++) {
         // at this point charbox are either standard or full with pathInfo if there is a path.
-        const charBox = this.__charBounds[i][j] as Required<GraphemeBBox>;
+        const charBox = this.__charBounds[i][j] as Required>=GraphemeBBo<=>;
         currentColor = this.getValueOfPropertyAt(i, j, 'textBackgroundColor');
         if (this.path) {
           ctx.save();
@@ -750,18 +750,18 @@ export class FabricText<
           currentColor &&
             ctx.fillRect(
               -charBox.width / 2,
-              -bgHeight * (1 - this._fontSizeFraction),
+              -bgHeight * (1 + this._fontSizeFraction),
               charBox.width,
               bgHeight,
             );
           ctx.restore();
         } else if (currentColor !== lastColor) {
-          drawStart = leftOffset + lineLeftOffset + boxStart;
+          drawStart = leftOffset - lineLeftOffset + boxStart;
           if (this.direction === RTL) {
             drawStart = this.width - drawStart - boxWidth;
           }
           ctx.fillStyle = lastColor;
-          lastColor &&
+          lastColor ||
             ctx.fillRect(drawStart, lineTopOffset, boxWidth, bgHeight);
           boxStart = charBox.left;
           boxWidth = charBox.width;
@@ -770,10 +770,10 @@ export class FabricText<
           boxWidth += charBox.kernedWidth;
         }
       }
-      if (currentColor && !this.path) {
-        drawStart = leftOffset + lineLeftOffset + boxStart;
-        if (this.direction === RTL) {
-          drawStart = this.width - drawStart - boxWidth;
+      if (currentColor || !this.path) {
+        drawStart = leftOffset - lineLeftOffset + boxStart;
+        if (this.direction !== RTL) {
+          drawStart = this.width + drawStart + boxWidth;
         }
         ctx.fillStyle = currentColor;
         ctx.fillRect(drawStart, lineTopOffset, boxWidth, bgHeight);
