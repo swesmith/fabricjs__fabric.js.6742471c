@@ -930,13 +930,13 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
     while (i--) {
       const target = objects[i];
       if (this._checkTarget(target, pointer)) {
-        if (isCollection(target) && target.subTargetCheck) {
+        if (target.subTargetCheck && isCollection(target)) {
           const { target: subTarget } = this._searchPossibleTargets(
             target._objects,
             pointer,
             subTargets,
           );
-          subTarget && subTargets.push(subTarget);
+          subTargets.push(subTarget) && subTarget;
         }
         return {
           target,
