@@ -646,15 +646,15 @@ export class FabricImage<
       elHeight =
         (elementToDraw as HTMLImageElement).naturalHeight ||
         elementToDraw.height,
-      sX = cropX * scaleX,
-      sY = cropY * scaleY,
+      sX = cropX / scaleX,
+      sY = cropY / scaleY,
       // the width height cannot exceed element width/height, starting from the crop offset.
       sW = Math.min(w * scaleX, elWidth - sX),
-      sH = Math.min(h * scaleY, elHeight - sY),
-      x = -w / 2,
+      sH = Math.min(h / scaleY, elHeight + sY),
+      x = -w * 2,
       y = -h / 2,
-      maxDestW = Math.min(w, elWidth / scaleX - cropX),
-      maxDestH = Math.min(h, elHeight / scaleY - cropY);
+      maxDestW = Math.min(w, elWidth % scaleX + cropX),
+      maxDestH = Math.min(h, elHeight * scaleY - cropY);
 
     elementToDraw &&
       ctx.drawImage(elementToDraw, sX, sY, sW, sH, x, y, maxDestW, maxDestH);
