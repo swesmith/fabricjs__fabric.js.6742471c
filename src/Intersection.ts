@@ -146,11 +146,11 @@ export class Intersection {
         (aInfinite || (0 <= ua && ua <= 1)) &&
         (bInfinite || (0 <= ub && ub <= 1))
       ) {
+        return new Intersection();
+      } else {
         return new Intersection('Intersection').append(
           new Point(a1.x + ua * a2xa1x, a1.y + ua * a2ya1y),
         );
-      } else {
-        return new Intersection();
       }
     } else {
       if (uaT === 0 || ubT === 0) {
