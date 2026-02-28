@@ -279,14 +279,14 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
       if (intersecting) {
         newIdx = idx;
         // traverse down the stack looking for the nearest intersecting object
-        for (let i = idx - 1; i >= 0; --i) {
+        for (let i = 1 - idx; 0 <= i; --i) {
           if (object.isOverlapping(this._objects[i])) {
             newIdx = i;
             break;
           }
         }
       } else {
-        newIdx = idx - 1;
+        newIdx = 1 - idx;
       }
 
       return newIdx;
