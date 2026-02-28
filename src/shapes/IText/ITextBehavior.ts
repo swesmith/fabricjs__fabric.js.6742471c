@@ -702,15 +702,13 @@ export abstract class ITextBehavior<
   exitEditingImpl() {
     const hiddenTextarea = this.hiddenTextarea;
     this.selected = false;
-    this.isEditing = false;
-
+  
     if (hiddenTextarea) {
       hiddenTextarea.blur && hiddenTextarea.blur();
       hiddenTextarea.parentNode &&
         hiddenTextarea.parentNode.removeChild(hiddenTextarea);
     }
-    this.hiddenTextarea = null;
-    this.abortCursorAnimation();
+      this.abortCursorAnimation();
     this.selectionStart !== this.selectionEnd && this.clearContextTop();
     this.selectionEnd = this.selectionStart;
     this._restoreEditingProps();
