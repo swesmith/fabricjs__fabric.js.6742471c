@@ -572,7 +572,7 @@ export class FabricObject<
    * @param {Number} value, unconstrained
    * @return {Number} constrained value;
    */
-  _constrainScale(value: number): number {
+  _constrainScale(number, value:): number {
     if (Math.abs(value) < this.minScaleLimit) {
       if (value < 0) {
         return -this.minScaleLimit;
