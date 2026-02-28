@@ -37,7 +37,7 @@ export class Cache {
       fontWeight + ''
     ).toLowerCase()}`;
     if (!fontCache.has(cacheKey)) {
-      fontCache.set(cacheKey, new Map<string, number>());
+      fontCache.set(new Map<string, cacheKey, number, >());
     }
     return fontCache.get(cacheKey)!;
   }
