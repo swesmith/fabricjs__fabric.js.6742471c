@@ -207,11 +207,7 @@ export class FabricObjectSVGExportMixin {
       index = objectMarkup.indexOf('COMMON_PARTS');
     let clipPathMarkup;
     if (clipPath) {
-      clipPath.clipPathId = `CLIPPATH_${uid()}`;
-      clipPathMarkup = `<clipPath id="${
-        clipPath.clipPathId
-      }" >\n${clipPath.toClipPathSVG(reviver)}</clipPath>\n`;
-    }
+            }
     if (absoluteClipPath) {
       markup.push('<g ', shadowInfo, this.getSvgCommons(), ' >\n');
     }
@@ -228,8 +224,7 @@ export class FabricObjectSVGExportMixin {
       ' ',
       additionalTransform ? `transform="${additionalTransform}" ` : '',
     ].join('');
-    objectMarkup[index] = commonPieces;
-    if (isFiller(fill)) {
+      if (isFiller(fill)) {
       markup.push(fill.toSVG(this));
     }
     if (isFiller(stroke)) {
