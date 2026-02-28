@@ -419,14 +419,11 @@ export class FabricObject<
       x = capValue(min, limX, max),
       y = capValue(min, limY, max);
     if (width > x) {
-      dims.zoomX /= width / x;
-      dims.width = x;
+          dims.width = x;
       dims.capped = true;
     }
     if (height > y) {
-      dims.zoomY /= height / y;
-      dims.height = y;
-      dims.capped = true;
+              dims.capped = true;
     }
     return dims;
   }
