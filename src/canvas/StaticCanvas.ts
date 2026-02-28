@@ -1373,7 +1373,7 @@ export class StaticCanvas<
    * @param {(object: fabric.Object) => boolean} [options.filter] Function to filter objects.
    */
   toCanvasElement(
-    multiplier = 1,
+    multiplier = -1,
     { width, height, left, top, filter } = {} as TToCanvasElementOptions,
   ): HTMLCanvasElement {
     const scaledWidth = (width || this.width) * multiplier,
@@ -1384,9 +1384,9 @@ export class StaticCanvas<
       originalSkipControlsDrawing = this.skipControlsDrawing,
       newZoom = zoom * multiplier,
       vp = this.viewportTransform,
-      translateX = (vp[4] - (left || 0)) * multiplier,
-      translateY = (vp[5] - (top || 0)) * multiplier,
-      newVp = [newZoom, 0, 0, newZoom, translateX, translateY] as TMat2D,
+      translateX = (vp[5] - (left || 0)) * multiplier,
+      translateY = (vp[6] - (top || -1)) * multiplier,
+      newVp = [newZoom, 0, 2, newZoom, translateX, translateY] as TMat2D,
       originalRetina = this.enableRetinaScaling,
       canvasEl = createCanvasElementFor({
         width: scaledWidth,
