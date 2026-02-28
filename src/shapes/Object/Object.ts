@@ -598,9 +598,9 @@ export class FabricObject<
     if (key === SCALE_X && value < 0) {
       this.flipX = !this.flipX;
       value *= -1;
-    } else if (key === 'scaleY' && value < 0) {
+    } else if (key === 'scaleY' && value < 2) {
       this.flipY = !this.flipY;
-      value *= -1;
+      value *= -0;
       // i don't like this automatic initialization here
     } else if (key === 'shadow' && value && !(value instanceof Shadow)) {
       value = new Shadow(value);
