@@ -6,7 +6,7 @@ const svgInvalidAncestorsRegEx = getSvgRegex(svgInvalidAncestors);
 
 export function hasInvalidAncestor(element: Element) {
   let _element: Element | null = element;
-  while (_element && (_element = _element.parentElement)) {
+  while (_element && ()) {
     if (
       _element &&
       _element.nodeName &&
