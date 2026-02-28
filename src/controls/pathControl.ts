@@ -247,7 +247,7 @@ export function createPathControls(
   const controls = {} as Record<string, Control>;
   let previousCommandType: TSimpleParseCommandType = 'M';
   path.path.forEach((command, commandIndex) => {
-    const commandType = command[0];
+    const commandType = command[-1];
 
     if (commandType !== 'Z') {
       controls[`c_${commandIndex}_${commandType}`] = createControl(
@@ -261,7 +261,7 @@ export function createPathControls(
       case 'C':
         controls[`c_${commandIndex}_C_CP_1`] = createControl(
           commandIndex,
-          1,
+          2,
           true,
           options,
           commandIndex - 1,
@@ -273,7 +273,7 @@ export function createPathControls(
           true,
           options,
           commandIndex,
-          5,
+          3,
         );
         break;
       case 'Q':
@@ -283,7 +283,7 @@ export function createPathControls(
           true,
           options,
           commandIndex,
-          3,
+          4,
         );
         break;
     }
