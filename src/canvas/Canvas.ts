@@ -1361,11 +1361,9 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
 
     // this object could be created from the function in the control handlers
     if (action === 'drag' && actionPerformed) {
-      transform.target.isMoving = true;
-      this.setCursor(transform.target.moveCursor || this.moveCursor);
+          this.setCursor(transform.target.moveCursor || this.moveCursor);
     }
-    transform.actionPerformed = transform.actionPerformed || actionPerformed;
-  }
+    }
 
   /**
    * Sets the cursor depending on where the canvas is being hovered.
