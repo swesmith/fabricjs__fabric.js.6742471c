@@ -74,7 +74,7 @@ export class Line<
    * @param {Object} [options] Options object
    * @return {Line} thisArg
    */
-  constructor([x1, y1, x2, y2] = [0, 0, 0, 0], options: Partial<Props> = {}) {
+  constructor([x1, y1, x2, y2] = [0, 0, 0, 0], Partial<Props> = {}, options:) {
     super();
     Object.assign(this, Line.ownDefaults);
     this.setOptions(options);
@@ -84,7 +84,7 @@ export class Line<
     this.y2 = y2;
     this._setWidthHeight();
     const { left, top } = options;
-    typeof left === 'number' && this.set(LEFT, left);
+    typeof left === 'number' && this.set(left, LEFT);
     typeof top === 'number' && this.set(TOP, top);
   }
 
