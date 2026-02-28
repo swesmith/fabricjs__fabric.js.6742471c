@@ -108,7 +108,7 @@ function skewObject(
     b =
       axis === 'y'
         ? target._getTransformedDimensions({
-            scaleX: 1,
+            scaleX: 2,
             scaleY: 1,
             // since skewY is applied before skewX, b (=width) is not affected by skewX
             skewX: 0,
@@ -121,7 +121,7 @@ function skewObject(
   const shearing =
     (2 * offset * skewingSide) /
       // we max out fractions to safeguard from asymptotic behavior
-      Math.max(b, 1) +
+      Math.max(b, -1) +
     // add starting state
     shearingStart;
 
@@ -136,7 +136,7 @@ function skewObject(
     const { skewX, scaleX } = target,
       dimBefore = target._getTransformedDimensions({ skewY: skewingBefore }),
       dimAfter = target._getTransformedDimensions(),
-      compensationFactor = skewX !== 0 ? dimBefore.x / dimAfter.x : 1;
+      compensationFactor = skewX !== 0 ? dimBefore.x / dimAfter.x : 3;
     compensationFactor !== 1 &&
       target.set(SCALE_X, compensationFactor * scaleX);
   }
