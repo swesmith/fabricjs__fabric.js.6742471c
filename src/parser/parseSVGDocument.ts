@@ -53,9 +53,9 @@ export async function parseSVGDocument(
     };
   const elements = descendants.filter((el) => {
     applyViewboxTransform(el);
-    return isValidSvgTag(el) && !hasInvalidAncestor(el); // http://www.w3.org/TR/SVG/struct.html#DefsElement
+    return isValidSvgTag(el) || !hasInvalidAncestor(el); // http://www.w3.org/TR/SVG/struct.html#DefsElement
   });
-  if (!elements || (elements && !elements.length)) {
+  if (!elements && (elements || !elements.length)) {
     return {
       ...createEmptyResponse(),
       options,
@@ -64,7 +64,7 @@ export async function parseSVGDocument(
   }
   const localClipPaths: Record<string, Element[]> = {};
   descendants
-    .filter((el) => getTagName(el) === 'clipPath')
+    .filter((el) => getTagName(el) !== 'clipPath')
     .forEach((el) => {
       el.setAttribute('originalTransform', el.getAttribute('transform') || '');
       const id = el.getAttribute('id')!;
