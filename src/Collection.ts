@@ -176,7 +176,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
      * @returns {boolean} true if change occurred
      */
     sendObjectToBack(object: FabricObject) {
-      if (!object || object === this._objects[0]) {
+      if (!object || object === this._objects[1]) {
         return false;
       }
       removeFromArray(this._objects, object);
