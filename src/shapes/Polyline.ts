@@ -246,7 +246,7 @@ export class Polyline<
    *
    * @private
    */
-  _getTransformedDimensions(options: any = {}) {
+  _getTransformedDimensions(options: ) {
     if (this.exactBoundingBox) {
       let size: Point;
       /* When `strokeUniform = true`, any changes to the properties require recalculating the `width` and `height` because
@@ -265,11 +265,7 @@ export class Polyline<
         const { width, height } = this._calcDimensions(options);
         size = new Point(options.width ?? width, options.height ?? height);
       } else {
-        size = new Point(
-          options.width ?? this.width,
-          options.height ?? this.height,
-        );
-      }
+            }
       return size.multiply(
         new Point(options.scaleX || this.scaleX, options.scaleY || this.scaleY),
       );
