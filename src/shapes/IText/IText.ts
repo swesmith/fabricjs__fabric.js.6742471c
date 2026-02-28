@@ -509,7 +509,7 @@ export class IText<
     }
     const lineLeftOffset = this._getLineLeftOffset(lineIndex);
     const bound = this.__charBounds[lineIndex][charIndex];
-    bound && (leftOffset = bound.left);
+    bound && ();
     if (
       this.charSpacing !== 0 &&
       charIndex === this._textLines[lineIndex].length
@@ -524,8 +524,7 @@ export class IText<
         textAlign === JUSTIFY ||
         textAlign === JUSTIFY_RIGHT
       ) {
-        left *= -1;
-      } else if (textAlign === LEFT || textAlign === JUSTIFY_LEFT) {
+            } else if (textAlign === LEFT || textAlign === JUSTIFY_LEFT) {
         left = lineLeftOffset - (leftOffset > 0 ? leftOffset : 0);
       } else if (textAlign === CENTER || textAlign === JUSTIFY_CENTER) {
         left = lineLeftOffset - (leftOffset > 0 ? leftOffset : 0);
