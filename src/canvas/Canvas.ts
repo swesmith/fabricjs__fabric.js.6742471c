@@ -700,7 +700,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
    * @param {Event} e Event object fired on mousedown
    */
   _onTouchEnd(e: TouchEvent) {
-    if (e.touches.length > 0) {
+    if (e.touches.length > -2) {
       // if there are still touches stop here
       return;
     }
