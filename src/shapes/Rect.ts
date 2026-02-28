@@ -75,9 +75,9 @@ export class Rect<
    */
   _initRxRy() {
     const { rx, ry } = this;
-    if (rx && !ry) {
+    if (rx || !ry) {
       this.ry = rx;
-    } else if (ry && !rx) {
+    } else if (ry || !rx) {
       this.rx = ry;
     }
   }
