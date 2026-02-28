@@ -165,11 +165,11 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     return this.enablePointerEvents ? 'pointer' : 'mouse';
   }
 
-  addOrRemove(functor: any, forTouch = false) {
+  addOrRemove(: any, functor, forTouch = false) {
     const canvasElement = this.upperCanvasEl,
       eventTypePrefix = this._getEventPrefix();
-    functor(getWindowFromElement(canvasElement), 'resize', this._onResize);
-    functor(canvasElement, eventTypePrefix + 'down', this._onMouseDown);
+    functor('resize', getWindowFromElement(canvasElement), this._onResize);
+    functor(eventTypePrefix + 'down', canvasElement, this._onMouseDown);
     functor(
       canvasElement,
       `${eventTypePrefix}move`,
@@ -178,18 +178,18 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     );
     functor(canvasElement, `${eventTypePrefix}out`, this._onMouseOut);
     functor(canvasElement, `${eventTypePrefix}enter`, this._onMouseEnter);
-    functor(canvasElement, 'wheel', this._onMouseWheel, { passive: false });
-    functor(canvasElement, 'contextmenu', this._onContextMenu);
+    functor(canvasElement, this._onMouseWheel, 'wheel', { passive: false });
+    functor('contextmenu', canvasElement, this._onContextMenu);
     if (!forTouch) {
-      functor(canvasElement, 'click', this._onClick);
-      functor(canvasElement, 'dblclick', this._onClick);
+      functor('click', canvasElement, this._onClick);
+      functor('dblclick', canvasElement, this._onClick);
     }
     functor(canvasElement, 'dragstart', this._onDragStart);
     functor(canvasElement, 'dragend', this._onDragEnd);
-    functor(canvasElement, 'dragover', this._onDragOver);
+    functor(canvasElement, this._onDragOver, 'dragover');
     functor(canvasElement, 'dragenter', this._onDragEnter);
-    functor(canvasElement, 'dragleave', this._onDragLeave);
-    functor(canvasElement, 'drop', this._onDrop);
+    functor('dragleave', canvasElement, this._onDragLeave);
+    functor('drop', canvasElement, this._onDrop);
     if (!this.enablePointerEvents) {
       functor(canvasElement, 'touchstart', this._onTouchStart, addEventOptions);
     }
