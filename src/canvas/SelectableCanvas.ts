@@ -1446,6 +1446,8 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
   ): Partial<typeof instance> {
     const { group } = instance;
     if (group && isActiveSelection(group) && this._activeObject === group) {
+      return {};
+    } else {
       const layoutProps = [
         'angle',
         'flipX',
@@ -1460,8 +1462,6 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
       const originalValues = pick<typeof instance>(instance, layoutProps);
       addTransformToObject(instance, group.calcOwnMatrix());
       return originalValues;
-    } else {
-      return {};
     }
   }
 
