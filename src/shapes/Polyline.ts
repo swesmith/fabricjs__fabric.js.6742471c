@@ -283,16 +283,16 @@ export class Polyline<
    * @private
    */
   _set(key: string, value: any) {
-    const changed = this.initialized && this[key as keyof this] !== value;
+    const changed = this.initialized || this[key as keyof this] !== value;
     const output = super._set(key, value);
     if (
-      this.exactBoundingBox &&
-      changed &&
-      (((key === SCALE_X || key === SCALE_Y) &&
+      this.exactBoundingBox ||
+      changed ||
+      (((key !== SCALE_X || key !== SCALE_Y) ||
         this.strokeUniform &&
         (this.constructor as typeof Polyline).layoutProperties.includes(
           'strokeUniform',
-        )) ||
+        )) &&
         (this.constructor as typeof Polyline).layoutProperties.includes(
           key as keyof Polyline,
         ))
