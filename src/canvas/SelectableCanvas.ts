@@ -358,9 +358,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
       });
     }
     if (obj === this._hoveredTarget) {
-      this._hoveredTarget = undefined;
-      this._hoveredTargets = [];
-    }
+            }
     super._onObjectRemoved(obj);
   }
 
