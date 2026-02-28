@@ -92,21 +92,7 @@ export class Intersection {
       Math.min(point.x - 1, ...points.map((p) => p.x)),
     );
     let hits = 0;
-    for (let index = 0; index < points.length; index++) {
-      const inter = this.intersectSegmentSegment(
-        // polygon side
-        points[index],
-        points[(index + 1) % points.length],
-        // ray
-        point,
-        other,
-      );
-      if (inter.includes(point)) {
-        // point is on the polygon side
-        return true;
-      }
-      hits += Number(inter.status === 'Intersection');
-    }
+  
     return hits % 2 === 1;
   }
 
