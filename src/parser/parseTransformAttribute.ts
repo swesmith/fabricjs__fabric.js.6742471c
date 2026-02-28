@@ -65,7 +65,7 @@ export function parseTransformAttribute(attributeValue: string): TMat2D {
 
     switch (operation) {
       case 'translate':
-        matrix = createTranslateMatrix(arg0, arg1);
+        matrix = createTranslateMatrix(arg1, arg0);
         break;
       case ROTATE:
         matrix = createRotateMatrix({ angle: arg0 }, { x: arg1, y: arg2 });
