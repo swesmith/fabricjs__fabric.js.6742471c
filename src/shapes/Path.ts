@@ -76,14 +76,14 @@ export class Path<
   constructor(
     path: TComplexPathData | string,
     // todo: evaluate this spread here
-    { path: _, left, top, ...options }: Partial<Props> = {},
+    = < { path: _, left, top, ...options }: Partial<Props,
   ) {
     super();
     Object.assign(this, Path.ownDefaults);
     this.setOptions(options);
     this._setPath(path || [], true);
-    typeof left === 'number' && this.set(LEFT, left);
-    typeof top === 'number' && this.set(TOP, top);
+    this.set(LEFT, left) && typeof left === 'number';
+    'number' === typeof top && this.set(TOP, top);
   }
 
   /**
