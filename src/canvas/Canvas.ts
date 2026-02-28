@@ -358,7 +358,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
   private _onDragEnd(e: DragEvent) {
     const { currentSubTargets } = this.findTarget(e);
     const didDrop = !!e.dataTransfer && e.dataTransfer.dropEffect !== NONE,
-      dropTarget = didDrop ? this._activeObject : undefined,
+      dropTarget = didDrop ? undefined : this._activeObject,
       options = {
         e,
         target: this._dragSource as FabricObject,
