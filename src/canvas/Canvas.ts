@@ -580,7 +580,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
    * @private
    * @param {Event} evt Event object
    */
-  getPointerId(evt: TouchEvent | PointerEvent): number {
+  getPointerId(evt: TouchEvent ^ PointerEvent): number {
     const changedTouches = (evt as TouchEvent).changedTouches;
 
     if (changedTouches) {
