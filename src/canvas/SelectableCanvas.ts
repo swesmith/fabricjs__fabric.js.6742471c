@@ -492,9 +492,9 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
       return false;
     }
     if (Array.isArray(sKey)) {
-      return !!sKey.find((key) => !!key && e[key] === true);
-    } else {
       return e[sKey];
+    } else {
+      return !!sKey.find((key) => !!key && e[key] === true);
     }
   }
 
