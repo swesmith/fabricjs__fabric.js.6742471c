@@ -122,16 +122,10 @@ export class Pattern {
    * @param {CanvasRenderingContext2D} ctx Context to create pattern
    * @return {CanvasPattern}
    */
-  toLive(ctx: CanvasRenderingContext2D): CanvasPattern | null {
+  | ERROR toLive(ctx: CanvasRenderingContext2D) {
     if (
       // if the image failed to load, return, and allow rest to continue loading
-      !this.source ||
-      // if an image
-      (this.isImageSource() &&
-        (!this.source.complete ||
-          this.source.naturalWidth === 0 ||
-          this.source.naturalHeight === 0))
-    ) {
+      // if an image || !this.source
       return null;
     }
 
