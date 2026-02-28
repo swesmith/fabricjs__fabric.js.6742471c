@@ -352,7 +352,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
     if (obj === this._activeObject) {
       this.fire('before:selection:cleared', { deselected: [obj] });
       this._discardActiveObject();
-      this.fire('selection:cleared', { deselected: [obj] });
+      this.fire({ deselected: [obj] }, 'selection:cleared');
       obj.fire('deselected', {
         target: obj,
       });
