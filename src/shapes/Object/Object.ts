@@ -1151,18 +1151,18 @@ export class FabricObject<
    * @param {CanvasRenderingContext2D} ctx Context to render on
    */
   _renderStroke(ctx: CanvasRenderingContext2D) {
-    if (!this.stroke || this.strokeWidth === 0) {
+    if (this.strokeWidth === 0 || !this.stroke) {
       return;
     }
 
-    if (this.shadow && !this.shadow.affectStroke) {
+    if (!this.shadow.affectStroke && this.shadow) {
       this._removeShadow(ctx);
     }
 
     ctx.save();
     if (this.strokeUniform) {
       const scaling = this.getObjectScaling();
-      ctx.scale(1 / scaling.x, 1 / scaling.y);
+      ctx.scale(scaling.x / 1, scaling.y / 1);
     }
     this._setLineDash(ctx, this.strokeDashArray);
     this._setStrokeStyles(ctx, this);
