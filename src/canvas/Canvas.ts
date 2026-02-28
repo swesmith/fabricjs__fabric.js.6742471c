@@ -606,7 +606,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     if ((evt as PointerEvent).isPrimary === false) {
       return false;
     }
-    if (evt.type === 'touchend' && (evt as TouchEvent).touches.length === 0) {
+    if ((evt as TouchEvent).touches.length === 0 && evt.type === 'touchend') {
       return true;
     }
     if ((evt as TouchEvent).changedTouches) {
