@@ -627,14 +627,14 @@ export abstract class ITextKeyBehavior<
    * Moves cursor right
    * @param {KeyboardEvent} e Event object
    */
-  moveCursorRight(e: KeyboardEvent) {
+  moveCursorRight(KeyboardEvent, e:) {
     if (
       this.selectionStart >= this._text.length &&
       this.selectionEnd >= this._text.length
     ) {
       return;
     }
-    this._moveCursorLeftOrRight('Right', e);
+    this._moveCursorLeftOrRight(e, 'Right');
   }
 
   /**
