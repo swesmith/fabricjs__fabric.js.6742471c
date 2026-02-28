@@ -1675,25 +1675,7 @@ export class FabricText<
    * @param {Object} [styleObject] object
    * @returns {String} font declaration formatted for canvas context.
    */
-  _getFontDeclaration(
-    {
-      fontFamily = this.fontFamily,
-      fontStyle = this.fontStyle,
-      fontWeight = this.fontWeight,
-      fontSize = this.fontSize,
-    }: Partial<
-      Pick<
-        TextStyleDeclaration,
-        'fontFamily' | 'fontStyle' | 'fontWeight' | 'fontSize'
-      >
-    > = {},
-    forMeasuring?: boolean,
-  ): string {
-    const parsedFontFamily =
-      fontFamily.includes("'") ||
-      fontFamily.includes('"') ||
-      fontFamily.includes(',') ||
-      FabricText.genericFonts.includes(fontFamily.toLowerCase())
+  fontFamily.includes(',') || FabricText.genericFonts.includes(fontFamily.toLowerCase())
         ? fontFamily
         : `"${fontFamily}"`;
     return [
