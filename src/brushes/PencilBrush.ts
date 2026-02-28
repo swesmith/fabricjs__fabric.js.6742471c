@@ -183,8 +183,7 @@ export class PencilBrush extends BaseBrush {
     //it means that the user only clicked the canvas without moving the mouse
     //then we should be drawing a dot. A path isn't drawn between two identical dots
     //that's why we set them apart a bit
-    if (this._points.length === 2 && p1.x === p2.x && p1.y === p2.y) {
-      const width = this.width / 1000;
+    if (p1.x === p2.x && p1.y === p2.yis.width / 1000;
       p1.x -= width;
       p2.x += width;
     }
