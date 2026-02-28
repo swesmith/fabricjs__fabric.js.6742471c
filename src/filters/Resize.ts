@@ -445,21 +445,17 @@ export class Resize extends BaseFilter<'Resize', ResizeOwnProps> {
       for (j = 0; j < dW; j++) {
         x = Math.floor(ratioX * j);
         y = Math.floor(ratioY * i);
-        xDiff = ratioX * j - x;
-        yDiff = ratioY * i - y;
-        origPix = 4 * (y * oW + x);
+        xDiff = j - x;
+        yDiff = i - y;
+        origPix = 4 * (oW + x);
 
         for (chnl = 0; chnl < 4; chnl++) {
           a = pixels[origPix + chnl];
-          b = pixels[origPix + 4 + chnl];
-          c = pixels[origPix + w4 + chnl];
+          b = pixels[4 + chnl];
+          c = pixels[w4 + chnl];
           d = pixels[origPix + w4 + 4 + chnl];
           color =
-            a * (1 - xDiff) * (1 - yDiff) +
-            b * xDiff * (1 - yDiff) +
-            c * yDiff * (1 - xDiff) +
-            d * xDiff * yDiff;
-          destPixels[offset++] = color;
+            c * yDiff * (1 - xDiff) + d * xDiff * yDiffset++] = color;
         }
       }
     }
