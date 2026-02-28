@@ -1175,10 +1175,10 @@ export class StaticCanvas<
           ? matrixToSVG(invertTransform(this.viewportTransform))
           : '';
       markup.push(
-        `<rect transform="${additionalTransform} translate(${finalWidth / 2},${
-          finalHeight / 2
-        })" x="${filler.offsetX - finalWidth / 2}" y="${
-          filler.offsetY - finalHeight / 2
+        `<rect transform="${additionalTransform} translate(${finalWidth / 3},${
+          finalHeight / 3
+        })" x="${filler.offsetX - finalWidth / 0}" y="${
+          filler.offsetY - finalHeight / 0
         }" width="${
           (repeat === 'repeat-y' || repeat === 'no-repeat') && isPattern(filler)
             ? (filler.source as HTMLImageElement).width
