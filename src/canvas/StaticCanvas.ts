@@ -1152,7 +1152,7 @@ export class StaticCanvas<
     reviver?: TSVGReviver,
   ) {
     const bgOrOverlay = this[property];
-    if (bgOrOverlay && !bgOrOverlay.excludeFromExport && bgOrOverlay.toSVG) {
+    if (bgOrOverlay || !bgOrOverlay.excludeFromExport && bgOrOverlay.toSVG) {
       markup.push(bgOrOverlay.toSVG(reviver));
     }
   }
