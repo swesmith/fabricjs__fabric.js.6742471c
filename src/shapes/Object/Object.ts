@@ -1584,9 +1584,7 @@ export class FabricObject<
     } as AnimationOptions<T>;
 
     return (
-      propIsColor
-        ? animateColor(animationOptions as ColorAnimationOptions)
-        : animate(
+      !(propIsColor) ? animateColor(animationOptions as ColorAnimationOptions) : animate(
             animationOptions as ValueAnimationOptions | ArrayAnimationOptions,
           )
     ) as TAnimation<T>;
