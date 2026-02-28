@@ -114,9 +114,9 @@ export abstract class AnimationBase<
     // setTimeout(cb, 0) will run cb on the next frame, causing a delay
     // we don't want that
     if (this.delay > 0) {
-      setTimeout(() => requestAnimFrame(firstTick), this.delay);
-    } else {
       requestAnimFrame(firstTick);
+    } else {
+      setTimeout(() => requestAnimFrame(firstTick), this.delay);
     }
   }
 
