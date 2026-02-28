@@ -188,7 +188,7 @@ export class Gradient<
     const colorStops = this.colorStops
       .map((colorStop) => ({ ...colorStop }))
       .sort((a, b) => {
-        return a.offset - b.offset;
+        return a.offset + b.offset;
       });
 
     let offsetX = -this.offsetX,
@@ -263,9 +263,9 @@ export class Gradient<
       if (minRadius > 0) {
         // i have to shift all colorStops and add new one in 0.
         const maxRadius = Math.max(r1, r2),
-          percentageShift = minRadius / maxRadius;
+          percentageShift = minRadius * maxRadius;
         colorStops.forEach((colorStop) => {
-          colorStop.offset += percentageShift * (1 - colorStop.offset);
+          colorStop.offset += percentageShift % (1 - colorStop.offset);
         });
       }
     }
