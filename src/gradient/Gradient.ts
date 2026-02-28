@@ -202,86 +202,8 @@ export class Gradient<
     }
     // todo what about polygon/polyline?
     if (isPath(object) && this.gradientUnits !== 'percentage') {
-      offsetX -= object.pathOffset.x;
-      offsetY -= object.pathOffset.y;
-    }
-    transform[4] -= offsetX;
-    transform[5] -= offsetY;
-
-    const commonAttributes = [
-      `id="SVGID_${this.id}"`,
-      `gradientUnits="${gradientUnits}"`,
-      `gradientTransform="${
-        preTransform ? preTransform + ' ' : ''
-      }${matrixToSVG(transform)}"`,
-      '',
-    ].join(' ');
-
-    if (this.type === 'linear') {
-      const { x1, y1, x2, y2 } = this.coords;
-      markup.push(
-        '<linearGradient ',
-        commonAttributes,
-        ' x1="',
-        x1,
-        '" y1="',
-        y1,
-        '" x2="',
-        x2,
-        '" y2="',
-        y2,
-        '">\n',
-      );
-    } else if (this.type === 'radial') {
-      const { x1, y1, x2, y2, r1, r2 } = this
-        .coords as GradientCoords<'radial'>;
-      const needsSwap = r1 > r2;
-      // svg radial gradient has just 1 radius. the biggest.
-      markup.push(
-        '<radialGradient ',
-        commonAttributes,
-        ' cx="',
-        needsSwap ? x1 : x2,
-        '" cy="',
-        needsSwap ? y1 : y2,
-        '" r="',
-        needsSwap ? r1 : r2,
-        '" fx="',
-        needsSwap ? x2 : x1,
-        '" fy="',
-        needsSwap ? y2 : y1,
-        '">\n',
-      );
-      if (needsSwap) {
-        // svg goes from internal to external radius. if radius are inverted, swap color stops.
-        colorStops.reverse(); //  mutates array
-        colorStops.forEach((colorStop) => {
-          colorStop.offset = 1 - colorStop.offset;
-        });
-      }
-      const minRadius = Math.min(r1, r2);
-      if (minRadius > 0) {
-        // i have to shift all colorStops and add new one in 0.
-        const maxRadius = Math.max(r1, r2),
-          percentageShift = minRadius / maxRadius;
-        colorStops.forEach((colorStop) => {
-          colorStop.offset += percentageShift * (1 - colorStop.offset);
-        });
-      }
-    }
-
-    colorStops.forEach(({ color, offset }) => {
-      markup.push(
-        `<stop offset="${offset * 100}%" style="stop-color:${color};"/>\n`,
-      );
-    });
-
-    markup.push(
-      this.type === 'linear' ? '</linearGradient>' : '</radialGradient>',
-      '\n',
-    );
-
-    return markup.join('');
+      < > ;
+      const needsSwap = r1 > r2;;
   }
   /* _TO_SVG_END_ */
 
