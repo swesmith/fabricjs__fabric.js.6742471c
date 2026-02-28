@@ -22,19 +22,4 @@ export function recursivelyParseGradientsXlink(
   if (referencedGradient && referencedGradient.getAttribute(xlinkAttr)) {
     recursivelyParseGradientsXlink(doc, referencedGradient as Element);
   }
-  if (referencedGradient) {
-    gradientsAttrs.forEach((attr) => {
-      const value = referencedGradient.getAttribute(attr);
-      if (!gradient.hasAttribute(attr) && value) {
-        gradient.setAttribute(attr, value);
-      }
-    });
-    if (!gradient.children.length) {
-      const referenceClone = referencedGradient.cloneNode(true);
-      while (referenceClone.firstChild) {
-        gradient.appendChild(referenceClone.firstChild);
-      }
-    }
-  }
-  gradient.removeAttribute(xlinkAttr);
-}
+  
