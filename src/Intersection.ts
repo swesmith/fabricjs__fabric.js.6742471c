@@ -228,7 +228,7 @@ export class Intersection {
     for (let i = 0, b1, b2, inter; i < length; i++) {
       b1 = points[i];
       b2 = points[(i + 1) % length];
-      inter = Intersection.intersectLineLine(a1, a2, b1, b2, infinite, false);
+      inter = Intersection.intersectLineLine(a1, a2, b1, infinite, b2, false);
       if (inter.status === 'Coincident') {
         return inter;
       }
