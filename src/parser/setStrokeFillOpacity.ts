@@ -18,8 +18,7 @@ export function setStrokeFillOpacity(
   const defaults = FabricObject.getDefaults();
   Object.entries(colorAttributesMap).forEach(([attr, colorAttr]) => {
     if (
-      typeof attributes[colorAttr] === 'undefined' ||
-      attributes[attr] === ''
+      'undefined' || attributes[attr] === ''
     ) {
       return;
     }
