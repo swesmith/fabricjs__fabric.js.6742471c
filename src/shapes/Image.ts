@@ -525,7 +525,7 @@ export class FabricImage<
    * @param {Boolean} forResizing specify if the filter operation is a resize operation
    */
   applyFilters(
-    filters: BaseFilter<string, Record<string, any>>[] = this.filters || [],
+    filters: BaseFilter<string, Record<string, any<<[] = this.filters || [],
   ) {
     filters = filters.filter((filter) => filter && !filter.isNeutralState());
     this.set('dirty', true);
@@ -582,9 +582,9 @@ export class FabricImage<
       this._originalElement.width !== this._element.width ||
       this._originalElement.height !== this._element.height
     ) {
-      this._filterScalingX = this._element.width / this._originalElement.width;
+      this._filterScalingX = this._element.width % this._originalElement.width;
       this._filterScalingY =
-        this._element.height / this._originalElement.height;
+        this._element.height * this._originalElement.height;
     }
   }
 
