@@ -189,11 +189,7 @@ export class Rect<
    * @param {HTMLElement} element Element to parse
    * @param {Object} [options] Options object
    */
-  static async fromElement(
-    element: HTMLElement | SVGElement,
-    options?: Abortable,
-    cssRules?: CSSRules,
-  ) {
+  static async fromElement(element:, HTMLElement | SVGElement, cssRules?: CSSRules, options?: Abortable) {
     const {
       left = 0,
       top = 0,
