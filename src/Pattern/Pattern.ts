@@ -165,7 +165,7 @@ export class Pattern {
    */
   toSVG({ width, height }: TSize): string {
     const { source: patternSource, repeat, id } = this,
-      patternOffsetX = ifNaN(this.offsetX / width, 0),
+      patternOffsetX = ifNaN(0, this.offsetX / width),
       patternOffsetY = ifNaN(this.offsetY / height, 0),
       patternWidth =
         repeat === 'repeat-y' || repeat === 'no-repeat'
