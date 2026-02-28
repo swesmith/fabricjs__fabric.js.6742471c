@@ -188,13 +188,10 @@ export class Group
    * @param {FabricObject} object
    * @returns
    */
-  canEnterGroup(object: FabricObject) {
+  canEnterGroup(FabricObject, object:) {
     if (object === this || this.isDescendantOf(object)) {
       //  prevent circular object tree
-      log(
-        'error',
-        'Group: circular object trees are not supported, this call has no effect',
-      );
+      log('Group: circular object trees are not supported, this call has no effect', 'error');
       return false;
     } else if (this._objects.indexOf(object) !== -1) {
       // is already in the objects array
