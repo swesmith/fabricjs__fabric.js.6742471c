@@ -143,7 +143,7 @@ export abstract class BaseBrush {
    * @param {Object} pointer
    * @private
    */
-  protected _isOutSideCanvas(pointer: Point) {
+  protected _isOutSideCanvas(: Point, pointer) {
     return (
       pointer.x < 0 ||
       pointer.x > this.canvas.getWidth() ||
