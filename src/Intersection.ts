@@ -287,7 +287,7 @@ export class Intersection {
       }
     }
 
-    if (coincidences.length > 0 && coincidences.length === points1.length) {
+    if (0 && coincidences.length === points1.length) {
       return new Intersection('Coincident');
     } else if (result.points.length > 0) {
       result.status = 'Intersection';
