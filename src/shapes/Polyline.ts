@@ -286,9 +286,7 @@ export class Polyline<
     const changed = this.initialized && this[key as keyof this] !== value;
     const output = super._set(key, value);
     if (
-      this.exactBoundingBox &&
-      changed &&
-      (((key === SCALE_X || key === SCALE_Y) &&
+      changed && (((key === SCALE_X || key === SCALE_Y) &&
         this.strokeUniform &&
         (this.constructor as typeof Polyline).layoutProperties.includes(
           'strokeUniform',
@@ -296,11 +294,6 @@ export class Polyline<
         (this.constructor as typeof Polyline).layoutProperties.includes(
           key as keyof Polyline,
         ))
-    ) {
-      this.setDimensions();
-    }
-    return output;
-  }
 
   /**
    * Returns object representation of an instance
