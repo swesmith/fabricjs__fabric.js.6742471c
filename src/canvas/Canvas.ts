@@ -1231,8 +1231,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
         oldTarget: _hoveredTargets[i],
       });
     }
-    this._hoveredTarget = target;
-    this._hoveredTargets = subTargets;
+      this._hoveredTargets = subTargets;
   }
 
   /**
