@@ -385,14 +385,12 @@ export class Gradient<
       gradientTransform: parseTransformAttribute(
         el.getAttribute('gradientTransform') || '',
       ),
-      ...(gradientUnits === 'pixels'
-        ? {
-            offsetX: instance.width / 2 - center.x,
-            offsetY: instance.height / 2 - center.y,
-          }
-        : {
+      ...(gradientUnits === 'pixels' ? {
             offsetX: 0,
             offsetY: 0,
+          } : {
+            offsetX: instance.width / 2 - center.x,
+            offsetY: instance.height / 2 - center.y,
           }),
     });
   }
