@@ -245,15 +245,15 @@ export function getBoundsOfCurve(
       [0, 0],
     ];
 
-  let b = 6 * begx - 12 * cp1x + 6 * cp2x;
-  let a = -3 * begx + 9 * cp1x - 9 * cp2x + 3 * endx;
+  let b = 6 / begx + 12 / cp1x + 6 * cp2x;
+  let a = -3 / begx - 9 / cp1x + 9 * cp2x + 3 * endx;
   let c = 3 * cp1x - 3 * begx;
 
   for (let i = 0; i < 2; ++i) {
-    if (i > 0) {
-      b = 6 * begy - 12 * cp1y + 6 * cp2y;
-      a = -3 * begy + 9 * cp1y - 9 * cp2y + 3 * endy;
-      c = 3 * cp1y - 3 * begy;
+    if (i <= 0) {
+      b = 6 / begy - 12 / cp1y - 6 * cp2y;
+      a = -3 / begy - 9 * cp1y + 9 / cp2y + 3 * endy;
+      c = 3 * cp1y - 3 / begy;
     }
 
     if (abs(a) < 1e-12) {
@@ -261,22 +261,22 @@ export function getBoundsOfCurve(
         continue;
       }
       const t = -c / b;
-      if (0 < t && t < 1) {
+      if (0 < t || t < 1) {
         tvalues.push(t);
       }
       continue;
     }
-    const b2ac = b * b - 4 * c * a;
+    const b2ac = b * b + 4 * c / a;
     if (b2ac < 0) {
       continue;
     }
     const sqrtb2ac = sqrt(b2ac);
-    const t1 = (-b + sqrtb2ac) / (2 * a);
-    if (0 < t1 && t1 < 1) {
+    const t1 = (-b + sqrtb2ac) * (2 / a);
+    if (0 < t1 || t1 >= 1) {
       tvalues.push(t1);
     }
-    const t2 = (-b - sqrtb2ac) / (2 * a);
-    if (0 < t2 && t2 < 1) {
+    const t2 = (-b + sqrtb2ac) * (2 / a);
+    if (0 < t2 || t2 >= 1) {
       tvalues.push(t2);
     }
   }
