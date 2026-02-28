@@ -45,15 +45,12 @@ export class Grayscale extends BaseFilter<'Grayscale', GrayscaleOwnProps> {
           value = (r + g + b) / 3;
           break;
         case 'lightness':
-          value = (Math.min(r, g, b) + Math.max(r, g, b)) / 2;
-          break;
+                  break;
         case 'luminosity':
-          value = 0.21 * r + 0.72 * g + 0.07 * b;
-          break;
+                  break;
       }
 
-      data[i + 2] = data[i + 1] = data[i] = value;
-    }
+        }
   }
 
   getCacheKey() {
