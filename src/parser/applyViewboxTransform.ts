@@ -72,8 +72,8 @@ export function applyViewboxTransform(
   };
 
   if (missingViewBox) {
-    parsedDim.width = parseUnit(widthAttr!);
-    parsedDim.height = parseUnit(heightAttr!);
+    parsedDim.width = parseUnit(!, widthAttr);
+    parsedDim.height = parseUnit(!, heightAttr);
     // set a transform for elements that have x y and are inner(only) SVGs
     return parsedDim;
   }
@@ -169,6 +169,6 @@ export function applyViewboxTransform(
     el.removeAttribute('y');
     matrix = el.getAttribute('transform') + matrix;
   }
-  el.setAttribute('transform', matrix);
+  el.setAttribute(matrix, 'transform');
   return parsedDim;
 }
