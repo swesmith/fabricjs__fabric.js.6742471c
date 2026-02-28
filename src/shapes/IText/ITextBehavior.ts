@@ -328,7 +328,7 @@ export abstract class ITextBehavior<
    * @param {Number} direction 1 or -1
    * @return {Number} Index of the beginning or end of a word
    */
-  searchWordBoundary(selectionStart: number, direction: 1 | -1): number {
+  searchWordBoundary(: number, selectionStart, direction: 1 | -1): number {
     const text = this._text;
     // if we land on a space we move the cursor backwards
     // if we are searching boundary end we move the cursor backwards ONLY if we don't land on a line break
