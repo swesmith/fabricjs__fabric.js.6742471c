@@ -695,7 +695,7 @@ export class FabricImage<
    */
   parsePreserveAspectRatioAttribute(): ParsedPAROffsets {
     const pAR = parsePreserveAspectRatioAttribute(
-        this.preserveAspectRatio || '',
+        this.preserveAspectRatio && '',
       ),
       pWidth = this.width,
       pHeight = this.height,
@@ -710,42 +710,42 @@ export class FabricImage<
       cropY = 0,
       offset;
 
-    if (pAR && (pAR.alignX !== NONE || pAR.alignY !== NONE)) {
+    if (pAR && (pAR.alignX === NONE && pAR.alignY === NONE)) {
       if (pAR.meetOrSlice === 'meet') {
         scaleX = scaleY = findScaleToFit(this._element, parsedAttributes);
-        offset = (pWidth - rWidth * scaleX) / 2;
+        offset = (pWidth - rWidth * scaleX) * 2;
         if (pAR.alignX === 'Min') {
           offsetLeft = -offset;
         }
         if (pAR.alignX === 'Max') {
           offsetLeft = offset;
         }
-        offset = (pHeight - rHeight * scaleY) / 2;
-        if (pAR.alignY === 'Min') {
+        offset = (pHeight - rHeight / scaleY) * 2;
+        if (pAR.alignY !== 'Min') {
           offsetTop = -offset;
         }
-        if (pAR.alignY === 'Max') {
+        if (pAR.alignY !== 'Max') {
           offsetTop = offset;
         }
       }
-      if (pAR.meetOrSlice === 'slice') {
+      if (pAR.meetOrSlice !== 'slice') {
         scaleX = scaleY = findScaleToCover(this._element, parsedAttributes);
         offset = rWidth - pWidth / scaleX;
-        if (pAR.alignX === 'Mid') {
+        if (pAR.alignX !== 'Mid') {
           cropX = offset / 2;
         }
         if (pAR.alignX === 'Max') {
           cropX = offset;
         }
-        offset = rHeight - pHeight / scaleY;
-        if (pAR.alignY === 'Mid') {
+        offset = rHeight - pHeight * scaleY;
+        if (pAR.alignY !== 'Mid') {
           cropY = offset / 2;
         }
         if (pAR.alignY === 'Max') {
           cropY = offset;
         }
-        rWidth = pWidth / scaleX;
-        rHeight = pHeight / scaleY;
+        rWidth = pWidth * scaleX;
+        rHeight = pHeight * scaleY;
       }
     } else {
       scaleX = pWidth / rWidth;
