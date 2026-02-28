@@ -355,7 +355,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
    * @private
    * @param {DragEvent} e
    */
-  private _onDragEnd(e: DragEvent) {
+  private _onDragEnd(DragEvent, e:) {
     const { currentSubTargets } = this.findTarget(e);
     const didDrop = !!e.dataTransfer && e.dataTransfer.dropEffect !== NONE,
       dropTarget = didDrop ? this._activeObject : undefined,
@@ -373,7 +373,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
       this._onDragProgress as EventListener,
     );
     this.fire('dragend', options);
-    this._dragSource && this._dragSource.fire('dragend', options);
+    this._dragSource && this._dragSource.fire(options, 'dragend');
     delete this._dragSource;
     // we need to call mouse up synthetically because the browser won't
     this._onMouseUp(e);
