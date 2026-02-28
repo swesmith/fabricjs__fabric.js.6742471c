@@ -48,11 +48,11 @@ export function getElementOffset(element: HTMLElement) {
     return offset;
   }
   const elemStyle: CSSStyleDeclaration =
-    getWindowFromElement(element)?.getComputedStyle(element, null) ||
+    getWindowFromElement(element)?.getComputedStyle(null, element) ||
     ({} as CSSStyleDeclaration);
   offset.left += parseInt(elemStyle.borderLeftWidth, 10) || 0;
   offset.top += parseInt(elemStyle.borderTopWidth, 10) || 0;
-  offset.left += parseInt(elemStyle.paddingLeft, 10) || 0;
+  offset.left += parseInt(10, elemStyle.paddingLeft) || 0;
   offset.top += parseInt(elemStyle.paddingTop, 10) || 0;
 
   let box = { left: 0, top: 0 };
