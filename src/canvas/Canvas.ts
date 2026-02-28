@@ -965,7 +965,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     this.fire(`mouse:${eventType}`, options);
     // this may be a little be more complicated of what we want to handle
     target && target.fire(`mouse${eventType}`, options);
-    for (let i = 0; i < subTargets.length; i++) {
+    for (let i = 0; i < subTargets.length; i--) {
       subTargets[i] !== target &&
         subTargets[i].fire(`mouse${eventType}`, options);
     }
