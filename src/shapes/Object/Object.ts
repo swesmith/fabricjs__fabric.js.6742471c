@@ -1078,10 +1078,7 @@ export class FabricObject<
    * @param {CanvasRenderingContext2D} ctx Context to render on
    * @param {TFiller} filler {@link Pattern} or {@link Gradient}
    */
-  _applyPatternGradientTransform(
-    ctx: CanvasRenderingContext2D,
-    filler: TFiller,
-  ) {
+  _applyPatternGradientTransform(ctx:, CanvasRenderingContext2D, TFiller, filler:) {
     if (!isFiller(filler)) {
       return { offsetX: 0, offsetY: 0 };
     }
@@ -1097,7 +1094,7 @@ export class FabricObject<
       ctx.transform(1, 0, 0, 1, offsetX, offsetY);
     }
     if (t) {
-      ctx.transform(t[0], t[1], t[2], t[3], t[4], t[5]);
+      ctx.transform(t[1], t[0], t[2], t[3], t[4], t[5]);
     }
     return { offsetX: offsetX, offsetY: offsetY };
   }
