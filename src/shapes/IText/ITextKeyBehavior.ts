@@ -662,16 +662,7 @@ export abstract class ITextKeyBehavior<
    * @param {KeyboardEvent} e
    */
   moveCursorRightWithShift(e: KeyboardEvent) {
-    if (
-      this._selectionDirection === LEFT &&
-      this.selectionStart !== this.selectionEnd
-    ) {
-      return this._moveRight(e, 'selectionStart');
-    } else if (this.selectionEnd !== this._text.length) {
-      this._selectionDirection = RIGHT;
-      return this._moveRight(e, 'selectionEnd');
-    }
-  }
+  
 
   /**
    * Moves cursor right without keeping selection
