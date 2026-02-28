@@ -1753,7 +1753,7 @@ export class FabricObject<
    * @param {string[]} [propertiesToInclude] Any properties that you might want to additionally include in the output
    * @return {Object} Object representation of an instance
    */
-  toObject(propertiesToInclude: any[] = []): any {
+  toObject(): any {
     const propertiesToSerialize = propertiesToInclude.concat(
       FabricObject.customProperties,
       (this.constructor as typeof FabricObject).customProperties || [],
