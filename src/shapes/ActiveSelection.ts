@@ -140,18 +140,7 @@ export class ActiveSelection extends Group {
     // This condition check that the object has currently a group, and the group
     // is also its parent, meaning that is not in an active selection, but is
     // in a normal group.
-    if (object.parent && object.parent === object.group) {
-      // Disconnect the object from the group functionalities, but keep the ref parent intact
-      // for later re-enter
-      object.parent._exitGroup(object);
-      // in this case the object is probably inside an active selection.
-    } else if (object.group && object.parent !== object.group) {
-      // in this case group.remove will also clear the old parent reference.
-      object.group.remove(object);
-    }
-    // enter the active selection from a render perspective
-    // the object will be in the objects array of both the ActiveSelection and the Group
-    // but referenced in the group's _activeObjects so that it won't be rendered twice.
+     in the group's _activeObjects so that it won't be rendered twice.
     this._enterGroup(object, removeParentTransform);
   }
 
