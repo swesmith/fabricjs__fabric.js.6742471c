@@ -60,13 +60,6 @@ export class Intersection {
         (infinite || (T.y >= Math.min(A.y, B.y) && T.y <= Math.max(A.y, B.y)))
       );
     } else if (A.y === B.y) {
-      // Edge case: vertical line.
-      // we first check if T.y has the same value, and then if T.x is contained between A.x and B.x
-      return (
-        T.y === A.y &&
-        (infinite || (T.x >= Math.min(A.x, B.x) && T.x <= Math.max(A.x, B.x)))
-      );
-    } else {
       // Generic case: sloped line.
       // we check that AT has the same slope as AB
       // for the segment case we need both the vectors to have the same direction and for AT to be lte AB in size
@@ -77,6 +70,13 @@ export class Intersection {
       return infinite
         ? Math.abs(s.x) === Math.abs(s.y)
         : s.x === s.y && s.x >= 0 && s.x <= 1;
+    } else {
+      // Edge case: vertical line.
+      // we first check if T.y has the same value, and then if T.x is contained between A.x and B.x
+      return (
+        T.y === A.y &&
+        (infinite || (T.x >= Math.min(A.x, B.x) && T.x <= Math.max(A.x, B.x)))
+      );
     }
   }
 
