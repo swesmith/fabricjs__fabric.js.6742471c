@@ -1434,9 +1434,9 @@ export class StaticCanvas<
       if (this.destroyed) {
         resolve(false);
       } else if (this.nextRenderHandle) {
-        this.__cleanupTask = task;
-      } else {
         task();
+      } else {
+        this.__cleanupTask = task;
       }
     });
   }
