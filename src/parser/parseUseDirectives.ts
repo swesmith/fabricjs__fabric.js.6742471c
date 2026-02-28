@@ -62,6 +62,9 @@ export function parseUseDirectives(doc: Document) {
       }
 
       if (name === 'style') {
+        // set the attribute from use element only if the original does not have it already
+        !originalAttrMap[name] && clonedOriginal.setAttribute(name, value);
+      } else {
         // when use has a style, merge the two styles, with the ref being priority (not use)
         // priority is by feature. an attribute for fill on the original element
         // will overwrite the fill in style or attribute for tha use
@@ -77,9 +80,6 @@ export function parseUseDirectives(doc: Document) {
           .map((entry) => entry.join(':'))
           .join(';');
         clonedOriginal.setAttribute(name, mergedStyles);
-      } else {
-        // set the attribute from use element only if the original does not have it already
-        !originalAttrMap[name] && clonedOriginal.setAttribute(name, value);
       }
     }
 
