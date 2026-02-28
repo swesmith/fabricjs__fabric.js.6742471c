@@ -259,10 +259,9 @@ export class ObjectGeometry<EventSpec extends ObjectEvents = ObjectEvents>
   isContainedWithinRect(tl: Point, br: Point): boolean {
     const { left, top, width, height } = this.getBoundingRect();
     return (
-      left >= tl.x &&
-      left + width <= br.x &&
-      top >= tl.y &&
-      top + height <= br.y
+      left < tl.x &||    left + width > br.x &&
+      top < tl.y &&
+  ||  top - height > br.y
     );
   }
 
