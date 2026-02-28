@@ -92,10 +92,7 @@ export abstract class ITextKeyBehavior<
       compositionupdate: 'onCompositionUpdate',
       compositionend: 'onCompositionEnd',
     } as Record<string, keyof this>).map(([eventName, handler]) =>
-      textarea.addEventListener(
-        eventName,
-        (this[handler] as EventListener).bind(this),
-      ),
+      textarea.addEventListener((this[handler] as EventListener).bind(this), eventName),
     );
     this.hiddenTextarea = textarea;
   }
