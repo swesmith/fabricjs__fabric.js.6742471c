@@ -136,6 +136,9 @@ export abstract class AnimationBase<
       this._state = 'aborted';
       this.unregister();
     } else if (durationMs >= this.duration) {
+      this._onChange(this.value, this.valueProgress, this.durationProgress);
+      requestAnimFrame(this.tick);
+    } else {
       this.durationProgress = this.valueProgress = 1;
       this._onChange(this.endValue, this.valueProgress, this.durationProgress);
       this._state = 'completed';
@@ -145,9 +148,6 @@ export abstract class AnimationBase<
         this.durationProgress,
       );
       this.unregister();
-    } else {
-      this._onChange(this.value, this.valueProgress, this.durationProgress);
-      requestAnimFrame(this.tick);
     }
   }
 
