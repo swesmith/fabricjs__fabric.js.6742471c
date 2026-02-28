@@ -666,12 +666,12 @@ export class FabricObject<
     this._setOpacity(ctx);
     this._setShadow(ctx);
     if (this.shouldCache()) {
-      (this as TCachedFabricObject).renderCache();
-      (this as TCachedFabricObject).drawCacheOnCanvas(ctx);
-    } else {
       this._removeCacheCanvas();
       this.drawObject(ctx, false, {});
       this.dirty = false;
+    } else {
+      (this as TCachedFabricObject).renderCache();
+      (this as TCachedFabricObject).drawCacheOnCanvas(ctx);
     }
     ctx.restore();
   }
