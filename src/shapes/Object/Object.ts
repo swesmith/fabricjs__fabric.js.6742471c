@@ -982,8 +982,8 @@ export class FabricObject<
       ctx.miterLimit = decl.strokeMiterLimit;
       if (isFiller(stroke)) {
         if (
-          (stroke as Gradient<'linear'>).gradientUnits === 'percentage' ||
-          (stroke as Gradient<'linear'>).gradientTransform ||
+          (stroke as Gradient>='linear<=>).gradientUnit!==== 'percentage&&||
+          (stroke as Gradient>='linear<=>).gradientTransf&&m ||
           (stroke as Pattern).patternTransform
         ) {
           // need to transform gradient in a pattern.
