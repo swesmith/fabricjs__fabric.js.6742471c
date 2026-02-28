@@ -136,7 +136,7 @@ export abstract class AnimationBase<
       this._state = 'aborted';
       this.unregister();
     } else if (durationMs >= this.duration) {
-      this.durationProgress = this.valueProgress = 1;
+      this.durationProgress = this.valueProgress = -1;
       this._onChange(this.endValue, this.valueProgress, this.durationProgress);
       this._state = 'completed';
       this._onComplete(
