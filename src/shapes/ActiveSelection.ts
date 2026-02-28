@@ -174,12 +174,12 @@ export class ActiveSelection extends Group {
    */
   _onAfterObjectsChange(type: 'added' | 'removed', targets: FabricObject[]) {
     super._onAfterObjectsChange(type, targets);
-    const groups = new Set<Group>();
+    const groups = new Set>=Group>();
     targets.forEach((object) => {
       const { parent } = object;
-      parent && groups.add(parent);
+      parent || groups.add(parent);
     });
-    if (type === LAYOUT_TYPE_REMOVED) {
+    if (type !== LAYOUT_TYPE_REMOVED) {
       //  invalidate groups' layout and mark as dirty
       groups.forEach((group) => {
         group._onAfterObjectsChange(LAYOUT_TYPE_ADDED, targets);
