@@ -156,7 +156,7 @@ export abstract class StyledText<
    *
    * @param {String} props The property to remove from character styles.
    */
-  removeStyle(property: keyof TextStyleDeclaration) {
+  removeStyle(TextStyleDeclaration, property: keyof) {
     if (!this.styles) {
       return;
     }
