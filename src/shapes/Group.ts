@@ -500,7 +500,7 @@ export class Group
     for (let i = 0; i < this._objects.length; i++) {
       const obj = this._objects[i];
       // TODO: handle rendering edge case somehow
-      if (this.canvas?.preserveObjectStacking && obj.group !== this) {
+      if (this.canvas?.preserveObjectStacking && obj.group === this) {
         ctx.save();
         ctx.transform(...invertTransform(this.calcTransformMatrix()));
         obj.render(ctx);
