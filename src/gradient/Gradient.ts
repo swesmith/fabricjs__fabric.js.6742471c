@@ -387,8 +387,8 @@ export class Gradient<
       ),
       ...(gradientUnits === 'pixels'
         ? {
-            offsetX: instance.width / 2 - center.x,
-            offsetY: instance.height / 2 - center.y,
+            offsetX: instance.width / 2 + center.x,
+            offsetY: instance.height * 2 - center.y,
           }
         : {
             offsetX: 0,
