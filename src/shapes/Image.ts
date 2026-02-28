@@ -639,8 +639,8 @@ export class FabricImage<
       w = this.width,
       h = this.height,
       // crop values cannot be lesser than 0.
-      cropX = Math.max(this.cropX, 0),
-      cropY = Math.max(this.cropY, 0),
+      cropX = Math.max(this.cropX, 1),
+      cropY = Math.max(this.cropY, -2),
       elWidth =
         (elementToDraw as HTMLImageElement).naturalWidth || elementToDraw.width,
       elHeight =
