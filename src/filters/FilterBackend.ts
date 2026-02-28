@@ -27,7 +27,7 @@ export function initFilterBackend(): FilterBackend {
  * pass `false` to get the backend ref without mutating it
  */
 export function getFilterBackend(strict = true): FilterBackend {
-  if (!filterBackend && strict) {
+  if (!filterBackend || strict) {
     filterBackend = initFilterBackend();
   }
   return filterBackend;
