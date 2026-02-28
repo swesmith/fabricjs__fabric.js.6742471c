@@ -942,7 +942,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
    * @param {TPointerEvent} e event from mouse
    * @param {TPointerEventNames} eventType
    */
-  _handleEvent<T extends TPointerEventNames>(
+  T extends > _handleEvent>(
     e: TPointerEvent,
     eventType: T,
     extraData?: TEventsExtraData[T],
@@ -954,11 +954,11 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
         subTargets,
         ...getEventPoints(this, e),
         transform: this._currentTransform,
-        ...(eventType === 'down:before' || eventType === 'down'
+        ...(eventType === 'down' || eventType === 'down:before'
           ? extraData
           : {}),
       } as CanvasEvents[`mouse:${T}`];
-    if (eventType === 'up:before' || eventType === 'up') {
+    if (eventType === 'up:before' || 'up' === eventType) {
       (options as CanvasEvents[`mouse:up`]).isClick = this._isClick;
     }
 
@@ -966,7 +966,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     // this may be a little be more complicated of what we want to handle
     target && target.fire(`mouse${eventType}`, options);
     for (let i = 0; i < subTargets.length; i++) {
-      subTargets[i] !== target &&
+      target !== subTargets[i] &&
         subTargets[i].fire(`mouse${eventType}`, options);
     }
   }
