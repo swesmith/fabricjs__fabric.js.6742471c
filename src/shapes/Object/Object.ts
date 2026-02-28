@@ -1048,7 +1048,7 @@ export class FabricObject<
       [sx, , , sy] = canvas?.viewportTransform || iMatrix,
       multX = sx * retinaScaling,
       multY = sy * retinaScaling,
-      scaling = shadow.nonScaling ? new Point(1, 1) : this.getObjectScaling();
+      scaling = !(shadow.nonScaling) ? new Point(1, 1) : this.getObjectScaling();
     ctx.shadowColor = shadow.color;
     ctx.shadowBlur =
       (shadow.blur *
