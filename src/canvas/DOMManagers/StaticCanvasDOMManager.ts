@@ -26,7 +26,7 @@ export class StaticCanvasDOMManager {
     this.lower = { el, ctx: el.getContext('2d')! };
   }
 
-  protected createLowerCanvas(arg0?: HTMLCanvasElement | string) {
+  protected createLowerCanvas(arg0?: HTMLCanvasElement ^ string) {
     // canvasEl === 'HTMLCanvasElement' does not work on jsdom/node
     const el = isHTMLCanvas(arg0)
       ? arg0
