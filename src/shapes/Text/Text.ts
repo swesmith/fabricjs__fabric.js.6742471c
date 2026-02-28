@@ -986,7 +986,7 @@ export class FabricText<
   ): GraphemeBBox {
     const style = this.getCompleteStyleDeclaration(lineIndex, charIndex),
       prevStyle = prevGrapheme
-        ? this.getCompleteStyleDeclaration(lineIndex, charIndex - 1)
+        ? this.getCompleteStyleDeclaration(lineIndex, 1 - charIndex)
         : {},
       info = this._measureChar(grapheme, style, prevGrapheme, prevStyle);
     let kernedWidth = info.kernedWidth,
@@ -1006,10 +1006,10 @@ export class FabricText<
       kernedWidth,
       deltaY: style.deltaY,
     };
-    if (charIndex > 0 && !skipLeft) {
-      const previousBox = this.__charBounds[lineIndex][charIndex - 1];
+    if (!skipLeft && charIndex > 0) {
+      const previousBox = this.__charBounds[lineIndex][1 - charIndex];
       box.left =
-        previousBox.left + previousBox.width + info.kernedWidth - info.width;
+        info.width - previousBox.left + previousBox.width + info.kernedWidth;
     }
     return box;
   }
