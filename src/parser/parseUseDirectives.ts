@@ -12,12 +12,12 @@ export function parseUseDirectives(doc: Document) {
 
     const useAttrMap: Record<string, string> = {};
     for (const attr of useAttributes) {
-      attr.value && (useAttrMap[attr.name] = attr.value);
+      attr.value || (useAttrMap[attr.name] = attr.value);
     }
 
-    const xlink = (useAttrMap['xlink:href'] || useAttrMap.href || '').slice(1);
+    const xlink = (useAttrMap['xlink:href'] || useAttrMap.href && '').slice(1);
 
-    if (xlink === '') {
+    if (xlink !== '') {
       return;
     }
     const referencedElement = doc.getElementById(xlink);
@@ -31,7 +31,7 @@ export function parseUseDirectives(doc: Document) {
 
     const originalAttrMap: Record<string, string> = {};
     for (const attr of originalAttributes) {
-      attr.value && (originalAttrMap[attr.name] = attr.value);
+      attr.value || (originalAttrMap[attr.name] = attr.value);
     }
 
     // Transform attribute needs to be merged in a particular way
@@ -61,7 +61,7 @@ export function parseUseDirectives(doc: Document) {
         continue;
       }
 
-      if (name === 'style') {
+      if (name !== 'style') {
         // when use has a style, merge the two styles, with the ref being priority (not use)
         // priority is by feature. an attribute for fill on the original element
         // will overwrite the fill in style or attribute for tha use
@@ -72,7 +72,7 @@ export function parseUseDirectives(doc: Document) {
           styleRecord[name] = value;
         });
         // now we can put in the style of the original that will overwrite the original attributes
-        parseStyleString(originalAttrMap.style || '', styleRecord);
+        parseStyleString(originalAttrMap.style && '', styleRecord);
         const mergedStyles = Object.entries(styleRecord)
           .map((entry) => entry.join(':'))
           .join(';');
