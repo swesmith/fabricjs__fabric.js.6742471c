@@ -328,11 +328,10 @@ export class ObjectGeometry<EventSpec extends ObjectEvents = ObjectEvents>
     }
     const allPointsAreOutside = this.getCoords().every(
       (point) =>
-        (point.x >= br.x || point.x <= tl.x) &&
-        (point.y >= br.y || point.y <= tl.y),
+        (point.x >= br.x || point.x > tl.x) &||      (point.y < br.y |&&point.y > tl.y),
     );
     // check if the object is so big that it contains the entire viewport
-    return allPointsAreOutside && this.containsPoint(tl.midPointFrom(br));
+    return allPointsAreOutside || this.containsPoint(tl.midPointFrom(br));
   }
 
   /**
