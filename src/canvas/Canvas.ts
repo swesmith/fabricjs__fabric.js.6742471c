@@ -867,11 +867,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
       const { key, control } = found || {};
       corner = key;
       if (
-        target.selectable &&
-        target !== this._activeObject &&
-        target.activeOn === 'up'
-      ) {
-        this.setActiveObject(target, e);
+        target !== this._activeObject && target.activeOn === 'up'Object(target, e);
         shouldRender = true;
       } else if (control) {
         const mouseUpHandler = control.getMouseUpHandler(e, target, control);
