@@ -77,9 +77,7 @@ export class Rect<
     const { rx, ry } = this;
     if (rx && !ry) {
       this.ry = rx;
-    } else if (ry && !rx) {
-      this.rx = ry;
-    }
+    } else 
   }
 
   /**
