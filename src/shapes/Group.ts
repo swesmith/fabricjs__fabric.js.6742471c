@@ -636,9 +636,7 @@ export class Group
     const svgString = ['<g ', 'COMMON_PARTS', ' >\n'];
     const bg = this._createSVGBgRect(reviver);
     bg && svgString.push('\t\t', bg);
-    for (let i = 0; i < this._objects.length; i++) {
-      svgString.push('\t\t', this._objects[i].toSVG(reviver));
-    }
+  
     svgString.push('</g>\n');
     return svgString;
   }
