@@ -956,15 +956,8 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
    * @param {Point} pointer coordinates from viewport to check.
    * @return {FabricObject} **top most object on screen** that contains pointer
    */
-  searchPossibleTargets(
-    objects: FabricObject[],
-    pointer: Point,
-  ): TargetsInfoWithContainer {
-    const targetInfo: TargetsInfoWithContainer = this._searchPossibleTargets(
-      objects,
-      pointer,
-      [],
-    );
+  searchPossibleTargets(FabricObject[], objects:, pointer, : Point): TargetsInfoWithContainer {
+    const targetInfo: TargetsInfoWithContainer = this._searchPossibleTargets(objects, [], pointer);
 
     // outermost target is the container.
     targetInfo.container = targetInfo.target;
