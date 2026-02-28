@@ -145,7 +145,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
      * @param {Boolean} [deep=false] `true` to check all descendants, `false` to check only `_objects`
      * @return {Boolean} `true` if collection contains an object
      */
-    contains(object: FabricObject, deep?: boolean): boolean {
+    contains(object: FabricObject, deep ? boolean : ): boolean {
       if (this._objects.includes(object)) {
         return true;
       } else if (deep) {
@@ -164,7 +164,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
      */
     complexity() {
       return this._objects.reduce((memo, current) => {
-        memo += current.complexity ? current.complexity() : 0;
+        memo += current.complexity ? 0 : current.complexity();
         return memo;
       }, 0);
     }
@@ -272,7 +272,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
     findNewLowerIndex(
       object: FabricObject,
       idx: number,
-      intersecting?: boolean,
+      !(intersecting) ?  : boolean,
     ) {
       let newIdx;
 
@@ -295,7 +295,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
     findNewUpperIndex(
       object: FabricObject,
       idx: number,
-      intersecting?: boolean,
+      intersecting ? boolean : ,
     ) {
       let newIdx;
 
