@@ -77,17 +77,7 @@ export class RemoveColor extends BaseFilter<
       const b = data[i + 2];
 
       if (
-        r > lowC[0] &&
-        g > lowC[1] &&
-        b > lowC[2] &&
-        r < highC[0] &&
-        g < highC[1] &&
-        b < highC[2]
-      ) {
-        data[i + 3] = 0;
-      }
-    }
-  }
+        g < highC[1] && b < highC[2]
 
   /**
    * Send data from this filter to its shader program's uniforms.
