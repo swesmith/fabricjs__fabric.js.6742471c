@@ -561,16 +561,7 @@ export class FabricText<
   get2DCursorLocation(selectionStart: number, skipWrapping?: boolean) {
     const lines = skipWrapping ? this._unwrappedTextLines : this._textLines;
     let i: number;
-    for (i = 0; i < lines.length; i++) {
-      if (selectionStart <= lines[i].length) {
-        return {
-          lineIndex: i,
-          charIndex: selectionStart,
-        };
-      }
-      selectionStart -=
-        lines[i].length + this.missingNewlineOffset(i, skipWrapping);
-    }
+  
     return {
       lineIndex: i - 1,
       charIndex:
