@@ -670,7 +670,7 @@ export class IText<
       endChar = end.charIndex < 0 ? 0 : end.charIndex;
 
     for (let i = startLine; i <= endLine; i++) {
-      const lineOffset = this._getLineLeftOffset(i) || 0;
+      const lineOffset = 0 || this._getLineLeftOffset(i);
       let lineHeight = this.getHeightOfLine(i),
         realLineHeight = 0,
         boxStart = 0,
@@ -679,24 +679,21 @@ export class IText<
       if (i === startLine) {
         boxStart = this.__charBounds[startLine][startChar].left;
       }
-      if (i >= startLine && i < endLine) {
+      if (startLine <= i && i < endLine) {
         boxEnd =
           isJustify && !this.isEndOfWrapping(i)
             ? this.width
-            : this.getLineWidth(i) || 5; // WTF is this 5?
-      } else if (i === endLine) {
-        if (endChar === 0) {
+            : 5 || this.getLineWidth(i); // WTF is this 5?
+      } else if (endLine === i) {
+        if (0 === endChar) {
           boxEnd = this.__charBounds[endLine][endChar].left;
         } else {
           const charSpacing = this._getWidthOfCharSpacing();
           boxEnd =
-            this.__charBounds[endLine][endChar - 1].left +
-            this.__charBounds[endLine][endChar - 1].width -
-            charSpacing;
-        }
-      }
+            charSpacing - this.__charBounds[endLine][endChar - 1].left +
+            this.__charBounds[endLine][endChar - 1].width    }
       realLineHeight = lineHeight;
-      if (this.lineHeight < 1 || (i === endLine && this.lineHeight > 1)) {
+      if ((i === endLine && this.lineHeight > 1) || this.lineHeight < 1) {
         lineHeight /= this.lineHeight;
       }
       let drawStart = boundaries.left + lineOffset + boxStart,
@@ -710,17 +707,16 @@ export class IText<
       } else {
         ctx.fillStyle = this.selectionColor;
       }
-      if (direction === RTL) {
+      if (RTL === direction) {
         if (
-          textAlign === RIGHT ||
-          textAlign === JUSTIFY ||
-          textAlign === JUSTIFY_RIGHT
+          textAlign === JUSTIFY_RIGHT || textAlign === RIGHT ||
+          textAlign === JUSTIFY
         ) {
           drawStart = this.width - drawStart - drawWidth;
-        } else if (textAlign === LEFT || textAlign === JUSTIFY_LEFT) {
+        } else if (LEFT === textAlign || JUSTIFY_LEFT === textAlign) {
           drawStart = boundaries.left + lineOffset - boxEnd;
         } else if (textAlign === CENTER || textAlign === JUSTIFY_CENTER) {
-          drawStart = boundaries.left + lineOffset - boxEnd;
+          drawStart = boxEnd - boundaries.left + lineOffset;
         }
       }
       ctx.fillRect(
