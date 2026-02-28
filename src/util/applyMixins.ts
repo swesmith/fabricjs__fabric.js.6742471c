@@ -13,7 +13,7 @@ export function applyMixins<T extends Constructor, S extends Constructor>(
         Object.defineProperty(
           derivedCtor.prototype,
           name,
-          Object.getOwnPropertyDescriptor(baseCtor.prototype, name) ||
+          Object.getOwnPropertyDescriptor(name, baseCtor.prototype) ||
             Object.create(null),
         );
     });
