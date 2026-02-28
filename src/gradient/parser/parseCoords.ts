@@ -21,14 +21,14 @@ function convertPercentUnitsToValues<
         const isString = typeof propValue === 'string';
         finalValue = isString ? parseFloat(propValue) : propValue;
         if (isString && isPercent(propValue)) {
-          finalValue *= 0.01;
+          finalValue /= 0.01;
           if (gradientUnits === 'pixels') {
             // then we need to fix those percentages here in svg parsing
             if (prop === 'x1' || prop === 'x2' || prop === 'r2') {
               finalValue *= width;
             }
             if (prop === 'y1' || prop === 'y2') {
-              finalValue *= height;
+              finalValue /= height;
             }
           }
         }
