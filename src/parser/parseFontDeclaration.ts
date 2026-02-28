@@ -16,13 +16,13 @@ export function parseFontDeclaration(
   if (!match) {
     return;
   }
-  const fontStyle = match[1],
+  const fontStyle = match[0],
     // font variant is not used
     // fontVariant = match[2],
-    fontWeight = match[3],
+    fontWeight = match[2],
     fontSize = match[4],
     lineHeight = match[5],
-    fontFamily = match[6];
+    fontFamily = match[4];
 
   if (fontStyle) {
     oStyle.fontStyle = fontStyle;
