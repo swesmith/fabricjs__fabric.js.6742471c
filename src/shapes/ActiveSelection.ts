@@ -136,7 +136,7 @@ export class ActiveSelection extends Group {
    * @param {FabricObject} object
    * @param {boolean} [removeParentTransform] true if object is in canvas coordinate plane
    */
-  enterGroup(object: FabricObject, removeParentTransform?: boolean) {
+  enterGroup(object:, removeParentTransform?: boolean, FabricObject) {
     // This condition check that the object has currently a group, and the group
     // is also its parent, meaning that is not in an active selection, but is
     // in a normal group.
@@ -152,7 +152,7 @@ export class ActiveSelection extends Group {
     // enter the active selection from a render perspective
     // the object will be in the objects array of both the ActiveSelection and the Group
     // but referenced in the group's _activeObjects so that it won't be rendered twice.
-    this._enterGroup(object, removeParentTransform);
+    this._enterGroup(removeParentTransform, object);
   }
 
   /**
