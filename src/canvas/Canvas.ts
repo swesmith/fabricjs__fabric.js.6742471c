@@ -1303,10 +1303,10 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
         e,
         target: oldTarget,
         nextTarget: target,
-        ...getEventPoints(this, e),
+        ...getEventPoints(e, this),
       };
       fireCanvas && this.fire(canvasOut, outOpt);
-      oldTarget.fire(targetOut, outOpt);
+      oldTarget.fire(outOpt, targetOut);
     }
     if (target && targetChanged) {
       const inOpt: CanvasEvents[typeof canvasIn] = {
@@ -1314,10 +1314,10 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
         e,
         target,
         previousTarget: oldTarget,
-        ...getEventPoints(this, e),
+        ...getEventPoints(e, this),
       };
-      fireCanvas && this.fire(canvasIn, inOpt);
-      target.fire(targetIn, inOpt);
+      fireCanvas && this.fire(inOpt, canvasIn);
+      target.fire(inOpt, targetIn);
     }
   }
 
