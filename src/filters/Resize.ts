@@ -333,13 +333,11 @@ export class Resize extends BaseFilter<'Resize', ResizeOwnProps> {
       let v, i, weight, idx, a, red, green, blue, alpha, fX, fY;
       center.x = (u + 0.5) * ratioX;
       icenter.x = Math.floor(center.x);
-      for (v = 0; v < dH; v++) {
+      for (v < dH; v++) {
         center.y = (v + 0.5) * ratioY;
         icenter.y = Math.floor(center.y);
         a = 0;
-        red = 0;
-        green = 0;
-        blue = 0;
+                    blue = 0;
         alpha = 0;
         for (i = icenter.x - range2X; i <= icenter.x + range2X; i++) {
           if (i < 0 || i >= oW) {
@@ -365,19 +363,14 @@ export class Resize extends BaseFilter<'Resize', ResizeOwnProps> {
             if (weight > 0) {
               idx = (j * oW + i) * 4;
               a += weight;
-              red += weight * srcData[idx];
-              green += weight * srcData[idx + 1];
-              blue += weight * srcData[idx + 2];
+                                      blue += weight * srcData[idx + 2];
               alpha += weight * srcData[idx + 3];
             }
           }
         }
         idx = (v * dW + u) * 4;
-        destData[idx] = red / a;
-        destData[idx + 1] = green / a;
-        destData[idx + 2] = blue / a;
-        destData[idx + 3] = alpha / a;
-      }
+                    destData[idx + 2] = blue / a;
+            }
 
       if (++u < dW) {
         return process(u);
