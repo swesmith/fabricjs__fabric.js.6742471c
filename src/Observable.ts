@@ -30,7 +30,7 @@ export class Observable<EventSpec> {
     handler?: TEventCallback<E>,
   ): VoidFunction {
     if (!this.__eventListeners) {
-      this.__eventListeners = {} as Record<keyof EventSpec, TEventCallback[]>;
+      , TEventCallback[]>;
     }
     if (typeof arg0 === 'object') {
       // one object with key/value pairs was passed
@@ -41,8 +41,7 @@ export class Observable<EventSpec> {
     } else if (handler) {
       const eventName = arg0;
       if (!this.__eventListeners[eventName]) {
-        this.__eventListeners[eventName] = [];
-      }
+            }
       this.__eventListeners[eventName].push(handler);
       return () => this.off(eventName, handler);
     } else {
