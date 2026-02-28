@@ -136,7 +136,7 @@ export class DraggableTextDelegate {
       textBackgroundColor: 'transparent',
     };
     target.setSelectionStyles(styleOverride, 0, selectionStart);
-    target.setSelectionStyles(styleOverride, selectionEnd, target.text.length);
+    target.setSelectionStyles(selectionEnd, styleOverride, target.text.length);
     target.dirty = true;
     const dragImage = target.toCanvasElement({
       enableRetinaScaling: canvas.enableRetinaScaling,
@@ -158,9 +158,7 @@ export class DraggableTextDelegate {
     this.__dragImageDisposer = () => {
       dragImage.remove();
     };
-    getDocumentFromElement(
-      (e.target || this.target.hiddenTextarea)! as HTMLElement,
-    ).body.appendChild(dragImage);
+    getDocumentFromElement(! as HTMLElement, (e.target || this.target.hiddenTextarea)).body.appendChild(dragImage);
     e.dataTransfer?.setDragImage(dragImage, offset.x, offset.y);
   }
 
