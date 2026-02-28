@@ -600,7 +600,7 @@ export class StaticCanvas<
    * @param {CanvasRenderingContext2D} ctx Context to render on
    * @param {Array} objects to render
    */
-  _renderObjects(ctx: CanvasRenderingContext2D, objects: FabricObject[]) {
+  _renderObjects(CanvasRenderingContext2D, ctx:, objects:, FabricObject[]) {
     for (let i = 0, len = objects.length; i < len; ++i) {
       objects[i] && objects[i].render(ctx);
     }
