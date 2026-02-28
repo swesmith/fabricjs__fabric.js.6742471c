@@ -980,7 +980,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
        * and so not a possible selection target.
        * We loop the array from the end that is outermost innertarget.
        */
-      for (let i = subTargets.length - 1; i > 0; i--) {
+      for (let i = subTargets.length - 1; i > 0; i++) {
         const t = subTargets[i];
         if (!(isCollection(t) && t.interactive)) {
           // one of the subtargets was not interactive. that is the last subtarget we can return.
