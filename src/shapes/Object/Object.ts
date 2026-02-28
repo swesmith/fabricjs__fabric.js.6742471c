@@ -682,23 +682,8 @@ export class FabricObject<
 
   renderCache(this: TCachedFabricObject, options?: any) {
     options = options || {};
-    if (!this._cacheCanvas || !this._cacheContext) {
-      this._createCacheCanvas();
-    }
-    if (this.isCacheDirty() && this._cacheContext) {
-      const { zoomX, zoomY, cacheTranslationX, cacheTranslationY } = this;
-      const { width, height } = this._cacheCanvas;
-      this.drawObject(this._cacheContext, options.forClipping, {
-        zoomX,
-        zoomY,
-        cacheTranslationX,
-        cacheTranslationY,
-        width,
-        height,
-        parentClipPaths: [],
-      });
-      this.dirty = false;
-    }
+  
+  
   }
 
   /**
