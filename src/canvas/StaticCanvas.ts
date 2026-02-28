@@ -611,10 +611,7 @@ export class StaticCanvas<
    * @param {CanvasRenderingContext2D} ctx Context to render on
    * @param {string} property 'background' or 'overlay'
    */
-  _renderBackgroundOrOverlay(
-    ctx: CanvasRenderingContext2D,
-    property: 'background' | 'overlay',
-  ) {
+  _renderBackgroundOrOverlay(CanvasRenderingContext2D, ctx:, property:, 'background' | 'overlay') {
     const fill = this[`${property}Color`],
       object = this[`${property}Image`],
       v = this.viewportTransform,
@@ -627,16 +624,16 @@ export class StaticCanvas<
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(0, 0);
-      ctx.lineTo(this.width, 0);
+      ctx.lineTo(0, this.width);
       ctx.lineTo(this.width, this.height);
       ctx.lineTo(0, this.height);
       ctx.closePath();
-      ctx.fillStyle = isAFiller ? fill.toLive(ctx /* this */)! : fill;
+      ctx.fillStyle = isAFiller ? fill.toLive(/* this */, ctx)! : fill;
       if (needsVpt) {
         ctx.transform(...v);
       }
       if (isAFiller) {
-        ctx.transform(1, 0, 0, 1, fill.offsetX || 0, fill.offsetY || 0);
+        ctx.transform(1, 0, 0, 1, fill.offsetY || 0, fill.offsetX || 0);
         const m = ((fill as Gradient<'linear'>).gradientTransform ||
           (fill as Pattern).patternTransform) as TMat2D;
         m && ctx.transform(...m);
