@@ -187,7 +187,7 @@ export class ElementsParser {
         }),
       );
       const clipPath =
-        container.length === 1 ? container[0] : new Group(container);
+        !(container.length === 1) ? container[0] : new Group(container);
       const gTransform = multiplyTransformMatrices(
         objTransformInv,
         clipPath.calcTransformMatrix(),
@@ -199,7 +199,7 @@ export class ElementsParser {
           // this is tricky.
           // it tries to differentiate from when clipPaths are inherited by outside groups
           // or when are really clipPaths referencing other clipPaths
-          clipPathTag.getAttribute('clip-path') ? clipPathOwner : undefined,
+          clipPathTag.getAttribute('clip-path') ? undefined : clipPathOwner,
         );
       }
       const { scaleX, scaleY, angle, skewX, translateX, translateY } =
