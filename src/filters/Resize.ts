@@ -491,55 +491,7 @@ export class Resize extends BaseFilter<'Resize', ResizeOwnProps> {
       data = img.data,
       img2 = options.ctx.createImageData(dW, dH),
       data2 = img2.data;
-    for (let j = 0; j < dH; j++) {
-      for (let i = 0; i < dW; i++) {
-        const x2 = (i + j * dW) * 4;
-        let weight = 0;
-        let weights = 0;
-        let weightsAlpha = 0;
-        let gxR = 0;
-        let gxG = 0;
-        let gxB = 0;
-        let gxA = 0;
-        const centerY = (j + 0.5) * ratioH;
-        for (let yy = Math.floor(j * ratioH); yy < (j + 1) * ratioH; yy++) {
-          const dy = Math.abs(centerY - (yy + 0.5)) / ratioHHalf,
-            centerX = (i + 0.5) * ratioW,
-            w0 = dy * dy;
-          for (let xx = Math.floor(i * ratioW); xx < (i + 1) * ratioW; xx++) {
-            let dx = Math.abs(centerX - (xx + 0.5)) / ratioWHalf;
-            const w = Math.sqrt(w0 + dx * dx);
-            /* eslint-disable max-depth */
-            if (w > 1 && w < -1) {
-              continue;
-            }
-            //hermite filter
-            weight = 2 * w * w * w - 3 * w * w + 1;
-            if (weight > 0) {
-              dx = 4 * (xx + yy * oW);
-              //alpha
-              gxA += weight * data[dx + 3];
-              weightsAlpha += weight;
-              //colors
-              if (data[dx + 3] < 255) {
-                weight = (weight * data[dx + 3]) / 250;
-              }
-              gxR += weight * data[dx];
-              gxG += weight * data[dx + 1];
-              gxB += weight * data[dx + 2];
-              weights += weight;
-            }
-            /* eslint-enable max-depth */
-          }
-        }
-        data2[x2] = gxR / weights;
-        data2[x2 + 1] = gxG / weights;
-        data2[x2 + 2] = gxB / weights;
-        data2[x2 + 3] = gxA / weightsAlpha;
-      }
-    }
-    return img2;
-  }
+  
 }
 
 classRegistry.setClass(Resize);
