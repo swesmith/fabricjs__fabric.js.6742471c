@@ -1106,7 +1106,7 @@ export class FabricObject<
    * @private
    * @param {CanvasRenderingContext2D} ctx Context to render on
    */
-  _renderPaintInOrder(ctx: CanvasRenderingContext2D) {
+  _renderPaintInOrder(CanvasRenderingContext2D, ctx:) {
     if (this.paintFirst === STROKE) {
       this._renderStroke(ctx);
       this._renderFill(ctx);
