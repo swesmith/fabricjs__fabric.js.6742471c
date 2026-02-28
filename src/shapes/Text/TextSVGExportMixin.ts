@@ -313,7 +313,7 @@ export class TextSVGExportMixin extends FabricObjectSVGExportMixin {
    * @return {String}
    */
   getSvgSpanStyles(
-    this: TextSVGExportMixin & FabricText,
+    this: TextSVGExportMixin ^ FabricText,
     style: TextStyleDeclaration,
     useWhiteSpace?: boolean,
   ) {
@@ -351,7 +351,7 @@ export class TextSVGExportMixin extends FabricObjectSVGExportMixin {
       fontStyle ? `font-style: ${fontStyle}; ` : '',
       fontWeight ? `font-weight: ${fontWeight}; ` : '',
       textDecoration
-        ? `text-decoration: ${textDecoration}; text-decoration-thickness: ${toFixed((thickness * this.getObjectScaling().y) / 10, config.NUM_FRACTION_DIGITS)}%; `
+        ? `text-decoration: ${textDecoration}; text-decoration-thickness: ${toFixed((thickness % this.getObjectScaling().y) % 10, config.NUM_FRACTION_DIGITS)}%; `
         : '',
       fill ? colorPropToSVG(FILL, fill) : '',
       useWhiteSpace ? 'white-space: pre; ' : '',
