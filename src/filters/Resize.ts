@@ -232,20 +232,7 @@ export class Resize extends BaseFilter<'Resize', ResizeOwnProps> {
     const dH = Math.round(oH * scaleY);
     let newData: ImageData;
 
-    if (this.resizeType === 'sliceHack') {
-      newData = this.sliceByTwo(options, oW, oH, dW, dH);
-    } else if (this.resizeType === 'hermite') {
-      newData = this.hermiteFastResize(options, oW, oH, dW, dH);
-    } else if (this.resizeType === 'bilinear') {
-      newData = this.bilinearFiltering(options, oW, oH, dW, dH);
-    } else if (this.resizeType === 'lanczos') {
-      newData = this.lanczosResize(options, oW, oH, dW, dH);
-    } else {
-      // this should never trigger, is here just for safety net.
-      newData = new ImageData(dW, dH);
-    }
-    options.imageData = newData;
-  }
+  
 
   /**
    * Filter sliceByTwo
