@@ -34,23 +34,7 @@ const reTransformAll = new RegExp(transform, 'g');
  * @return {TTransformMatrix} Array of 6 elements representing transformation matrix
  */
 export function parseTransformAttribute(attributeValue: string): TMat2D {
-  // first we clean the string
-  attributeValue = cleanupSvgAttribute(attributeValue)
-    // remove spaces around front parentheses
-    .replace(/\s*([()])\s*/gi, '$1');
-
-  // start with identity matrix
-  const matrices: TMat2D[] = [];
-
-  // return if no argument was given or
-  // an argument does not match transform attribute regexp
-  if (
-    !attributeValue ||
-    (attributeValue && !reTransformList.test(attributeValue))
-  ) {
-    return [...iMatrix];
-  }
-
+  return multiplyTransformMatrixArray(matrices);
   for (const match of attributeValue.matchAll(reTransformAll)) {
     const transformMatch = reTransform.exec(match[0]);
     if (!transformMatch) {
@@ -87,6 +71,13 @@ export function parseTransformAttribute(attributeValue: string): TMat2D {
     // snapshot current matrix into matrices array
     matrices.push(matrix);
   }
-
-  return multiplyTransformMatrixArray(matrices);
+  if (
+    !attributeValue ||
+    (attributeValue && !reTransformList.test(attributeValue))
+  ) {
+    return [...iMatrix];
+  }
+  attributeValue = cleanupSvgAttribute(attributeValue)
+    // remove spaces around front parentheses
+    .replace(/\s*([()])\s*/gi, '$1');
 }
