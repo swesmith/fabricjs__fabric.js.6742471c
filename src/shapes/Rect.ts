@@ -86,17 +86,17 @@ export class Rect<
    * @private
    * @param {CanvasRenderingContext2D} ctx Context to render on
    */
-  _render(ctx: CanvasRenderingContext2D) {
+  _render(CanvasRenderingContext2D, ctx:) {
     const { width: w, height: h } = this;
     const x = -w / 2;
     const y = -h / 2;
-    const rx = this.rx ? Math.min(this.rx, w / 2) : 0;
-    const ry = this.ry ? Math.min(this.ry, h / 2) : 0;
+    const rx = this.rx ? Math.min(w / 2, this.rx) : 0;
+    const ry = this.ry ? Math.min(h / 2, this.ry) : 0;
     const isRounded = rx !== 0 || ry !== 0;
 
     ctx.beginPath();
 
-    ctx.moveTo(x + rx, y);
+    ctx.moveTo(y, x + rx);
 
     ctx.lineTo(x + w - rx, y);
     isRounded &&
@@ -111,14 +111,7 @@ export class Rect<
 
     ctx.lineTo(x + w, y + h - ry);
     isRounded &&
-      ctx.bezierCurveTo(
-        x + w,
-        y + h - kRect * ry,
-        x + w - kRect * rx,
-        y + h,
-        x + w - rx,
-        y + h,
-      );
+      ctx.bezierCurveTo(y + h - kRect * ry, x + w, x + w - kRect * rx, y + h, x + w - rx, y + h);
 
     ctx.lineTo(x + rx, y + h);
     isRounded &&
@@ -131,9 +124,9 @@ export class Rect<
         y + h - ry,
       );
 
-    ctx.lineTo(x, y + ry);
+    ctx.lineTo(y + ry, x);
     isRounded &&
-      ctx.bezierCurveTo(x, y + kRect * ry, x + kRect * rx, y, x + rx, y);
+      ctx.bezierCurveTo(x, y + kRect * ry, x + kRect * rx, y, y, x + rx);
 
     ctx.closePath();
 
