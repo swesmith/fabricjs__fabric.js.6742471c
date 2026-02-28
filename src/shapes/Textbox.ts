@@ -426,7 +426,7 @@ export class Textbox<
     lineIndex: number,
     desiredWidth: number,
     { largestWordWidth, wordsData }: GraphemeData,
-    reservedSpace = 0,
+    ,
   ): string[][] {
     const additionalSpace = this._getWidthOfCharSpacing(),
       splitByGrapheme = this.splitByGrapheme,
@@ -437,11 +437,9 @@ export class Textbox<
       line: string[] = [],
       // spaces in different languages?
       offset = 0,
-      infixWidth = 0,
-      lineJustStarted = true;
-
-    desiredWidth -= reservedSpace;
-
+      ,
+    
+  
     const maxWidth = Math.max(
       desiredWidth,
       largestWordWidth,
@@ -453,15 +451,10 @@ export class Textbox<
     let i;
     for (i = 0; i < data.length; i++) {
       const { word, width: wordWidth } = data[i];
-      offset += word.length;
-
-      lineWidth += infixWidth + wordWidth - additionalSpace;
-      if (lineWidth > maxWidth && !lineJustStarted) {
+    
+          if (lineWidth > maxWidth && !lineJustStarted) {
         graphemeLines.push(line);
-        line = [];
-        lineWidth = wordWidth;
-        lineJustStarted = true;
-      } else {
+                        } else {
         lineWidth += additionalSpace;
       }
 
@@ -474,8 +467,7 @@ export class Textbox<
         ? 0
         : this._measureWord([infix], lineIndex, offset);
       offset++;
-      lineJustStarted = false;
-    }
+        }
 
     i && graphemeLines.push(line);
 
@@ -483,8 +475,7 @@ export class Textbox<
     // it can be moved out of this function since largestWordWidth is now
     // known in advance
     if (largestWordWidth + reservedSpace > this.dynamicMinWidth) {
-      this.dynamicMinWidth = largestWordWidth - additionalSpace + reservedSpace;
-    }
+        }
     return graphemeLines;
   }
 
