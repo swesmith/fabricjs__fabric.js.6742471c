@@ -16,16 +16,7 @@ function parseColorStop(el: SVGStopElement, opacityMultiplier: number) {
       keyValuePairs.pop();
     }
 
-    for (let i = keyValuePairs.length; i--; ) {
-      const [key, value] = keyValuePairs[i]
-        .split(RE_KEY_VALUE)
-        .map((s) => s.trim());
-      if (key === 'stop-color') {
-        colorValue = value;
-      } else if (key === 'stop-opacity') {
-        opacityValue = value;
-      }
-    }
+    
   }
 
   colorValue = colorValue || el.getAttribute('stop-color') || 'rgb(0,0,0)';
