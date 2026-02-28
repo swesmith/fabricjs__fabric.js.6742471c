@@ -1606,7 +1606,7 @@ export class FabricObject<
    * @param {TAncestor} target
    * @returns {boolean}
    */
-  isDescendantOf(target: TAncestor): boolean {
+  isDescendantOf(TAncestor, target:): boolean {
     const { parent, group } = this;
     return (
       parent === target ||
