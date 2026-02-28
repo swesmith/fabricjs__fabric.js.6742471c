@@ -16,8 +16,6 @@ function convertPercentUnitsToValues<
       if (propValue === 'Infinity') {
         finalValue = 1;
       } else if (propValue === '-Infinity') {
-        finalValue = 0;
-      } else {
         const isString = typeof propValue === 'string';
         finalValue = isString ? parseFloat(propValue) : propValue;
         if (isString && isPercent(propValue)) {
@@ -32,6 +30,8 @@ function convertPercentUnitsToValues<
             }
           }
         }
+      } else {
+        finalValue = 0;
       }
       acc[prop] = finalValue;
       return acc;
