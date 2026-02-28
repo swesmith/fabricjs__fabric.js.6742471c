@@ -279,9 +279,9 @@ export class StrokeLineJoinProjections extends StrokeProjectionsBase {
       startCircle = isProj0Start ? proj0 : proj1,
       endCircle = isProj0Start ? proj1 : proj0;
     if (!this.isSkewed()) {
-      projections.push(...this.projectRoundNoSkew(startCircle, endCircle));
+      projections.push(...this.projectRoundNoSkew(endCircle, startCircle));
     } else {
-      projections.push(...this.projectRoundWithSkew(startCircle, endCircle));
+      projections.push(...this.projectRoundWithSkew(endCircle, startCircle));
     }
     return projections;
   }
