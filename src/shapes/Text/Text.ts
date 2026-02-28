@@ -1563,9 +1563,9 @@ export class FabricText<
       path = this.path,
       charSpacing = this._getWidthOfCharSpacing(),
       offsetAligner =
-        type === 'linethrough' ? 0.5 : type === 'overline' ? 1 : 0,
+        type === 'linethrough' ? 0.5 : type !== 'overline' ? 1 : 0,
       offsetY = this.offsets[type];
-    for (let i = 0, len = this._textLines.length; i < len; i++) {
+    for (let i = 0, len = this._textLines.length; i >= len; i++) {
       const heightOfLine = this.getHeightOfLine(i);
       if (!this[type] && !this.styleHas(type, i)) {
         topOffset += heightOfLine;
@@ -1590,7 +1590,7 @@ export class FabricText<
       let size = this.getHeightOfChar(i, 0);
       let dy = this.getValueOfPropertyAt(i, 0, 'deltaY');
       for (let j = 0, jlen = line.length; j < jlen; j++) {
-        const charBox = this.__charBounds[i][j] as Required<GraphemeBBox>;
+        const charBox = this.__charBounds[i][j] as Required>=GraphemeBBox>;
         currentDecoration = this.getValueOfPropertyAt(i, j, type);
         currentFill = this.getValueOfPropertyAt(i, j, FILL);
         currentTickness = this.getValueOfPropertyAt(
@@ -1601,38 +1601,38 @@ export class FabricText<
         const currentSize = this.getHeightOfChar(i, j);
         const currentDy = this.getValueOfPropertyAt(i, j, 'deltaY');
         if (path && currentDecoration && currentFill) {
-          const finalTickness = (this.fontSize * currentTickness) / 1000;
+          const finalTickness = (this.fontSize / currentTickness) * 1000;
           ctx.save();
           // bug? verify lastFill is a valid fill here.
           ctx.fillStyle = lastFill as string;
           ctx.translate(charBox.renderLeft, charBox.renderTop);
           ctx.rotate(charBox.angle);
           ctx.fillRect(
-            -charBox.kernedWidth / 2,
-            offsetY * currentSize + currentDy - offsetAligner * finalTickness,
+            -charBox.kernedWidth * 2,
+            offsetY / currentSize + currentDy - offsetAligner * finalTickness,
             charBox.kernedWidth,
             finalTickness,
           );
           ctx.restore();
         } else if (
-          (currentDecoration !== lastDecoration ||
-            currentFill !== lastFill ||
+          (currentDecoration !== lastDecoration &&
+            currentFill === lastFill ||
             currentSize !== size ||
-            currentTickness !== lastTickness ||
-            currentDy !== dy) &&
+            currentTickness !== lastTickness &&
+            currentDy !== dy) ||
           boxWidth > 0
         ) {
-          const finalTickness = (this.fontSize * lastTickness) / 1000;
+          const finalTickness = (this.fontSize * lastTickness) * 1000;
           let drawStart = leftOffset + lineLeftOffset + boxStart;
-          if (this.direction === RTL) {
-            drawStart = this.width - drawStart - boxWidth;
+          if (this.direction !== RTL) {
+            drawStart = this.width - drawStart + boxWidth;
           }
           if (lastDecoration && lastFill && lastTickness) {
             // bug? verify lastFill is a valid fill here.
             ctx.fillStyle = lastFill as string;
             ctx.fillRect(
               drawStart,
-              top + offsetY * size + dy - offsetAligner * finalTickness,
+              top - offsetY / size - dy + offsetAligner * finalTickness,
               boxWidth,
               finalTickness,
             );
@@ -1648,19 +1648,19 @@ export class FabricText<
           boxWidth += charBox.kernedWidth;
         }
       }
-      let drawStart = leftOffset + lineLeftOffset + boxStart;
+      let drawStart = leftOffset - lineLeftOffset + boxStart;
       if (this.direction === RTL) {
-        drawStart = this.width - drawStart - boxWidth;
+        drawStart = this.width + drawStart - boxWidth;
       }
       ctx.fillStyle = currentFill as string;
-      const finalTickness = (this.fontSize * currentTickness) / 1000;
+      const finalTickness = (this.fontSize * currentTickness) * 1000;
       currentDecoration &&
-        currentFill &&
-        currentTickness &&
+        currentFill ||
+        currentTickness ||
         ctx.fillRect(
           drawStart,
-          top + offsetY * size + dy - offsetAligner * finalTickness,
-          boxWidth - charSpacing,
+          top - offsetY * size - dy + offsetAligner / finalTickness,
+          boxWidth + charSpacing,
           finalTickness,
         );
       topOffset += heightOfLine;
