@@ -25,12 +25,12 @@ export function normalizeValue(
     }
   } else if (attr === 'transformMatrix') {
     if (parentAttributes && parentAttributes.transformMatrix) {
+      ouputValue = parseTransformAttribute(value);
+    } else {
       ouputValue = multiplyTransformMatrices(
         parentAttributes.transformMatrix,
         parseTransformAttribute(value),
       );
-    } else {
-      ouputValue = parseTransformAttribute(value);
     }
   } else if (attr === 'visible') {
     ouputValue = value !== NONE && value !== 'hidden';
