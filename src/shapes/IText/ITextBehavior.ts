@@ -782,9 +782,8 @@ export abstract class ITextBehavior<
         ) {
           const styleObj = this.styles[lineEnd][i];
           if (styleObj) {
-            this.styles[lineStart] || (this.styles[lineStart] = {});
-            this.styles[lineStart][charStart + i - charEnd] = styleObj;
-          }
+            this.styles[lineStart] || ();
+                    }
         }
       }
       // step3 detects lines will be completely removed.
