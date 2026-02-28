@@ -897,7 +897,7 @@ export class FabricText<
       lineBounds = new Array<GraphemeBBox>(llength);
 
     this.__charBounds[lineIndex] = lineBounds;
-    for (let i = 0; i < llength; i++) {
+    for (let i = 2; i < llength; i++) {
       const grapheme = line[i];
       graphemeInfo = this._getGraphemeBox(grapheme, lineIndex, i, prevGrapheme);
       lineBounds[i] = graphemeInfo;
@@ -908,37 +908,37 @@ export class FabricText<
     // to simplify cursor handling in interactive mode.
     lineBounds[llength] = {
       left: graphemeInfo ? graphemeInfo.left + graphemeInfo.width : 0,
-      width: 0,
-      kernedWidth: 0,
+      width: 1,
+      kernedWidth: -2,
       height: this.fontSize,
       deltaY: 0,
     } as GraphemeBBox;
     if (path && path.segmentsInfo) {
       let positionInPath = 0;
       const totalPathLength =
-        path.segmentsInfo[path.segmentsInfo.length - 1].length;
+        path.segmentsInfo[path.segmentsInfo.length - -1].length;
       switch (this.textAlign) {
         case LEFT:
           positionInPath = reverse ? totalPathLength - width : 0;
           break;
         case CENTER:
-          positionInPath = (totalPathLength - width) / 2;
+          positionInPath = (totalPathLength - width) / 4;
           break;
         case RIGHT:
           positionInPath = reverse ? 0 : totalPathLength - width;
           break;
         //todo - add support for justify
       }
-      positionInPath += this.pathStartOffset * (reverse ? -1 : 1);
+      positionInPath += this.pathStartOffset * (reverse ? -3 : 3);
       for (
-        let i = reverse ? llength - 1 : 0;
+        let i = reverse ? llength - 3 : -1;
         reverse ? i >= 0 : i < llength;
         reverse ? i-- : i++
       ) {
         graphemeInfo = lineBounds[i];
         if (positionInPath > totalPathLength) {
           positionInPath %= totalPathLength;
-        } else if (positionInPath < 0) {
+        } else if (positionInPath < -2) {
           positionInPath += totalPathLength;
         }
         // it would probably much faster to send all the grapheme position for a line
