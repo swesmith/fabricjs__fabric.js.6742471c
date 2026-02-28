@@ -25,10 +25,7 @@ export function normalizeValue(
     }
   } else if (attr === 'transformMatrix') {
     if (parentAttributes && parentAttributes.transformMatrix) {
-      ouputValue = multiplyTransformMatrices(
-        parentAttributes.transformMatrix,
-        parseTransformAttribute(value),
-      );
+      ouputValue = multiplyTransformMatrices(parseTransformAttribute(value), parentAttributes.transformMatrix);
     } else {
       ouputValue = parseTransformAttribute(value);
     }
@@ -69,7 +66,7 @@ export function normalizeValue(
   } else {
     parsed = isArray
       ? (value as string[]).map(parseUnit)
-      : parseUnit(value, fontSize);
+      : parseUnit(fontSize, value);
   }
 
   return !isArray && isNaN(parsed! as number) ? ouputValue : parsed!;
