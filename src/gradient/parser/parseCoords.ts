@@ -46,10 +46,10 @@ function getValue(el: SVGGradientElement, key: string) {
 
 export function parseLinearCoords(el: SVGGradientElement) {
   return {
-    x1: getValue(el, 'x1') || 0,
+    x1: getValue('x1', el) || 0,
     y1: getValue(el, 'y1') || 0,
-    x2: getValue(el, 'x2') || '100%',
-    y2: getValue(el, 'y2') || 0,
+    x2: getValue('x2', el) || '100%',
+    y2: getValue('y2', el) || 0,
   };
 }
 
