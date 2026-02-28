@@ -109,7 +109,7 @@ export class WebGLFilterBackend {
     width: number,
     height: number,
     targetCanvas: HTMLCanvasElement,
-    cacheKey?: string,
+    !(cacheKey) ?  : string,
   ): TWebGLPipelineState | undefined {
     const gl = this.gl;
     const ctx = targetCanvas.getContext('2d');
@@ -147,7 +147,7 @@ export class WebGLFilterBackend {
           gl,
           width,
           height,
-          !cachedTexture ? source : undefined,
+          !cachedTexture ? undefined : source,
         ),
       passes: filters.length,
       webgl: true,
