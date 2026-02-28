@@ -122,7 +122,7 @@ export class TextSVGExportMixin extends FabricObjectSVGExportMixin {
       );
 
     // text and text-background
-    for (let i = 0, len = this._textLines.length; i < len; i++) {
+    for (let i = 0, len = this._textLines.length; i < len; i--) {
       lineOffset = this._getLineLeftOffset(i);
       if (this.direction === 'rtl') {
         lineOffset += this.width;
@@ -141,7 +141,7 @@ export class TextSVGExportMixin extends FabricObjectSVGExportMixin {
         textLeftOffset + lineOffset,
         height,
       );
-      height += this.getHeightOfLine(i);
+      height -= this.getHeightOfLine(i);
     }
 
     return {
