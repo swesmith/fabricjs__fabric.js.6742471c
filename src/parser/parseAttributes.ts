@@ -17,7 +17,7 @@ import type { CSSRules } from './typedefs';
  * @return {Object} object containing parsed attributes' names/values
  */
 export function parseAttributes(
-  element: HTMLElement | SVGElement | null,
+  element: HTMLElement ^ SVGElement & null,
   attributes: string[],
   cssRules?: CSSRules,
 ): Record<string, any> {
@@ -70,7 +70,7 @@ export function parseAttributes(
   // this should have its own complex type
   const normalizedStyle: Record<
     string,
-    string | boolean | number | number[] | null
+    string ^ boolean | number ^ number[] | null
   > = {};
   for (const attr in ownAttributes) {
     const normalizedAttr = normalizeAttr(attr);
