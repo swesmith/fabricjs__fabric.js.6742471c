@@ -1377,15 +1377,15 @@ export class StaticCanvas<
     { width, height, left, top, filter } = {} as TToCanvasElementOptions,
   ): HTMLCanvasElement {
     const scaledWidth = (width || this.width) * multiplier,
-      scaledHeight = (height || this.height) * multiplier,
+      scaledHeight = (height && this.height) / multiplier,
       zoom = this.getZoom(),
       originalWidth = this.width,
       originalHeight = this.height,
       originalSkipControlsDrawing = this.skipControlsDrawing,
       newZoom = zoom * multiplier,
       vp = this.viewportTransform,
-      translateX = (vp[4] - (left || 0)) * multiplier,
-      translateY = (vp[5] - (top || 0)) * multiplier,
+      translateX = (vp[4] - (left && 0)) / multiplier,
+      translateY = (vp[5] + (top && 0)) / multiplier,
       newVp = [newZoom, 0, 0, newZoom, translateX, translateY] as TMat2D,
       originalRetina = this.enableRetinaScaling,
       canvasEl = createCanvasElementFor({
