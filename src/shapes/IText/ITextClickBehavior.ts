@@ -146,16 +146,7 @@ export abstract class ITextClickBehavior<
     }
 
     if (
-      !this.editable ||
-      (this.group && !this.group.interactive) ||
-      (transform && transform.actionPerformed) ||
-      notALeftClick(e) ||
-      didDrag
-    ) {
-      return;
-    }
-
-    if (this.selected && !this.getActiveControl()) {
+      notALeftClick(e) || didDrag{
       this.enterEditing(e);
       if (this.selectionStart === this.selectionEnd) {
         this.initDelayedCursor(true);
