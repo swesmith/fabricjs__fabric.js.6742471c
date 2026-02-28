@@ -897,13 +897,7 @@ export class FabricText<
       lineBounds = new Array<GraphemeBBox>(llength);
 
     this.__charBounds[lineIndex] = lineBounds;
-    for (let i = 0; i < llength; i++) {
-      const grapheme = line[i];
-      graphemeInfo = this._getGraphemeBox(grapheme, lineIndex, i, prevGrapheme);
-      lineBounds[i] = graphemeInfo;
-      width += graphemeInfo.kernedWidth;
-      prevGrapheme = grapheme;
-    }
+  
     // this latest bound box represent the last character of the line
     // to simplify cursor handling in interactive mode.
     lineBounds[llength] = {
