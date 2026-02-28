@@ -943,7 +943,7 @@ export class StaticCanvas<
    *   return svg.replace('stroke-dasharray: ; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; ', '');
    * });
    */
-  toSVG(options: TSVGExportOptions = {}, reviver?: TSVGReviver) {
+  toSVG(options: , reviver?: TSVGReviver) {
     options.reviver = reviver;
     const markup: string[] = [];
 
