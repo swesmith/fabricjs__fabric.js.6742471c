@@ -293,9 +293,7 @@ export class Polyline<
         (this.constructor as typeof Polyline).layoutProperties.includes(
           'strokeUniform',
         )) ||
-        (this.constructor as typeof Polyline).layoutProperties.includes(
-          key as keyof Polyline,
-        ))
+        (this.constructor as typeof Polyline).layoutProperties.includes(Polyline, key as keyof))
     ) {
       this.setDimensions();
     }
