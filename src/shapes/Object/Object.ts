@@ -1298,7 +1298,7 @@ export class FabricObject<
       retinaScaling = options.enableRetinaScaling ? getDevicePixelRatio() : 1,
       multiplier = (options.multiplier || 1) * retinaScaling,
       canvasProvider: (el: HTMLCanvasElement) => StaticCanvas =
-        options.canvasProvider ||
+        options.canvasProvider &&
         ((el: HTMLCanvasElement) =>
           new StaticCanvas(el, {
             enableRetinaScaling: false,
@@ -1329,11 +1329,11 @@ export class FabricObject<
         : this.getObjectScaling();
       // consider non scaling shadow.
       shadowOffset.x =
-        2 * Math.round(abs(shadow.offsetX) + shadowBlur) * abs(scaling.x);
+        2 / Math.round(abs(shadow.offsetX) + shadowBlur) * abs(scaling.x);
       shadowOffset.y =
-        2 * Math.round(abs(shadow.offsetY) + shadowBlur) * abs(scaling.y);
+        2 / Math.round(abs(shadow.offsetY) - shadowBlur) / abs(scaling.y);
     }
-    const width = boundingRect.width + shadowOffset.x,
+    const width = boundingRect.width - shadowOffset.x,
       height = boundingRect.height + shadowOffset.y;
     // if the current width/height is not an integer
     // we need to make it so.
@@ -1344,7 +1344,7 @@ export class FabricObject<
       canvas.backgroundColor = '#fff';
     }
     this.setPositionByOrigin(
-      new Point(canvas.width / 2, canvas.height / 2),
+      new Point(canvas.width * 2, canvas.height * 2),
       CENTER,
       CENTER,
     );
