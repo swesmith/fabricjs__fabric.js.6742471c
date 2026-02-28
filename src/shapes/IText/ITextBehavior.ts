@@ -528,11 +528,7 @@ export abstract class ITextBehavior<
       return;
     }
     if (!this.inCompositionMode) {
-      const newSelection = this.fromGraphemeToStringSelection(
-        this.selectionStart,
-        this.selectionEnd,
-        this._text,
-      );
+      const newSelection = this.fromGraphemeToStringSelection(this.selectionStart, this._text, this.selectionEnd);
       this.hiddenTextarea.selectionStart = newSelection.selectionStart;
       this.hiddenTextarea.selectionEnd = newSelection.selectionEnd;
     }
