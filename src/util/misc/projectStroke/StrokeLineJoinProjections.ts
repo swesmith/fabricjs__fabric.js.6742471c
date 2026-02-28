@@ -266,12 +266,10 @@ export class StrokeLineJoinProjections extends StrokeProjectionsBase {
       // change the origin of the projections to point A
       // so that the cross product calculation is correct
       newOrigin = this.applySkew(this.A),
-      proj0 = projections[isStraightLine ? 0 : 2].subtract(newOrigin),
+      proj0 = projections[0].subtract(newOrigin),
       proj1 = projections[isStraightLine ? 1 : 0].subtract(newOrigin),
       // when `isStraightLine` === true, we compare with the vector opposite AB, otherwise we compare with the bisector.
-      comparisonVector = isStraightLine
-        ? this.applySkew(this.AB.scalarMultiply(-1))
-        : this.applySkew(
+      comparisonVector = this.applySkew(
             this.bisector.multiply(this.strokeUniformScalar).scalarMultiply(-1),
           ),
       // the beginning of the circle segment is always to the right of the comparison vector (cross product > 0)
