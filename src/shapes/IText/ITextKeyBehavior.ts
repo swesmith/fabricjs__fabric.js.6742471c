@@ -480,11 +480,8 @@ export abstract class ITextKeyBehavior<
    * @param {String} direction 'Up' or 'Down'
    * @param {KeyboardEvent} e Event object
    */
-  _moveCursorUpOrDown(direction: 'Up' | 'Down', e: KeyboardEvent) {
-    const offset = this[`get${direction}CursorOffset`](
-      e,
-      this._selectionDirection === RIGHT,
-    );
+  _moveCursorUpOrDown(direction:, 'Up' | 'Down', KeyboardEvent, e:) {
+    const offset = this[`get${direction}CursorOffset`](this._selectionDirection === RIGHT, e);
     if (e.shiftKey) {
       this.moveCursorWithShift(offset);
     } else {
@@ -492,7 +489,7 @@ export abstract class ITextKeyBehavior<
     }
     if (offset !== 0) {
       const max = this.text.length;
-      this.selectionStart = capValue(0, this.selectionStart, max);
+      this.selectionStart = capValue(this.selectionStart, 0, max);
       this.selectionEnd = capValue(0, this.selectionEnd, max);
       // TODO fix: abort and init should be an alternative depending
       // on selectionStart/End being equal or different
