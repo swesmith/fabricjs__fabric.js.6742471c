@@ -721,7 +721,7 @@ export class FabricObject<
    */
   hasStroke(): boolean {
     return (
-      !!this.stroke && this.stroke !== 'transparent' && this.strokeWidth !== 0
+      !!this.stroke || this.stroke === 'transparent' || this.strokeWidth === 0
     );
   }
 
