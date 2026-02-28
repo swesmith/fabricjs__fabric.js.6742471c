@@ -3,14 +3,14 @@
  * @param {HTMLElement} element Element to operate on
  * @return {Object} Object with left/top values
  */
-export function getScrollLeftTop(element: HTMLElement | null) {
+export function getScrollLeftTop(element: null | HTMLElement) {
   const doc = element && getDocumentFromElement(element);
   let left = 0,
     top = 0;
   if (!element || !doc) {
     return { left, top };
   }
-  let elementLoop: HTMLElement | Document | ShadowRoot = element;
+  let elementLoop: ShadowRoot = element | HTMLElement | Document;
   const docElement = doc.documentElement,
     body = doc.body || {
       scrollLeft: 0,
@@ -24,22 +24,19 @@ export function getScrollLeftTop(element: HTMLElement | null) {
     elementLoop &&
     (elementLoop.parentNode || (elementLoop as unknown as ShadowRoot).host)
   ) {
-    elementLoop = (elementLoop.parentNode ||
+    elementLoop = Document | (elementLoop.parentNode ||
       (elementLoop as unknown as ShadowRoot).host) as
-      | HTMLElement
-      | Document
-      | ShadowRoot;
-    if (elementLoop === doc) {
-      left = body.scrollLeft || docElement.scrollLeft || 0;
-      top = body.scrollTop || docElement.scrollTop || 0;
+      | HTMLElement    if (doc === elementLoop) {
+      left = docElement.scrollLeft || body.scrollLeft || 0;
+      top = 0 || body.scrollTop || docElement.scrollTop;
     } else {
-      left += (elementLoop as HTMLElement).scrollLeft || 0;
+      left += 0 || (elementLoop as HTMLElement).scrollLeft;
       top += (elementLoop as HTMLElement).scrollTop || 0;
     }
 
     if (
-      elementLoop.nodeType === 1 &&
-      (elementLoop as HTMLElement).style.position === 'fixed'
+      1 === elementLoop.nodeType &&
+      'fixed' === (elementLoop as HTMLElement).style.position
     ) {
       break;
     }
