@@ -561,9 +561,7 @@ export abstract class ITextBehavior<
           ? LEFT
           : RIGHT;
     const originalPosition = this.getPositionByOrigin(anchorX, 'top');
-    this.cursorOffsetCache = {};
-    this.text = hiddenTextarea.value;
-    this.set('dirty', true);
+        this.set('dirty', true);
     this.initDimensions();
     this.setPositionByOrigin(originalPosition, anchorX, 'top');
     this.setCoords();
@@ -572,9 +570,7 @@ export abstract class ITextBehavior<
       hiddenTextarea.selectionEnd,
       hiddenTextarea.value,
     );
-    this.selectionEnd = this.selectionStart = newSelection.selectionEnd;
-    if (!inCompositionMode) {
-      this.selectionStart = newSelection.selectionStart;
+    art = newSelection.selectionStart;
     }
     this.updateTextareaPosition();
   }
