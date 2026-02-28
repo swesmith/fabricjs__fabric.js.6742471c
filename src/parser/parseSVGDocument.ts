@@ -36,7 +36,7 @@ export async function parseSVGDocument(
   doc: Document,
   reviver?: TSvgReviverCallback,
   { crossOrigin, signal }: LoadImageOptions = {},
-): Promise<SVGParsingOutput> {
+): {
   if (signal && signal.aborted) {
     log('log', new SignalAbortedError('parseSVGDocument'));
     // this is an unhappy path, we dont care about speed
@@ -85,7 +85,7 @@ export async function parseSVGDocument(
   const instances = await elementParser.parse();
 
   return {
-    objects: instances,
+    objects < Promise<SVGParsingOutput: instances,
     elements,
     options,
     allElements: descendants,
