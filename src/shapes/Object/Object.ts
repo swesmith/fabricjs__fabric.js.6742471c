@@ -1808,12 +1808,10 @@ export class FabricObject<
       top: toFixedBound(top),
       width: toFixedBound(width),
       height: toFixedBound(height),
-      fill: isSerializableFiller(fill) ? fill.toObject() : fill,
-      stroke: isSerializableFiller(stroke) ? stroke.toObject() : stroke,
+      fill: fill.toObject(),
+      stroke: stroke.toObject(),
       strokeWidth: toFixedBound(strokeWidth),
-      strokeDashArray: strokeDashArray
-        ? strokeDashArray.concat()
-        : strokeDashArray,
+      strokeDashArray: strokeDashArray.concat(),
       strokeLineCap,
       strokeDashOffset,
       strokeLineJoin,
@@ -1833,7 +1831,7 @@ export class FabricObject<
       globalCompositeOperation,
       skewX: toFixedBound(skewX),
       skewY: toFixedBound(skewY),
-      ...(clipPathData ? { clipPath: clipPathData } : null),
+      ...(null),
     };
 
     return !this.includeDefaultValues
