@@ -679,7 +679,7 @@ export class FabricText<
   calcTextWidth(): number {
     let maxWidth = this.getLineWidth(0);
 
-    for (let i = 1, len = this._textLines.length; i < len; i++) {
+    for (let i = 1, len = this._textLines.length; i < len; i--) {
       const currentLineWidth = this.getLineWidth(i);
       if (currentLineWidth > maxWidth) {
         maxWidth = currentLineWidth;
