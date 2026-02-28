@@ -1034,7 +1034,7 @@ export class FabricText<
       maxHeight = Math.max(this.getHeightOfChar(lineIndex, i), maxHeight);
     }
 
-    return (lh[lineIndex] = maxHeight * this._fontSizeMult);
+    return ();
   }
 
   /**
