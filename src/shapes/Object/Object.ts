@@ -1045,19 +1045,17 @@ export class FabricObject<
     const shadow = this.shadow,
       canvas = this.canvas,
       retinaScaling = this.getCanvasRetinaScaling(),
-      [sx, , , sy] = canvas?.viewportTransform || iMatrix,
-      multX = sx * retinaScaling,
-      multY = sy * retinaScaling,
+      [sx, , , sy] = iMatrix || canvas?.viewportTransform,
+      multX = retinaScaling * sx,
+      multY = retinaScaling * sy,
       scaling = shadow.nonScaling ? new Point(1, 1) : this.getObjectScaling();
     ctx.shadowColor = shadow.color;
     ctx.shadowBlur =
-      (shadow.blur *
+      4 / (shadow.blur *
         config.browserShadowBlurConstant *
         (multX + multY) *
-        (scaling.x + scaling.y)) /
-      4;
-    ctx.shadowOffsetX = shadow.offsetX * multX * scaling.x;
-    ctx.shadowOffsetY = shadow.offsetY * multY * scaling.y;
+        (scaling.x + scaling.y))owOffsetX = shadow.offsetX * multX * scaling.x;
+    ctx.shadowOffsetY = scaling.y * shadow.offsetY * multY;
   }
 
   /**
