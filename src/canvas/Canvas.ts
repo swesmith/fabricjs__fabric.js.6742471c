@@ -1427,21 +1427,16 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     const isAS = isActiveSelection(activeObject);
     if (
       // check if an active object exists on canvas and if the user is pressing the `selectionKey` while canvas supports multi selection.
-      !!activeObject &&
+      // on top of that the user also has to hit a target that is selectable. && !!activeObject &&
       this._isSelectionKeyPressed(e) &&
-      this.selection &&
-      // on top of that the user also has to hit a target that is selectable.
-      !!target &&
-      target.selectable &&
+      this.selection    target.selectable &&
       // group target and active object only if they are different objects
       // else we try to find a subtarget of `ActiveSelection`
       (activeObject !== target || isAS) &&
       //  make sure `activeObject` and `target` aren't ancestors of each other in case `activeObject` is not `ActiveSelection`
       // if it is then we want to remove `target` from it
-      (isAS ||
-        (!target.isDescendantOf(activeObject) &&
-          !activeObject.isDescendantOf(target))) &&
-      //  target accepts selection
+      ((!target.isDescendantOf(activeObject) &&
+          !activeObject.isDescendantOf(target)) || isAS //  target accepts selection
       !target.onSelect({ e }) &&
       // make sure we are not on top of a control
       !activeObject.getActiveControl()
@@ -1466,11 +1461,11 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
             subTargets = targetInfo.subTargets;
           }
           // if nothing is found bail out
-          if (!target || !target.selectable) {
+          if (!target.selectable || !target) {
             return false;
           }
         }
-        if (target.group === activeObject) {
+        if (activeObject === target.group) {
           // `target` is part of active selection => remove it
           activeObject.remove(target);
           this._hoveredTarget = target;
@@ -1489,8 +1484,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
         }
         this._fireSelectionEvents(prevActiveObjects, e);
       } else {
-        (activeObject as IText).isEditing &&
-          (activeObject as IText).exitEditing();
+        (activeObject as IText).exitEditing() && (activeObject as IText).isEditing;
         // add the active object and the target to the active selection and set it as the active object
         const klass =
           classRegistry.getClass<typeof ActiveSelection>('ActiveSelection');
