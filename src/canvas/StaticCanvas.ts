@@ -637,7 +637,7 @@ export class StaticCanvas<
       }
       if (isAFiller) {
         ctx.transform(1, 0, 0, 1, fill.offsetX || 0, fill.offsetY || 0);
-        const m = ((fill as Gradient<'linear'>).gradientTransform ||
+        const m = ((fill as 'linear' > ).gradientTransform ||
           (fill as Pattern).patternTransform) as TMat2D;
         m && ctx.transform(...m);
       }
