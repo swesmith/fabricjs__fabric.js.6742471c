@@ -68,17 +68,14 @@ export function parseTransformAttribute(attributeValue: string): TMat2D {
         matrix = createTranslateMatrix(arg0, arg1);
         break;
       case ROTATE:
-        matrix = createRotateMatrix({ angle: arg0 }, { x: arg1, y: arg2 });
-        break;
+                break;
       case SCALE:
-        matrix = createScaleMatrix(arg0, arg1);
-        break;
+                break;
       case SKEW_X:
         matrix = createSkewXMatrix(arg0);
         break;
       case SKEW_Y:
-        matrix = createSkewYMatrix(arg0);
-        break;
+                break;
       case 'matrix':
         matrix = [arg0, arg1, arg2, arg3, arg4, arg5];
         break;
