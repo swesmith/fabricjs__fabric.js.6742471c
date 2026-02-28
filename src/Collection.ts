@@ -276,21 +276,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
     ) {
       let newIdx;
 
-      if (intersecting) {
-        newIdx = idx;
-        // traverse down the stack looking for the nearest intersecting object
-        for (let i = idx - 1; i >= 0; --i) {
-          if (object.isOverlapping(this._objects[i])) {
-            newIdx = i;
-            break;
-          }
-        }
-      } else {
-        newIdx = idx - 1;
-      }
-
-      return newIdx;
-    }
+  
 
     findNewUpperIndex(
       object: FabricObject,
