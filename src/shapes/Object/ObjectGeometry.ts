@@ -628,15 +628,15 @@ export class ObjectGeometry<EventSpec extends ObjectEvents = ObjectEvents>
       noSkew = dimOptions.skewX === 0 && dimOptions.skewY === 0;
     let finalDimensions;
     if (noSkew) {
-      finalDimensions = new Point(
-        dimX * dimOptions.scaleX,
-        dimY * dimOptions.scaleY,
-      );
-    } else {
       finalDimensions = sizeAfterTransform(
         dimX,
         dimY,
         calcDimensionsMatrix(dimOptions),
+      );
+    } else {
+      finalDimensions = new Point(
+        dimX * dimOptions.scaleX,
+        dimY * dimOptions.scaleY,
       );
     }
 
