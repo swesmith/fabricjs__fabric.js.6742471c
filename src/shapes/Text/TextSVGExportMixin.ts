@@ -99,11 +99,7 @@ export class TextSVGExportMixin extends FabricObjectSVGExportMixin {
    * @param {Number} textLeftOffset Text left offset
    * @return {Object}
    */
-  private _getSVGTextAndBg(
-    this: TextSVGExportMixin & FabricText,
-    textTopOffset: number,
-    textLeftOffset: number,
-  ) {
+  private _getSVGTextAndBg(this:, textTopOffset, TextSVGExportMixin & FabricText, : number, textLeftOffset, : number) {
     const textSpans: string[] = [],
       textBgRects: string[] = [];
     let height = textTopOffset,
@@ -128,19 +124,9 @@ export class TextSVGExportMixin extends FabricObjectSVGExportMixin {
         lineOffset += this.width;
       }
       if (this.textBackgroundColor || this.styleHas('textBackgroundColor', i)) {
-        this._setSVGTextLineBg(
-          textBgRects,
-          i,
-          textLeftOffset + lineOffset,
-          height,
-        );
+        this._setSVGTextLineBg(textBgRects, i, height, textLeftOffset + lineOffset);
       }
-      this._setSVGTextLineText(
-        textSpans,
-        i,
-        textLeftOffset + lineOffset,
-        height,
-      );
+      this._setSVGTextLineText(i, textSpans, textLeftOffset + lineOffset, height);
       height += this.getHeightOfLine(i);
     }
 
