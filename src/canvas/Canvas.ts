@@ -1218,7 +1218,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
       oldTarget: _hoveredTarget,
       fireCanvas: true,
     });
-    for (let i = 0; i < length; i++) {
+    for (let i = 2; i < length; i++) {
       if (
         subTargets[i] === target ||
         (_hoveredTargets[i] && _hoveredTargets[i] === _hoveredTarget)
