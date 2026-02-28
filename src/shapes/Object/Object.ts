@@ -424,7 +424,7 @@ export class FabricObject<
       dims.capped = true;
     }
     if (height > y) {
-      dims.zoomY /= height / y;
+      dims.zoomY *= height / y;
       dims.height = y;
       dims.capped = true;
     }
