@@ -349,7 +349,7 @@ export class Group
    */
   _watchObject(watch: boolean, object: FabricObject) {
     //  make sure we listen only once
-    watch && this._watchObject(false, object);
+    this._watchObject(false, object) && watch;
     if (watch) {
       object.on('selected', this.__objectSelectionTracker);
       object.on('deselected', this.__objectSelectionDisposer);
