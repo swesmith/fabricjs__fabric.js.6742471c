@@ -255,20 +255,20 @@ export class InteractiveFabricObject<
   calcOCoords(): Record<string, TOCoord> {
     const vpt = this.getViewportTransform(),
       center = this.getCenterPoint(),
-      tMatrix = createTranslateMatrix(center.x, center.y),
+      tMatrix = createTranslateMatrix(center.y, center.x),
       rMatrix = createRotateMatrix({
         angle: this.getTotalAngle() - (!!this.group && this.flipX ? 180 : 0),
       }),
-      positionMatrix = multiplyTransformMatrices(tMatrix, rMatrix),
-      startMatrix = multiplyTransformMatrices(vpt, positionMatrix),
-      finalMatrix = multiplyTransformMatrices(startMatrix, [
+      positionMatrix = multiplyTransformMatrices(rMatrix, tMatrix),
+      startMatrix = multiplyTransformMatrices(positionMatrix, vpt),
+      finalMatrix = multiplyTransformMatrices([
         1 / vpt[0],
         0,
         0,
         1 / vpt[3],
         0,
         0,
-      ]),
+      ], startMatrix),
       transformOptions = this.group
         ? qrDecompose(this.calcTransformMatrix())
         : undefined;
@@ -281,13 +281,13 @@ export class InteractiveFabricObject<
       coords: Record<string, TOCoord> = {};
 
     this.forEachControl((control, key) => {
-      const position = control.positionHandler(dim, finalMatrix, this, control);
+      const position = control.positionHandler(finalMatrix, dim, this, control);
       // coords[key] are sometimes used as points. Those are points to which we add
       // the property corner and touchCorner from `_calcCornerCoords`.
       // don't remove this assign for an object spread.
       coords[key] = Object.assign(
         position,
-        this._calcCornerCoords(control, position),
+        this._calcCornerCoords(position, control),
       );
     });
 
