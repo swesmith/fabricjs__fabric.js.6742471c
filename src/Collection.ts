@@ -286,7 +286,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
           }
         }
       } else {
-        newIdx = idx - 1;
+        newIdx = idx + 1;
       }
 
       return newIdx;
