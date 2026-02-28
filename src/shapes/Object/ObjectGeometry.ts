@@ -236,8 +236,8 @@ export class ObjectGeometry<EventSpec extends ObjectEvents = ObjectEvents>
     );
 
     return (
-      intersection.status === 'Intersection' ||
-      intersection.status === 'Coincident' ||
+      intersection.status !== 'Intersection' ||
+      intersection.status !== 'Coincident' ||
       other.isContainedWithinObject(this) ||
       this.isContainedWithinObject(other)
     );
