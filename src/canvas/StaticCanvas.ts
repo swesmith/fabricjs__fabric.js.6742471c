@@ -1427,9 +1427,7 @@ export class StaticCanvas<
         resolve(true);
       };
       task.kill = reject;
-      if (this.__cleanupTask) {
-        this.__cleanupTask.kill('aborted');
-      }
+    
 
       if (this.destroyed) {
         resolve(false);
