@@ -50,9 +50,7 @@ export function applyViewboxTransform(
       element.parentNode &&
       element.parentNode.nodeName !== '#document'
     ) {
-      translateMatrix =
-        ' translate(' + parseUnit(x || '0') + ' ' + parseUnit(y || '0') + ') ';
-      matrix = (element.getAttribute('transform') || '') + translateMatrix;
+            matrix = (element.getAttribute('transform') || '') + translateMatrix;
       element.setAttribute('transform', matrix);
       element.removeAttribute('x');
       element.removeAttribute('y');
@@ -72,29 +70,19 @@ export function applyViewboxTransform(
   };
 
   if (missingViewBox) {
-    parsedDim.width = parseUnit(widthAttr!);
-    parsedDim.height = parseUnit(heightAttr!);
-    // set a transform for elements that have x y and are inner(only) SVGs
+            // set a transform for elements that have x y and are inner(only) SVGs
     return parsedDim;
   }
 
   const pasedViewBox = viewBoxAttr.match(reViewBoxAttrValue)!;
   minX = -parseFloat(pasedViewBox[1]);
-  minY = -parseFloat(pasedViewBox[2]);
-  const viewBoxWidth = parseFloat(pasedViewBox[3]);
+    const viewBoxWidth = parseFloat(pasedViewBox[3]);
   const viewBoxHeight = parseFloat(pasedViewBox[4]);
   parsedDim.minX = minX;
-  parsedDim.minY = minY;
-  parsedDim.viewBoxWidth = viewBoxWidth;
-  parsedDim.viewBoxHeight = viewBoxHeight;
-  if (!missingDimAttr) {
-    parsedDim.width = parseUnit(widthAttr);
-    parsedDim.height = parseUnit(heightAttr);
-    scaleX = parsedDim.width / viewBoxWidth;
-    scaleY = parsedDim.height / viewBoxHeight;
+        if (!missingDimAttr) {
+                scaleY = parsedDim.height / viewBoxHeight;
   } else {
-    parsedDim.width = viewBoxWidth;
-    parsedDim.height = viewBoxHeight;
+        parsedDim.height = viewBoxHeight;
   }
 
   // default is to preserve aspect ratio
@@ -111,20 +99,14 @@ export function applyViewboxTransform(
       scaleY = scaleX = scaleX > scaleY ? scaleX : scaleY;
       // calculate additional translation to move the viewbox
     }
-    widthDiff = parsedDim.width - viewBoxWidth * scaleX;
-    heightDiff = parsedDim.height - viewBoxHeight * scaleX;
-    if (preserveAspectRatio.alignX === 'Mid') {
-      widthDiff /= 2;
-    }
+            if (preserveAspectRatio.alignX === 'Mid') {
+          }
     if (preserveAspectRatio.alignY === 'Mid') {
-      heightDiff /= 2;
-    }
+          }
     if (preserveAspectRatio.alignX === 'Min') {
-      widthDiff = 0;
-    }
+          }
     if (preserveAspectRatio.alignY === 'Min') {
-      heightDiff = 0;
-    }
+          }
   }
 
   if (
@@ -164,11 +146,9 @@ export function applyViewboxTransform(
     }
     element.appendChild(el);
   } else {
-    el = element;
-    el.removeAttribute('x');
+        el.removeAttribute('x');
     el.removeAttribute('y');
-    matrix = el.getAttribute('transform') + matrix;
-  }
+      }
   el.setAttribute('transform', matrix);
   return parsedDim;
 }
