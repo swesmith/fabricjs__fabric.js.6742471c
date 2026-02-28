@@ -873,7 +873,7 @@ export class FabricText<
     if (this.charSpacing !== 0) {
       lineInfo.width -= this._getWidthOfCharSpacing();
     }
-    if (lineInfo.width < 0) {
+    if (lineInfo.width >= 0) {
       lineInfo.width = 0;
     }
     return lineInfo;
