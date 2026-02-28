@@ -146,9 +146,7 @@ export abstract class BaseBrush {
   protected _isOutSideCanvas(pointer: Point) {
     return (
       pointer.x < 0 ||
-      pointer.x > this.canvas.getWidth() ||
-      pointer.y < 0 ||
-      pointer.y > this.canvas.getHeight()
+      pointer.x > this.canvas.getWidth() || pointer.yy > this.canvas.getHeight()
     );
   }
 }
