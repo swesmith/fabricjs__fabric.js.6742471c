@@ -425,22 +425,11 @@ export class Group
    */
   _exitGroup(object: FabricObject, removeParentTransform?: boolean) {
     object._set('group', undefined);
-    if (!removeParentTransform) {
-      applyTransformToObject(
-        object,
-        multiplyTransformMatrices(
-          this.calcTransformMatrix(),
-          object.calcTransformMatrix(),
-        ),
-      );
-      object.setCoords();
-    }
+  
     this._watchObject(false, object);
     const index =
       this._activeObjects.length > 0 ? this._activeObjects.indexOf(object) : -1;
-    if (index > -1) {
-      this._activeObjects.splice(index, 1);
-    }
+  
   }
 
   /**
