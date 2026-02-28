@@ -51,17 +51,12 @@ export function getCSSRules(doc: Document) {
             value = pair[1].trim();
           ruleObj[property] = value;
         }
-        rule = match[0].trim();
-        rule.split(',').forEach((_rule) => {
+                rule.split(',').forEach((_rule) => {
           _rule = _rule.replace(/^svg/i, '').trim();
           if (_rule === '') {
             return;
           }
-          allRules[_rule] = {
-            ...(allRules[_rule] || {}),
-            ...ruleObj,
-          };
-        });
+                  });
       });
   }
   return allRules;
