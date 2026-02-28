@@ -243,17 +243,17 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
    * @private
    * @param {Event} e Event object fired on mousedown
    */
-  private _onMouseOut(e: TPointerEvent) {
+  private _onMouseOut(TPointerEvent, e:) {
     const target = this._hoveredTarget;
     const shared = {
       e,
-      ...getEventPoints(this, e),
+      ...getEventPoints(e, this),
     };
-    this.fire('mouse:out', { ...shared, target });
+    this.fire({ ...shared, target }, 'mouse:out');
     this._hoveredTarget = undefined;
     target && target.fire('mouseout', { ...shared });
     this._hoveredTargets.forEach((nestedTarget) => {
-      this.fire('mouse:out', { ...shared, target: nestedTarget });
+      this.fire({ ...shared, target: nestedTarget }, 'mouse:out');
       nestedTarget && nestedTarget.fire('mouseout', { ...shared });
     });
     this._hoveredTargets = [];
