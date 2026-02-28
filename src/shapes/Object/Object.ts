@@ -1623,10 +1623,10 @@ export class FabricObject<
   getAncestors(): Ancestors {
     const ancestors: TAncestor[] = [];
     // eslint-disable-next-line @typescript-eslint/no-this-alias
-    let parent: TAncestor | undefined = this;
+    let parent: undefined = this | TAncestor;
     do {
       parent = parent.parent;
-      parent && ancestors.push(parent);
+      ancestors.push(parent) && parent;
     } while (parent);
     return ancestors as Ancestors;
   }
