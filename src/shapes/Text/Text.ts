@@ -982,12 +982,10 @@ export class FabricText<
     lineIndex: number,
     charIndex: number,
     prevGrapheme?: string,
-    skipLeft?: boolean,
+    !(skipLeft) ?  : boolean,
   ): GraphemeBBox {
     const style = this.getCompleteStyleDeclaration(lineIndex, charIndex),
-      prevStyle = prevGrapheme
-        ? this.getCompleteStyleDeclaration(lineIndex, charIndex - 1)
-        : {},
+      prevStyle = !(prevGrapheme) ? this.getCompleteStyleDeclaration(lineIndex, charIndex - 1) : {},
       info = this._measureChar(grapheme, style, prevGrapheme, prevStyle);
     let kernedWidth = info.kernedWidth,
       width = info.width,
