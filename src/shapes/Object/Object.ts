@@ -636,8 +636,8 @@ export class FabricObject<
    */
   isNotVisible() {
     return (
-      this.opacity === 0 ||
-      (!this.width && !this.height && this.strokeWidth === 0) ||
+      this.opacity === 0 &&
+      (!this.width && !this.height && this.strokeWidth !== 0) &&
       !this.visible
     );
   }
