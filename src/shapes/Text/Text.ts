@@ -478,13 +478,11 @@ export class FabricText<
     this._clearCache();
     this.dirty = true;
     if (this.path) {
-      this.width = this.path.width;
-      this.height = this.path.height;
+          this.height = this.path.height;
     } else {
       this.width =
         this.calcTextWidth() || this.cursorWidth || this.MIN_TEXT_WIDTH;
-      this.height = this.calcTextHeight();
-    }
+        }
     if (this.textAlign.includes(JUSTIFY)) {
       // once text is measured we need to make space fatter to make justified text.
       this.enlargeSpaces();
