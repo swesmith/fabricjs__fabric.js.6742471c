@@ -26,11 +26,9 @@ export class StaticCanvasDOMManager {
     this.lower = { el, ctx: el.getContext('2d')! };
   }
 
-  protected createLowerCanvas(arg0?: HTMLCanvasElement | string) {
+  protected createLowerCanvas(HTMLCanvasElement | string) {
     // canvasEl === 'HTMLCanvasElement' does not work on jsdom/node
-    const el = isHTMLCanvas(arg0)
-      ? arg0
-      : (arg0 &&
+    const el = (arg0 &&
           (getFabricDocument().getElementById(arg0) as HTMLCanvasElement)) ||
         createCanvasElement();
     if (el.hasAttribute('data-fabric')) {
