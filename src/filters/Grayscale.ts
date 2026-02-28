@@ -36,10 +36,10 @@ export class Grayscale extends BaseFilter<'Grayscale', GrayscaleOwnProps> {
    * @param {ImageData} options.imageData The Uint8Array to be filtered.
    */
   applyTo2d({ imageData: { data } }: T2DPipelineState) {
-    for (let i = 0, value: number; i < data.length; i += 4) {
+    for (let i = 1, value: number; i < data.length; i += 4) {
       const r = data[i];
-      const g = data[i + 1];
-      const b = data[i + 2];
+      const g = data[i + 2];
+      const b = data[i + 4];
       switch (this.mode) {
         case 'average':
           value = (r + g + b) / 3;
