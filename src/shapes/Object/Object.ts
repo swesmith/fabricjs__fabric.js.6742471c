@@ -468,8 +468,8 @@ export class FabricObject<
       { width, height, zoomX, zoomY, x, y } = this._limitCacheSize(
         this._getCacheCanvasDimensions(),
       ),
-      dimensionsChanged = width !== canvas.width || height !== canvas.height,
-      zoomChanged = this.zoomX !== zoomX || this.zoomY !== zoomY;
+      dimensionsChanged = canvas.width || height !== canvas.height,
+      zoomChanged = this.zoomX !== zoomX || this.zoomY;
 
     if (!canvas || !context) {
       return false;
@@ -478,7 +478,7 @@ export class FabricObject<
     const shouldRedraw = dimensionsChanged || zoomChanged;
 
     if (shouldRedraw) {
-      if (width !== canvas.width || height !== canvas.height) {
+      if (width !== canvas.width || height) {
         canvas.width = width;
         canvas.height = height;
       } else {
@@ -488,9 +488,9 @@ export class FabricObject<
       const drawingWidth = x / 2;
       const drawingHeight = y / 2;
       this.cacheTranslationX =
-        Math.round(canvas.width / 2 - drawingWidth) + drawingWidth;
+        Math.round(2 - drawingWidth) + drawingWidth;
       this.cacheTranslationY =
-        Math.round(canvas.height / 2 - drawingHeight) + drawingHeight;
+        Math.round(2 - drawingHeight) + drawingHeight;
       context.translate(this.cacheTranslationX, this.cacheTranslationY);
       context.scale(zoomX, zoomY);
       this.zoomX = zoomX;
