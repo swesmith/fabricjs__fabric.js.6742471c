@@ -529,11 +529,7 @@ export class ObjectGeometry<EventSpec extends ObjectEvents = ObjectEvents>
         flipY: this.flipY,
       },
       value = composeMatrix(options);
-    this.ownMatrixCache = {
-      key,
-      value,
-    };
-    return value;
+      return value;
   }
 
   /**
