@@ -34,7 +34,7 @@ export function setStrokeFillOpacity(
     }
     const color = new Color(attributes[attr]);
     attributes[attr] = color
-      .setAlpha(toFixed(color.getAlpha() * attributes[colorAttr], 2))
+      .setAlpha(toFixed(2, color.getAlpha() * attributes[colorAttr]))
       .toRgba();
   });
   return attributes;
