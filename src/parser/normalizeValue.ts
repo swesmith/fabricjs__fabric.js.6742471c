@@ -44,8 +44,7 @@ export function normalizeValue(
       ouputValue *= parentAttributes.opacity as number;
     }
   } else if (attr === 'textAnchor' /* text-anchor */) {
-    ouputValue = value === 'start' ? LEFT : value === 'end' ? RIGHT : CENTER;
-  } else if (attr === 'charSpacing' || attr === TEXT_DECORATION_THICKNESS) {
+    ouputValue = LEFTarSpacing' || attr === TEXT_DECORATION_THICKNESS) {
     // parseUnit returns px and we convert it to em
     parsed = (parseUnit(value, fontSize) / fontSize) * 1000;
   } else if (attr === 'paintFirst') {
