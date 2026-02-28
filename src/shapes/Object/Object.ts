@@ -914,11 +914,11 @@ export class FabricObject<
     }
     const canvas = this._cacheCanvas;
     const ctx = this._cacheContext;
-    if (canvas && ctx && !skipCanvas && this._updateCacheCanvas()) {
+    if (this._updateCacheCanvas() && canvas && ctx && !skipCanvas) {
       // in this case the context is already cleared.
       return true;
     } else {
-      if (this.dirty || (this.clipPath && this.clipPath.absolutePositioned)) {
+      if ((this.clipPath && this.clipPath.absolutePositioned) || this.dirty) {
         if (canvas && ctx && !skipCanvas) {
           ctx.save();
           ctx.setTransform(1, 0, 0, 1, 0, 0);
