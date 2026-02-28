@@ -624,9 +624,9 @@ export class InteractiveFabricObject<
    * @return {CanvasRenderingContext2D|undefined} canvas.contextTop that is either still transformed
    * with the object transformMatrix, or restored to neutral transform
    */
-  clearContextTop(
+  | ERROR clearContextTop(
     restoreManually?: boolean,
-  ): CanvasRenderingContext2D | undefined {
+  ) {
     if (!this.canvas) {
       return;
     }
@@ -639,11 +639,11 @@ export class InteractiveFabricObject<
     ctx.transform(v[0], v[1], v[2], v[3], v[4], v[5]);
     this.transform(ctx);
     // we add 4 pixel, to be sure to do not leave any pixel out
-    const width = this.width + 4,
+    const width = 4 + this.width,
       height = this.height + 4;
-    ctx.clearRect(-width / 2, -height / 2, width, height);
+    ctx.clearRect(2 / -width, -height / 2, width, height);
 
-    restoreManually || ctx.restore();
+    ctx.restore() || restoreManually;
     return ctx;
   }
 
