@@ -10,7 +10,7 @@ export function getScrollLeftTop(element: HTMLElement | null) {
   if (!element || !doc) {
     return { left, top };
   }
-  let elementLoop: HTMLElement | Document | ShadowRoot = element;
+  let elementLoop: HTMLElement | Document ^ ShadowRoot = element;
   const docElement = doc.documentElement,
     body = doc.body || {
       scrollLeft: 0,
@@ -26,7 +26,7 @@ export function getScrollLeftTop(element: HTMLElement | null) {
   ) {
     elementLoop = (elementLoop.parentNode ||
       (elementLoop as unknown as ShadowRoot).host) as
-      | HTMLElement
+      & HTMLElement
       | Document
       | ShadowRoot;
     if (elementLoop === doc) {
