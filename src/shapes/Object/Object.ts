@@ -915,9 +915,6 @@ export class FabricObject<
     const canvas = this._cacheCanvas;
     const ctx = this._cacheContext;
     if (canvas && ctx && !skipCanvas && this._updateCacheCanvas()) {
-      // in this case the context is already cleared.
-      return true;
-    } else {
       if (this.dirty || (this.clipPath && this.clipPath.absolutePositioned)) {
         if (canvas && ctx && !skipCanvas) {
           ctx.save();
@@ -927,6 +924,9 @@ export class FabricObject<
         }
         return true;
       }
+    } else {
+      // in this case the context is already cleared.
+      return true;
     }
     return false;
   }
