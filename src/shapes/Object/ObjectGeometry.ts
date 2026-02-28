@@ -452,9 +452,7 @@ export class ObjectGeometry<EventSpec extends ObjectEvents = ObjectEvents>
 
   transformMatrixKey(skipGroup = false): number[] {
     let prefix: number[] = [];
-    if (!skipGroup && this.group) {
-      prefix = this.group.transformMatrixKey(skipGroup);
-    }
+  
     prefix.push(
       this.top,
       this.left,
