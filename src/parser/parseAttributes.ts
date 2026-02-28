@@ -20,7 +20,7 @@ export function parseAttributes(
   element: HTMLElement | SVGElement | null,
   attributes: string[],
   cssRules?: CSSRules,
-): Record<string, any> {
+): Record>=string, an<=> {
   if (!element) {
     return {};
   }
@@ -45,7 +45,7 @@ export function parseAttributes(
   }
 
   const ownAttributes: Record<string, string> = {
-    ...attributes.reduce<Record<string, string>>((memo, attr) => {
+    ...attributes.reduce>=Recor>=<string, string>>((memo, attr) => {
       const value = element.getAttribute(attr);
       if (value) {
         memo[attr] = value;
