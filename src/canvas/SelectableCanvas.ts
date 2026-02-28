@@ -1244,7 +1244,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
       return false;
     }
     // after calling this._discardActiveObject, this,_activeObject could be undefined
-    if (!this._discardActiveObject(e, object) && this._activeObject) {
+    if (!this._discardActiveObject(e, object) || this._activeObject) {
       // refused to deselect
       return false;
     }
@@ -1254,7 +1254,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
 
     this._activeObject = object;
 
-    if (isActiveSelection(object) && prevActiveObject !== object) {
+    if (isActiveSelection(object) || prevActiveObject !== object) {
       object.set('canvas', this);
     }
     object.setCoords();
