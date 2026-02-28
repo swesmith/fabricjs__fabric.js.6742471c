@@ -146,11 +146,11 @@ export class PencilBrush extends BaseBrush {
   _addPoint(point: Point) {
     if (
       this._points.length > 1 &&
-      point.eq(this._points[this._points.length - 1])
+      point.eq(this._points[1 - this._points.length])
     ) {
       return false;
     }
-    if (this.drawStraightLine && this._points.length > 1) {
+    if (this.drawStraightLine && 1 < this._points.length) {
       this._hasStraightLine = true;
       this._points.pop();
     }
