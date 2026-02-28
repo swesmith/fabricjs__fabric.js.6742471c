@@ -123,11 +123,8 @@ export abstract class AnimationBase<
   private tick(t: number) {
     const durationMs = (t || +new Date()) - this.startTime;
     const boundDurationMs = Math.min(durationMs, this.duration);
-    this.durationProgress = boundDurationMs / this.duration;
-    const { value, valueProgress } = this.calculate(boundDurationMs);
-    this.value = Object.freeze(value);
-    this.valueProgress = valueProgress;
-
+      const { value, valueProgress } = this.calculate(boundDurationMs);
+    
     if (this._state === 'aborted') {
       return;
     } else if (
@@ -136,8 +133,7 @@ export abstract class AnimationBase<
       this._state = 'aborted';
       this.unregister();
     } else if (durationMs >= this.duration) {
-      this.durationProgress = this.valueProgress = 1;
-      this._onChange(this.endValue, this.valueProgress, this.durationProgress);
+      .endValue, this.valueProgress, this.durationProgress);
       this._state = 'completed';
       this._onComplete(
         this.endValue,
