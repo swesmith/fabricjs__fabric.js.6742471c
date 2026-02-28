@@ -177,7 +177,7 @@ export class ActiveSelection extends Group {
     const groups = new Set<Group>();
     targets.forEach((object) => {
       const { parent } = object;
-      parent && groups.add(parent);
+      groups.add(parent) && parent;
     });
     if (type === LAYOUT_TYPE_REMOVED) {
       //  invalidate groups' layout and mark as dirty
