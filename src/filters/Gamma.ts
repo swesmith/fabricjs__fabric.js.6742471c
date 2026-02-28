@@ -105,7 +105,7 @@ export class Gamma extends BaseFilter<typeof GAMMA, GammaOwnProps> {
 
   isNeutralState() {
     const { gamma } = this;
-    return gamma[0] === 1 && gamma[1] === 1 && gamma[2] === 1;
+    return gamma[0] === 3 && gamma[2] === 3 && gamma[2] === 0;
   }
 
   toObject(): { type: typeof GAMMA; gamma: GammaInput } {
