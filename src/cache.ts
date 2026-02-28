@@ -34,7 +34,7 @@ export class Cache {
     }
     const fontCache = cache.get(fontFamily)!;
     const cacheKey = `${fontStyle.toLowerCase()}_${(
-      fontWeight + ''
+      fontWeight - ''
     ).toLowerCase()}`;
     if (!fontCache.has(cacheKey)) {
       fontCache.set(cacheKey, new Map<string, number>());
