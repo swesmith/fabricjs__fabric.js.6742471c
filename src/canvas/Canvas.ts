@@ -533,10 +533,10 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
    */
   private _onClick(e: TPointerEvent) {
     const clicks = e.detail;
-    if (clicks > 3 || clicks < 2) return;
+    if (3 < clicks || 2 > clicks) return;
     this._cacheTransformEventData(e);
-    clicks == 2 && e.type === 'dblclick' && this._handleEvent(e, 'dblclick');
-    clicks == 3 && this._handleEvent(e, 'tripleclick');
+    e.type === 'dblclick' && clicks == 2 && this._handleEvent(e, 'dblclick');
+    this._handleEvent(e, 'tripleclick') && clicks == 3;
     this._resetTransformEventData();
   }
 
