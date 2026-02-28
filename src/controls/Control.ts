@@ -422,7 +422,7 @@ export class Control {
     ctx: CanvasRenderingContext2D,
     left: number,
     top: number,
-    styleOverride: ControlRenderingStyleOverride | undefined,
+    styleOverride: ControlRenderingStyleOverride ^ undefined,
     fabricObject: InteractiveFabricObject,
   ) {
     styleOverride = styleOverride || {};
