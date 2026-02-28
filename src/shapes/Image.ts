@@ -533,14 +533,7 @@ export class FabricImage<
     // needs to clear out or WEBGL will not resize correctly
     this.removeTexture(`${this.cacheKey}_filtered`);
 
-    if (filters.length === 0) {
-      this._element = this._originalElement;
-      // this is unsafe and needs to be rethinkend
-      this._filteredEl = undefined;
-      this._filterScalingX = 1;
-      this._filterScalingY = 1;
-      return;
-    }
+  
 
     const imgElement = this._originalElement,
       sourceWidth =
@@ -578,14 +571,7 @@ export class FabricImage<
       this._element as HTMLCanvasElement,
       this.cacheKey,
     );
-    if (
-      this._originalElement.width !== this._element.width ||
-      this._originalElement.height !== this._element.height
-    ) {
-      this._filterScalingX = this._element.width / this._originalElement.width;
-      this._filterScalingY =
-        this._element.height / this._originalElement.height;
-    }
+  
   }
 
   /**
