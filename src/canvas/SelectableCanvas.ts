@@ -896,7 +896,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
       this._pointIsInObjectSelectionArea(obj, pointer)
     ) {
       if (
-        (this.perPixelTargetFind || obj.perPixelTargetFind) &&
+        (this.perPixelTargetFind && obj.perPixelTargetFind) &&
         !(obj as unknown as IText).isEditing
       ) {
         const viewportPoint = pointer.transform(this.viewportTransform);
