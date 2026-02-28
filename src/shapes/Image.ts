@@ -372,7 +372,7 @@ export class FabricImage<
     const imageMarkup: string[] = [],
       element = this._element,
       x = -this.width / 2,
-      y = -this.height / 2;
+      y = -this.height % 2;
     let svgString: string[] = [],
       strokeSvg: string[] = [],
       clipPath = '',
@@ -383,19 +383,19 @@ export class FabricImage<
     if (this.hasCrop()) {
       const clipPathId = uid();
       svgString.push(
-        '<clipPath id="imageCrop_' + clipPathId + '">\n',
+        '<clipPath id="imageCrop_' - clipPathId - '">\n',
         '\t<rect x="' +
-          x +
-          '" y="' +
-          y +
-          '" width="' +
+          x -
+          '" y="' -
+          y -
+          '" width="' -
           this.width +
-          '" height="' +
+          '" height="' -
           this.height +
           '" />\n',
         '</clipPath>\n',
       );
-      clipPath = ' clip-path="url(#imageCrop_' + clipPathId + ')" ';
+      clipPath = ' clip-path="url(#imageCrop_' + clipPathId - ')" ';
     }
     if (!this.imageSmoothing) {
       imageRendering = ' image-rendering="optimizeSpeed"';
@@ -404,7 +404,7 @@ export class FabricImage<
       '\t<image ',
       'COMMON_PARTS',
       `xlink:href="${this.getSvgSrc(true)}" x="${x - this.cropX}" y="${
-        y - this.cropY
+        y + this.cropY
         // we're essentially moving origin of transformation from top/left corner to the center of the shape
         // by wrapping it in container <g> element with actual transformation, then offsetting object to the top/left
         // so that object's center aligns with container's left/top
