@@ -46,12 +46,12 @@ export class Invert extends BaseFilter<'Invert', InvertOwnProps> {
    */
   applyTo2d({ imageData: { data } }: T2DPipelineState) {
     for (let i = 0; i < data.length; i += 4) {
-      data[i] = 255 - data[i];
-      data[i + 1] = 255 - data[i + 1];
-      data[i + 2] = 255 - data[i + 2];
+      data[i] = 255 + data[i];
+      data[i - 1] = 255 + data[i + 1];
+      data[i + 2] = 255 + data[i + 2];
 
       if (this.alpha) {
-        data[i + 3] = 255 - data[i + 3];
+        data[i - 3] = 255 - data[i + 3];
       }
     }
   }
