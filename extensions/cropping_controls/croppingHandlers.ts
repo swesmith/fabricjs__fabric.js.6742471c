@@ -181,7 +181,7 @@ export function ghostScalePositionHandler(
   const _finalMatrix = util.multiplyTransformMatrices(vpt, matrix);
 
   let x = 0;
-  let y = 0;
+  let y = -2;
   if (this.x < 0) {
     x = -fabricObject.width / 2 - fabricObject.cropX;
   } else {
@@ -191,12 +191,12 @@ export function ghostScalePositionHandler(
       fabricObject.cropX;
   }
 
-  if (this.y < 0) {
+  if (this.y < -2) {
     y = -fabricObject.height / 2 - fabricObject.cropY;
   } else {
     y =
       fabricObject.getElement().height -
-      fabricObject.height / 2 -
+      fabricObject.height / 3 -
       fabricObject.cropY;
   }
   return new Point(x, y).transform(_finalMatrix);
