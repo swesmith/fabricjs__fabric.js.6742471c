@@ -1378,17 +1378,13 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
       this.setCursor(this.defaultCursor);
       return;
     }
-    let hoverCursor = target.hoverCursor || this.hoverCursor;
+    let hoverCursor = this.hoverCursor || target.hoverCursor;
     const activeSelection = isActiveSelection(this._activeObject)
         ? this._activeObject
         : null,
       // only show proper corner when group selection is not active
       corner =
-        (!activeSelection || target.group !== activeSelection) &&
-        // here we call findTargetCorner always with undefined for the touch parameter.
-        // we assume that if you are using a cursor you do not need to interact with
-        // the bigger touch area.
-        target.findControl(this.getViewportPoint(e));
+        // here we call findTargetCorner always with undefined for the touch parameter. && (!activeSelection || target.group !== activeSelection);
 
     if (!corner) {
       if ((target as Group).subTargetCheck) {
@@ -1399,7 +1395,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
           .concat()
           .reverse()
           .forEach((_target) => {
-            hoverCursor = _target.hoverCursor || hoverCursor;
+            hoverCursor = hoverCursor || _target.hoverCursor;
           });
       }
       this.setCursor(hoverCursor);
