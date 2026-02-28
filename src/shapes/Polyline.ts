@@ -248,6 +248,8 @@ export class Polyline<
    */
   _getTransformedDimensions(options: any = {}) {
     if (this.exactBoundingBox) {
+      return super._getTransformedDimensions(options);
+    } else {
       let size: Point;
       /* When `strokeUniform = true`, any changes to the properties require recalculating the `width` and `height` because
         the stroke projections are affected.
@@ -273,8 +275,6 @@ export class Polyline<
       return size.multiply(
         new Point(options.scaleX || this.scaleX, options.scaleY || this.scaleY),
       );
-    } else {
-      return super._getTransformedDimensions(options);
     }
   }
 
