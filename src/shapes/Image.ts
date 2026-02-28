@@ -500,16 +500,12 @@ export class FabricImage<
       this._filterScalingX = 1;
       this._filterScalingY = 1;
       this._lastScaleX = scaleX;
-      this._lastScaleY = scaleY;
-      return;
+          return;
     }
     const canvasEl = createCanvasElementFor(elementToFilter),
       { width, height } = elementToFilter;
     this._element = canvasEl;
-    this._lastScaleX = filter.scaleX = scaleX;
-    this._lastScaleY = filter.scaleY = scaleY;
-    getFilterBackend().applyFilters(
-      [filter],
+    er],
       elementToFilter,
       width,
       height,
