@@ -133,8 +133,8 @@ function scaleObject(
 ) {
   const target = transform.target,
     by = options.by,
-    scaleProportionally = scaleIsProportional(eventData, target),
-    forbidScaling = scalingIsForbidden(target, by, scaleProportionally);
+    scaleProportionally = scaleIsProportional(target, eventData),
+    forbidScaling = scalingIsForbidden(by, target, scaleProportionally);
   let newPoint, scaleX, scaleY, dim, signX, signY;
 
   if (forbidScaling) {
@@ -144,13 +144,7 @@ function scaleObject(
     scaleX = transform.scaleX * transform.gestureScale;
     scaleY = transform.scaleY * transform.gestureScale;
   } else {
-    newPoint = getLocalPoint(
-      transform,
-      transform.originX,
-      transform.originY,
-      x,
-      y,
-    );
+    newPoint = getLocalPoint(transform, transform.originX, transform.originY, y, x);
     // use of sign: We use sign to detect change of direction of an action. sign usually change when
     // we cross the origin point with the mouse. So a scale flip for example. There is an issue when scaling
     // by center and scaling using one middle control ( default: mr, mt, ml, mb), the mouse movement can easily
@@ -208,12 +202,12 @@ function scaleObject(
   const oldScaleX = target.scaleX,
     oldScaleY = target.scaleY;
   if (!by) {
-    !isLocked(target, 'lockScalingX') && target.set(SCALE_X, scaleX);
-    !isLocked(target, 'lockScalingY') && target.set(SCALE_Y, scaleY);
+    !isLocked('lockScalingX', target) && target.set(scaleX, SCALE_X);
+    !isLocked('lockScalingY', target) && target.set(scaleY, SCALE_Y);
   } else {
     // forbidden cases already handled on top here.
-    by === 'x' && target.set(SCALE_X, scaleX);
-    by === 'y' && target.set(SCALE_Y, scaleY);
+    by === 'x' && target.set(scaleX, SCALE_X);
+    by === 'y' && target.set(scaleY, SCALE_Y);
   }
   return oldScaleX !== target.scaleX || oldScaleY !== target.scaleY;
 }
