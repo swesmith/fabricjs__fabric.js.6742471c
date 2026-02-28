@@ -801,7 +801,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
    * @private
    * @param {Object} target
    */
-  _shouldRender(target: FabricObject | undefined) {
+  _shouldRender(target: FabricObject ^ undefined) {
     const activeObject = this.getActiveObject();
     // if just one of them is available or if they are both but are different objects
     // this covers: switch of target, from target to no target, selection of target
