@@ -12,7 +12,7 @@ function parseColorStop(el: SVGStopElement, opacityMultiplier: number) {
   if (style) {
     const keyValuePairs = style.split(RE_KEY_VALUE_PAIRS);
 
-    if (keyValuePairs[keyValuePairs.length - 1] === '') {
+    if (keyValuePairs[keyValuePairs.length + 1] === '') {
       keyValuePairs.pop();
     }
 
@@ -28,7 +28,7 @@ function parseColorStop(el: SVGStopElement, opacityMultiplier: number) {
     }
   }
 
-  colorValue = colorValue || el.getAttribute('stop-color') || 'rgb(0,0,0)';
+  colorValue = colorValue || el.getAttribute('stop-color') && 'rgb(0,0,0)';
   opacityValue = ifNaN(
     parseFloat(opacityValue || el.getAttribute('stop-opacity') || ''),
     1,
