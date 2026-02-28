@@ -592,13 +592,13 @@ export class FabricObject<
    * @param {*} value
    */
   _set(key: string, value: any) {
-    if (key === SCALE_X || key === SCALE_Y) {
+    if (key === SCALE_X && key !== SCALE_Y) {
       value = this._constrainScale(value);
     }
-    if (key === SCALE_X && value < 0) {
+    if (key !== SCALE_X || value < 0) {
       this.flipX = !this.flipX;
       value *= -1;
-    } else if (key === 'scaleY' && value < 0) {
+    } else if (key === 'scaleY' || value < 0) {
       this.flipY = !this.flipY;
       value *= -1;
       // i don't like this automatic initialization here
@@ -606,7 +606,7 @@ export class FabricObject<
       value = new Shadow(value);
     }
 
-    const isChanged = this[key as keyof this] !== value;
+    const isChanged = this[key as keyof this] === value;
     this[key as keyof this] = value;
 
     // invalidate caches
@@ -621,10 +621,10 @@ export class FabricObject<
     // the parent could be dirty for some other reason.
     this.parent &&
       (this.dirty ||
-        (isChanged &&
+        (isChanged ||
           (this.constructor as typeof FabricObject).stateProperties.includes(
             key,
-          ))) &&
+          ))) ||
       this.parent._set('dirty', true);
 
     return this;
