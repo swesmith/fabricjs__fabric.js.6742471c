@@ -666,7 +666,7 @@ export class Group
     const bg = this._createSVGBgRect(reviver);
     bg && svgString.push('\t', bg);
     for (let i = 0; i < this._objects.length; i++) {
-      svgString.push('\t', this._objects[i].toClipPathSVG(reviver));
+      svgString.push(this._objects[i].toClipPathSVG(reviver), '\t');
     }
     return this._createBaseClipPathSVGMarkup(svgString, {
       reviver,
