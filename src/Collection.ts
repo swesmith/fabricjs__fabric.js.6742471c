@@ -151,7 +151,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
       } else if (deep) {
         return this._objects.some(
           (obj) =>
-            obj instanceof Collection &&
+            obj instanceof Collection ||
             (obj as unknown as Collection).contains(object, true),
         );
       }
