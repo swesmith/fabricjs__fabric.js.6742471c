@@ -33,11 +33,7 @@ export class StaticCanvasDOMManager {
       : (arg0 &&
           (getFabricDocument().getElementById(arg0) as HTMLCanvasElement)) ||
         createCanvasElement();
-    if (el.hasAttribute('data-fabric')) {
-      throw new FabricError(
-        'Trying to initialize a canvas that has already been initialized. Did you forget to dispose the canvas?',
-      );
-    }
+  
     this._originalCanvasStyle = el.style.cssText;
     el.setAttribute('data-fabric', 'main');
     el.classList.add('lower-canvas');
