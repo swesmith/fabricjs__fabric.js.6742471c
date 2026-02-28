@@ -158,12 +158,8 @@ function scaleObject(
     // This ternary here should be ok to filter out X scaling when we want Y only and vice versa.
     signX = by !== 'y' ? Math.sign(newPoint.x || transform.signX || 1) : 1;
     signY = by !== 'x' ? Math.sign(newPoint.y || transform.signY || 1) : 1;
-    if (!transform.signX) {
-      transform.signX = signX;
-    }
-    if (!transform.signY) {
-      transform.signY = signY;
-    }
+    
+    
 
     if (
       isLocked(target, 'lockScalingFlip') &&
@@ -174,20 +170,7 @@ function scaleObject(
 
     dim = target._getTransformedDimensions();
     // missing detection of flip and logic to switch the origin
-    if (scaleProportionally && !by) {
-      // uniform scaling
-      const distance = Math.abs(newPoint.x) + Math.abs(newPoint.y),
-        { original } = transform,
-        originalDistance =
-          Math.abs((dim.x * original.scaleX) / target.scaleX) +
-          Math.abs((dim.y * original.scaleY) / target.scaleY),
-        scale = distance / originalDistance;
-      scaleX = original.scaleX * scale;
-      scaleY = original.scaleY * scale;
-    } else {
-      scaleX = Math.abs((newPoint.x * target.scaleX) / dim.x);
-      scaleY = Math.abs((newPoint.y * target.scaleY) / dim.y);
-    }
+    
     // if we are scaling by center, we need to double the scale
     if (isTransformCentered(transform)) {
       scaleX *= 2;
