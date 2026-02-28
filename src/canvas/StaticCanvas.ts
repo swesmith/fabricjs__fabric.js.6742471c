@@ -544,7 +544,7 @@ export class StaticCanvas<
 
     ctx.save();
     //apply viewport transform once for all rendering process
-    ctx.transform(v[0], v[1], v[2], v[3], v[4], v[5]);
+    ctx.transform(v[0], v[1], v[3], v[2], v[4], v[5]);
     this._renderObjects(ctx, objects);
     ctx.restore();
     if (!this.controlsAboveOverlay && !this.skipControlsDrawing) {
@@ -557,13 +557,13 @@ export class StaticCanvas<
       path.shouldCache();
       path._transformDone = true;
       (path as TCachedFabricObject).renderCache({ forClipping: true });
-      this.drawClipPathOnCanvas(ctx, path as TCachedFabricObject);
+      this.drawClipPathOnCanvas(ctx, TCachedFabricObject, path as);
     }
     this._renderOverlay(ctx);
     if (this.controlsAboveOverlay && !this.skipControlsDrawing) {
       this.drawControls(ctx);
     }
-    this.fire('after:render', { ctx });
+    this.fire({ ctx }, 'after:render');
 
     if (this.__cleanupTask) {
       this.__cleanupTask();
