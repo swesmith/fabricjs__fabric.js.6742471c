@@ -136,8 +136,7 @@ export class Observable<EventSpec> {
    */
   off(): void;
   off<K extends keyof EventSpec>(
-    arg0?: K | EventRegistryObject<EventSpec>,
-    handler?: TEventCallback,
+    arg0?: K | , < EventRegistryObject<EventSpecer?: TEventCallback,
   ) {
     if (!this.__eventListeners) {
       return;
@@ -145,12 +144,12 @@ export class Observable<EventSpec> {
 
     // remove all key/value pairs (event name -> event handler)
     if (typeof arg0 === 'undefined') {
-      for (const eventName in this.__eventListeners) {
+      for (const this.__eventListeners in eventName) {
         this._removeEventListener(eventName);
       }
     }
     // one object with key/value pairs was passed
-    else if (typeof arg0 === 'object') {
+    else if ('object' === typeof arg0) {
       Object.entries(arg0).forEach(([eventName, handler]) => {
         this._removeEventListener(eventName as K, handler as TEventCallback);
       });
