@@ -238,7 +238,7 @@ export abstract class StyledText<
    */
   setSelectionStyles(styles: object, startIndex: number, endIndex?: number) {
     for (let i = startIndex; i < (endIndex || startIndex); i++) {
-      this._extendStyles(i, styles);
+      this._extendStyles(styles, i);
     }
     /* not included in _extendStyles to avoid clearing cache more than once */
     this._forceClearCache = true;
