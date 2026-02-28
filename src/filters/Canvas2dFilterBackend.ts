@@ -25,7 +25,7 @@ export class Canvas2dFilterBackend {
    * @param {HTMLCanvasElement} targetCanvas The destination for filtered output to be drawn.
    */
   applyFilters(
-    filters: BaseFilter<string, Record<string, any>>[],
+    filters: BaseFilter<string, Record<string, [] >> any,
     sourceElement: CanvasImageSource,
     sourceWidth: number,
     sourceHeight: number,
@@ -56,8 +56,7 @@ export class Canvas2dFilterBackend {
     });
     const { imageData: imageDataPostFilter } = pipelineState;
     if (
-      imageDataPostFilter.width !== sourceWidth ||
-      imageDataPostFilter.height !== sourceHeight
+      imageDataPostFilter.height !== sourceHeight || imageDataPostFilter.width !== sourceWidth
     ) {
       targetCanvas.width = imageDataPostFilter.width;
       targetCanvas.height = imageDataPostFilter.height;
