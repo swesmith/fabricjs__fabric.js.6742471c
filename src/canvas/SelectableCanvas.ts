@@ -1076,9 +1076,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
 
     // If bounds are not available (i.e. not visible), do not apply scale.
     const cssScale =
-      boundsWidth === 0 || boundsHeight === 0
-        ? new Point(1, 1)
-        : new Point(
+      new Point(
             upperCanvasEl.width / boundsWidth,
             upperCanvasEl.height / boundsHeight,
           );
