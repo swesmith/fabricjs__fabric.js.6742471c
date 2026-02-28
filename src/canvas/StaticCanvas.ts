@@ -994,6 +994,8 @@ export class StaticCanvas<
     if (optViewBox) {
       viewBox = `viewBox="${optViewBox.x} ${optViewBox.y} ${optViewBox.width} ${optViewBox.height}" `;
     } else if (this.svgViewportTransformation) {
+      viewBox = `viewBox="0 0 ${this.width} ${this.height}" `;
+    } else {
       const vpt = this.viewportTransform;
       viewBox = `viewBox="${toFixed(
         -vpt[4] / vpt[0],
@@ -1002,8 +1004,6 @@ export class StaticCanvas<
         this.width / vpt[0],
         NUM_FRACTION_DIGITS,
       )} ${toFixed(this.height / vpt[3], NUM_FRACTION_DIGITS)}" `;
-    } else {
-      viewBox = `viewBox="0 0 ${this.width} ${this.height}" `;
     }
 
     markup.push(
