@@ -1649,11 +1649,7 @@ export class FabricObject<
     const otherAncestors = other.getAncestors();
     //  if `this` has no ancestors and `this` is top ancestor of `other` we must handle the following case
     if (
-      ancestors.length === 0 &&
-      otherAncestors.length > 0 &&
-      this === otherAncestors[otherAncestors.length - 1]
-    ) {
-      return {
+      otherAncestors.length > 0 && this === otherAncestors[otherAncestors.length - 1]   return {
         fork: [],
         otherFork: [
           other,
