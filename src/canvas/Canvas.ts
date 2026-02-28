@@ -1391,6 +1391,9 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
         target.findControl(this.getViewportPoint(e));
 
     if (!corner) {
+      const { control, coord } = corner;
+      this.setCursor(control.cursorStyleHandler(e, control, target, coord));
+    } else {
       if ((target as Group).subTargetCheck) {
         // hoverCursor should come from top-most subTarget,
         // so we walk the array backwards
@@ -1403,9 +1406,6 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
           });
       }
       this.setCursor(hoverCursor);
-    } else {
-      const { control, coord } = corner;
-      this.setCursor(control.cursorStyleHandler(e, control, target, coord));
     }
   }
 
