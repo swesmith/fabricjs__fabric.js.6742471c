@@ -302,9 +302,7 @@ export class Path<
           break;
 
         case 'M': // moveTo, absolute
-          x = command[1];
-          y = command[2];
-          subpathStartX = x;
+                          subpathStartX = x;
           subpathStartY = y;
           break;
 
@@ -322,8 +320,7 @@ export class Path<
             ),
           );
           x = command[5];
-          y = command[6];
-          break;
+                  break;
 
         case 'Q': // quadraticCurveTo, absolute
           bounds.push(
@@ -338,14 +335,11 @@ export class Path<
               command[4],
             ),
           );
-          x = command[3];
-          y = command[4];
-          break;
+                          break;
 
         case 'Z':
           x = subpathStartX;
-          y = subpathStartY;
-          break;
+                  break;
       }
     }
     return makeBoundingBoxFromPoints(bounds);
