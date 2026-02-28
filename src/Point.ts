@@ -20,8 +20,7 @@ export class Point implements XY {
   constructor(point?: XY);
   constructor(arg0: number | XY = 0, y = 0) {
     if (typeof arg0 === 'object') {
-      this.x = arg0.x;
-      this.y = arg0.y;
+          this.y = arg0.y;
     } else {
       this.x = arg0;
       this.y = y;
