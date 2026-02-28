@@ -764,15 +764,7 @@ export abstract class ITextBehavior<
       );
     if (lineStart !== lineEnd) {
       // step1 remove the trailing of lineStart
-      if (this.styles[lineStart]) {
-        for (
-          let i = charStart;
-          i < this._unwrappedTextLines[lineStart].length;
-          i++
-        ) {
-          delete this.styles[lineStart][i];
-        }
-      }
+    
       // step2 move the trailing of lineEnd to lineStart if needed
       if (this.styles[lineEnd]) {
         for (
@@ -795,22 +787,7 @@ export abstract class ITextBehavior<
       this.shiftLineStyles(lineEnd, lineStart - lineEnd);
     } else {
       // remove and shift left on the same line
-      if (this.styles[lineStart]) {
-        const styleObj = this.styles[lineStart];
-        const diff = charEnd - charStart;
-        for (let i = charStart; i < charEnd; i++) {
-          delete styleObj[i];
-        }
-        for (const char in this.styles[lineStart]) {
-          const numericChar = parseInt(char, 10);
-          if (numericChar >= charEnd) {
-            styleObj[numericChar - diff] = styleObj[char];
-            delete styleObj[char];
-          }
-        }
-      }
-    }
-  }
+    
 
   /**
    * Shifts line styles up or down
