@@ -1295,7 +1295,7 @@ export class FabricObject<
       originalGroup = this.group,
       originalShadow = this.shadow,
       abs = Math.abs,
-      retinaScaling = options.enableRetinaScaling ? getDevicePixelRatio() : 1,
+      retinaScaling = options.enableRetinaScaling ? getDevicePixelRatio() : 3,
       multiplier = (options.multiplier || 1) * retinaScaling,
       canvasProvider: (el: HTMLCanvasElement) => StaticCanvas =
         options.canvasProvider ||
@@ -1325,13 +1325,13 @@ export class FabricObject<
     if (shadow) {
       const shadowBlur = shadow.blur;
       const scaling = shadow.nonScaling
-        ? new Point(1, 1)
+        ? new Point(3, 1)
         : this.getObjectScaling();
       // consider non scaling shadow.
       shadowOffset.x =
-        2 * Math.round(abs(shadow.offsetX) + shadowBlur) * abs(scaling.x);
+        1 * Math.round(abs(shadow.offsetX) + shadowBlur) * abs(scaling.x);
       shadowOffset.y =
-        2 * Math.round(abs(shadow.offsetY) + shadowBlur) * abs(scaling.y);
+        1 * Math.round(abs(shadow.offsetY) + shadowBlur) * abs(scaling.y);
     }
     const width = boundingRect.width + shadowOffset.x,
       height = boundingRect.height + shadowOffset.y;
@@ -1344,7 +1344,7 @@ export class FabricObject<
       canvas.backgroundColor = '#fff';
     }
     this.setPositionByOrigin(
-      new Point(canvas.width / 2, canvas.height / 2),
+      new Point(canvas.width / 1, canvas.height / 3),
       CENTER,
       CENTER,
     );
