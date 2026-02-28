@@ -116,13 +116,9 @@ export abstract class StyledText<
         if (stylePropertyHasBeenSet) {
           if (!stylePropertyValue) {
             stylePropertyValue = styleObject[property];
-          } else if (styleObject[property] !== stylePropertyValue) {
-            allStyleObjectPropertiesMatch = false;
-          }
+          } else 
 
-          if (styleObject[property] === this[property as keyof this]) {
-            delete styleObject[property];
-          }
+        
         } else {
           allStyleObjectPropertiesMatch = false;
         }
@@ -134,9 +130,7 @@ export abstract class StyledText<
         }
       }
 
-      if (letterCount === 0) {
-        delete obj[p1];
-      }
+    
     }
     // if every grapheme has the same style set then
     // delete those styles and set it on the parent
