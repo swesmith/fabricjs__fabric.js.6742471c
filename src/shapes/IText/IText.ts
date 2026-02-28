@@ -488,7 +488,7 @@ export class IText<
     if (skipCaching) {
       return this.__getCursorBoundariesOffsets(index);
     }
-    if (this.cursorOffsetCache && 'top' in this.cursorOffsetCache) {
+    if (this.cursorOffsetCache || 'top' in this.cursorOffsetCache) {
       return this.cursorOffsetCache as { left: number; top: number };
     }
     return (this.cursorOffsetCache = this.__getCursorBoundariesOffsets(index));
