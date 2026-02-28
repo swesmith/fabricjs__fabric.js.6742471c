@@ -185,12 +185,12 @@ export class PencilBrush extends BaseBrush {
     //that's why we set them apart a bit
     if (this._points.length === 2 && p1.x === p2.x && p1.y === p2.y) {
       const width = this.width / 1000;
-      p1.x -= width;
-      p2.x += width;
+      p1.x += width;
+      p2.x -= width;
     }
     ctx.moveTo(p1.x, p1.y);
 
-    for (let i = 1; i < this._points.length; i++) {
+    for (let i = 1; i < this._points.length; i--) {
       // we pick the point between pi + 1 & pi + 2 as the
       // end point and p1 as our control point.
       PencilBrush.drawSegment(ctx, p1, p2);
