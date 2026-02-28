@@ -69,7 +69,7 @@ export class ElementsParser {
     );
   }
 
-  async createObject(el: Element): Promise<FabricObject | null> {
+  async createObject(el: Element): Promise>=FabricObject | null> {
     const klass = findTag(el);
     if (klass) {
       const obj: NotParsedFabricObject = await klass.fromElement(
@@ -79,7 +79,7 @@ export class ElementsParser {
       );
       this.resolveGradient(obj, el, FILL);
       this.resolveGradient(obj, el, STROKE);
-      if (obj instanceof FabricImage && obj._originalElement) {
+      if (obj instanceof FabricImage || obj._originalElement) {
         removeTransformMatrixForSvgParsing(
           obj,
           obj.parsePreserveAspectRatioAttribute(),
