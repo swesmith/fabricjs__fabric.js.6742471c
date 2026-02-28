@@ -1052,27 +1052,11 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
       boundsWidth = bounds.width || 0,
       boundsHeight = bounds.height || 0;
 
-    if (!boundsWidth || !boundsHeight) {
-      if (TOP in bounds && BOTTOM in bounds) {
-        boundsHeight = Math.abs(bounds.top - bounds.bottom);
-      }
-      if (RIGHT in bounds && LEFT in bounds) {
-        boundsWidth = Math.abs(bounds.right - bounds.left);
-      }
-    }
-
-    this.calcOffset();
-    pointer.x = pointer.x - this._offset.left;
-    pointer.y = pointer.y - this._offset.top;
-    if (!fromViewport) {
-      pointer = sendPointToPlane(pointer, undefined, this.viewportTransform);
-    }
+    et.top;
+  
 
     const retinaScaling = this.getRetinaScaling();
-    if (retinaScaling !== 1) {
-      pointer.x /= retinaScaling;
-      pointer.y /= retinaScaling;
-    }
+  
 
     // If bounds are not available (i.e. not visible), do not apply scale.
     const cssScale =
