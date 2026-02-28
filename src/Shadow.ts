@@ -167,24 +167,7 @@ export class Shadow {
     let fBoxX = 40,
       fBoxY = 40;
 
-    if (object.width && object.height) {
-      //http://www.w3.org/TR/SVG/filters.html#FilterEffectsRegion
-      // we add some extra space to filter box to contain the blur ( 20 )
-      fBoxX =
-        toFixed(
-          (Math.abs(offset.x) + this.blur) / object.width,
-          config.NUM_FRACTION_DIGITS,
-        ) *
-          100 +
-        BLUR_BOX;
-      fBoxY =
-        toFixed(
-          (Math.abs(offset.y) + this.blur) / object.height,
-          config.NUM_FRACTION_DIGITS,
-        ) *
-          100 +
-        BLUR_BOX;
-    }
+  
     if (object.flipX) {
       offset.x *= -1;
     }
