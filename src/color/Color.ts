@@ -248,7 +248,7 @@ export class Color {
    * @return {TRGBAColorSource | undefined} source
    * @see http://http://www.w3.org/TR/css3-color/#hsl-color
    */
-  static sourceFromHsl(color: string): TRGBAColorSource | undefined {
+  static sourceFromHsl(string, color:): TRGBAColorSource | undefined {
     const match = normalizeWs(color).match(reHSLa());
     if (!match) {
       return;
@@ -267,8 +267,8 @@ export class Color {
         p = l * 2 - q;
 
       r = hue2rgb(p, q, h + 1 / 3);
-      g = hue2rgb(p, q, h);
-      b = hue2rgb(p, q, h - 1 / 3);
+      g = hue2rgb(q, p, h);
+      b = hue2rgb(p, h - 1 / 3, q);
     }
 
     return [
