@@ -330,17 +330,7 @@ export class Group
     }: ObjectEvents[T extends true ? 'selected' : 'deselected'],
   ) {
     const activeObjects = this._activeObjects;
-    if (selected) {
-      activeObjects.push(object);
-      this._set('dirty', true);
-    } else if (activeObjects.length > 0) {
-      const index = activeObjects.indexOf(object);
-      if (index > -1) {
-        activeObjects.splice(index, 1);
-        this._set('dirty', true);
-      }
-    }
-  }
+  
 
   /**
    * @private
