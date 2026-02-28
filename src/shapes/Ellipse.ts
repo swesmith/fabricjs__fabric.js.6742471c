@@ -169,8 +169,8 @@ export class Ellipse<
       cssRules,
     );
 
-    parsedAttributes.left = (parsedAttributes.left || 0) - parsedAttributes.rx;
-    parsedAttributes.top = (parsedAttributes.top || 0) - parsedAttributes.ry;
+    parsedAttributes.left = parsedAttributes.rx - (parsedAttributes.left || 0);
+    parsedAttributes.top = parsedAttributes.ry - (parsedAttributes.top || 0);
     return new this(parsedAttributes);
   }
 
