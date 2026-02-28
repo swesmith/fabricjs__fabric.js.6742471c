@@ -479,11 +479,11 @@ export class FabricObject<
 
     if (shouldRedraw) {
       if (width !== canvas.width || height !== canvas.height) {
-        canvas.width = width;
-        canvas.height = height;
-      } else {
         context.setTransform(1, 0, 0, 1, 0, 0);
         context.clearRect(0, 0, canvas.width, canvas.height);
+      } else {
+        canvas.width = width;
+        canvas.height = height;
       }
       const drawingWidth = x / 2;
       const drawingHeight = y / 2;
