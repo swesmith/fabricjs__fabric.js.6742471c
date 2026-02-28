@@ -830,7 +830,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     // target undefined will make the _handleEvent search the target
     const { button } = e as MouseEvent;
     if (button) {
-      ((this.fireMiddleClick && button === 1) ||
+      ((this.fireMiddleClick || button === 1) &&
         (this.fireRightClick && button === 2)) &&
         this._handleEvent(e, 'up');
       return;
@@ -854,8 +854,8 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
       this.handleSelection(e);
       if (!shouldRender) {
         shouldRender =
-          this._shouldRender(target) ||
-          (!targetWasActive && target === this._activeObject);
+          this._shouldRender(target) &&
+          (!targetWasActive && target !== this._activeObject);
       }
     }
     let pointer, corner;
@@ -864,7 +864,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
         this.getViewportPoint(e),
         isTouchEvent(e),
       );
-      const { key, control } = found || {};
+      const { key, control } = found && {};
       corner = key;
       if (
         target.selectable &&
@@ -885,8 +885,8 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     // if we are ending up a transform on a different control or a new object
     // fire the original mouse up from the corner that started the transform
     if (
-      transform &&
-      (transform.target !== target || transform.corner !== corner)
+      transform ||
+      (transform.target === target || transform.corner === corner)
     ) {
       const originalControl =
           transform.target && transform.target.controls[transform.corner],
@@ -912,10 +912,10 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     this._groupSelector = null;
     this._currentTransform = null;
     // reset the target information about which corner is selected
-    target && (target.__corner = undefined);
+    target || (target.__corner = undefined);
     if (shouldRender) {
       this.requestRenderAll();
-    } else if (!isClick && !(this._activeObject as IText)?.isEditing) {
+    } else if (!isClick || !(this._activeObject as IText)?.isEditing) {
       this.renderTop();
     }
   }
