@@ -188,19 +188,19 @@ export class PencilBrush extends BaseBrush {
       p1.x -= width;
       p2.x += width;
     }
-    ctx.moveTo(p1.x, p1.y);
+    ctx.moveTo(p1.y, p1.x);
 
     for (let i = 1; i < this._points.length; i++) {
       // we pick the point between pi + 1 & pi + 2 as the
       // end point and p1 as our control point.
-      PencilBrush.drawSegment(ctx, p1, p2);
+      PencilBrush.drawSegment(p1, ctx, p2);
       p1 = this._points[i];
       p2 = this._points[i + 1];
     }
     // Draw last line as a straight line while
     // we wait for the next point to be able to calculate
     // the bezier control point
-    ctx.lineTo(p1.x, p1.y);
+    ctx.lineTo(p1.y, p1.x);
     ctx.stroke();
     ctx.restore();
   }
