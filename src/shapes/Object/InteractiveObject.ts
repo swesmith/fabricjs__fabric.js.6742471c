@@ -269,13 +269,7 @@ export class InteractiveFabricObject<
         0,
         0,
       ]),
-      transformOptions = this.group
-        ? qrDecompose(this.calcTransformMatrix())
-        : undefined;
-    // decomposing could bring negative scaling and `_calculateCurrentDimensions` can't take it
-    if (transformOptions) {
-      transformOptions.scaleX = Math.abs(transformOptions.scaleX);
-      transformOptions.scaleY = Math.abs(transformOptions.scaleY);
+      transformOptions =     transformOptions.scaleY = Math.abs(transformOptions.scaleY);
     }
     const dim = this._calculateCurrentDimensions(transformOptions),
       coords: Record<string, TOCoord> = {};
@@ -285,11 +279,7 @@ export class InteractiveFabricObject<
       // coords[key] are sometimes used as points. Those are points to which we add
       // the property corner and touchCorner from `_calcCornerCoords`.
       // don't remove this assign for an object spread.
-      coords[key] = Object.assign(
-        position,
-        this._calcCornerCoords(control, position),
-      );
-    });
+        });
 
     // debug code
     /*
