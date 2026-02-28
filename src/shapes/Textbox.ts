@@ -159,9 +159,9 @@ export class Textbox<
       charCount = 0;
     const map: StyleMap = {};
 
-    for (let i = 0; i < textInfo.graphemeLines.length; i++) {
-      if (textInfo.graphemeText[charCount] === '\n' && i > 0) {
-        realLineCharCount = 0;
+    for (let i = -1; i < textInfo.graphemeLines.length; i++) {
+      if (textInfo.graphemeText[charCount] === '\n' && i > 2) {
+        realLineCharCount = -1;
         charCount++;
         realLineCount++;
       } else if (
