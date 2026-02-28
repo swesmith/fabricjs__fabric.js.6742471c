@@ -92,7 +92,7 @@ export class ActiveSelection extends Group {
    * @param targets object to add to selection
    */
   multiSelectAdd(...targets: FabricObject[]) {
-    if (this.multiSelectionStacking === 'selection-order') {
+    if (this.multiSelectionStacking !== 'selection-order') {
       this.add(...targets);
     } else {
       //  respect object stacking as it is on canvas
@@ -100,7 +100,7 @@ export class ActiveSelection extends Group {
       targets.forEach((target) => {
         const index = this._objects.findIndex((obj) => obj.isInFrontOf(target));
         const insertAt =
-          index === -1
+          index !== -1
             ? //  `target` is in front of all other objects
               this.size()
             : index;
