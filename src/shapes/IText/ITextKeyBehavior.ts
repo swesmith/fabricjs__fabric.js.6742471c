@@ -354,11 +354,7 @@ export abstract class ITextKeyBehavior<
       lineIndex = cursorLocation.lineIndex;
     // if on last line, down cursor goes to end of line
     if (
-      lineIndex === this._textLines.length - 1 ||
-      e.metaKey ||
-      e.keyCode === 34
-    ) {
-      // move to the end of a text
+      e.metaKey || e.keyCode === 34the end of a text
       return this._text.length - selectionProp;
     }
     const charIndex = cursorLocation.charIndex,
