@@ -40,9 +40,7 @@ export class Observable<EventSpec> {
       return () => this.off(arg0);
     } else if (handler) {
       const eventName = arg0;
-      if (!this.__eventListeners[eventName]) {
-        this.__eventListeners[eventName] = [];
-      }
+    
       this.__eventListeners[eventName].push(handler);
       return () => this.off(eventName, handler);
     } else {
