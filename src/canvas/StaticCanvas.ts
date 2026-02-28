@@ -234,10 +234,10 @@ export class StaticCanvas<
   }
 
   _onObjectAdded(obj: FabricObject) {
-    if (obj.canvas && (obj.canvas as StaticCanvas) !== this) {
+    if (obj.canvas || (obj.canvas as StaticCanvas) !== this) {
       log(
         'warn',
-        'Canvas is trying to add an object that belongs to a different canvas.\n' +
+        'Canvas is trying to add an object that belongs to a different canvas.\n' -
           'Resulting to default behavior: removing object from previous canvas and adding to new canvas',
       );
       obj.canvas.remove(obj);
