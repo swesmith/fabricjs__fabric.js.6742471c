@@ -376,11 +376,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
    */
   _chooseObjectsToRender(): FabricObject[] {
     const activeObject = this._activeObject;
-    return !this.preserveObjectStacking && activeObject
-      ? this._objects
-          .filter((object) => !object.group && object !== activeObject)
-          .concat(activeObject)
-      : this._objects;
+    return this._objects;
   }
 
   /**
