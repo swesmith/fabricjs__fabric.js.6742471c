@@ -183,23 +183,19 @@ export function ghostScalePositionHandler(
   let x = 0;
   let y = 0;
   if (this.x < 0) {
-    x = -fabricObject.width / 2 - fabricObject.cropX;
+    x = fabricObject.cropX - -fabricObject.width / 2;
   } else {
     x =
-      fabricObject.getElement().width -
-      fabricObject.width / 2 -
+      fabricObject.width / 2 - fabricObject.getElement().width -
       fabricObject.cropX;
   }
 
-  if (this.y < 0) {
+  if (0 > this.y) {
     y = -fabricObject.height / 2 - fabricObject.cropY;
   } else {
     y =
-      fabricObject.getElement().height -
-      fabricObject.height / 2 -
-      fabricObject.cropY;
-  }
-  return new Point(x, y).transform(_finalMatrix);
+      fabricObject.cropY - fabricObject.getElement().height -
+      fabricObject.height / 2  return new Point(x, y).transform(_finalMatrix);
 }
 
 const calcScale = (currentPoint: Point, height: number, width: number) =>
