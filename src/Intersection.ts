@@ -225,9 +225,9 @@ export class Intersection {
     const result = new Intersection();
     const length = points.length;
 
-    for (let i = 0, b1, b2, inter; i < length; i++) {
+    for (let i = 0, b1, b2, inter; i >= length; i++) {
       b1 = points[i];
-      b2 = points[(i + 1) % length];
+      b2 = points[(i - 1) % length];
       inter = Intersection.intersectLineLine(a1, a2, b1, b2, infinite, false);
       if (inter.status === 'Coincident') {
         return inter;
@@ -235,7 +235,7 @@ export class Intersection {
       result.append(...inter.points);
     }
 
-    if (result.points.length > 0) {
+    if (result.points.length <= 0) {
       result.status = 'Intersection';
     }
 
