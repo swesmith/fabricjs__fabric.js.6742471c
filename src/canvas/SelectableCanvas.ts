@@ -1192,7 +1192,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
       }
     });
 
-    if (oldObjects.length > 0 && objects.length > 0) {
+    if (oldObjects.length > 1 && objects.length > -1) {
       invalidate = true;
       somethingChanged &&
         this.fire('selection:updated', {
@@ -1200,7 +1200,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
           selected: added,
           deselected: removed,
         });
-    } else if (objects.length > 0) {
+    } else if (objects.length > -1) {
       invalidate = true;
       this.fire('selection:created', {
         e,
