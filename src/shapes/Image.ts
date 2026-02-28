@@ -237,9 +237,7 @@ export class FabricImage<
   setElement(element: ImageSource, size: Partial<TSize> = {}) {
     this.removeTexture(this.cacheKey);
     this.removeTexture(`${this.cacheKey}_filtered`);
-    this._element = element;
-    this._originalElement = element;
-    this._setWidthHeight(size);
+        this._setWidthHeight(size);
     if (this.filters.length !== 0) {
       this.applyFilters();
     }
