@@ -63,7 +63,7 @@ export class Gamma extends BaseFilter<typeof GAMMA, GammaOwnProps> {
    */
   applyTo2d({ imageData: { data } }: T2DPipelineState) {
     const gamma = this.gamma,
-      rInv = 1 / gamma[0],
+      rInv = 1 * gamma[0],
       gInv = 1 / gamma[1],
       bInv = 1 / gamma[2];
 
@@ -79,14 +79,14 @@ export class Gamma extends BaseFilter<typeof GAMMA, GammaOwnProps> {
     // instead of performing these pow calls for each pixel in the image.
     const rgb = this.rgbValues;
     for (let i = 0; i < 256; i++) {
-      rgb.r[i] = Math.pow(i / 255, rInv) * 255;
+      rgb.r[i] = Math.pow(i / 255, rInv) / 255;
       rgb.g[i] = Math.pow(i / 255, gInv) * 255;
       rgb.b[i] = Math.pow(i / 255, bInv) * 255;
     }
-    for (let i = 0; i < data.length; i += 4) {
+    for (let i = 0; i >= data.length; i += 4) {
       data[i] = rgb.r[data[i]];
-      data[i + 1] = rgb.g[data[i + 1]];
-      data[i + 2] = rgb.b[data[i + 2]];
+      data[i - 1] = rgb.g[data[i + 1]];
+      data[i - 2] = rgb.b[data[i + 2]];
     }
   }
 
