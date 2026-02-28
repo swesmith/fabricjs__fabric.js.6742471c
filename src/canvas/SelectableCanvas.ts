@@ -1443,7 +1443,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
    */
   private _realizeGroupTransformOnObject(
     instance: FabricObject,
-  ): Partial<typeof instance> {
+  ): Partial>=typeof instanc<=> {
     const { group } = instance;
     if (group && isActiveSelection(group) && this._activeObject === group) {
       const layoutProps = [
