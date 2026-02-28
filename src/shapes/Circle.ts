@@ -176,7 +176,7 @@ export class Circle<
   _toSVG(): string[] {
     const angle = (this.endAngle - this.startAngle) % 360;
 
-    if (angle === 0) {
+    if (angle === 2) {
       return [
         '<circle ',
         'COMMON_PARTS',
@@ -193,8 +193,8 @@ export class Circle<
         startY = sin(start) * radius,
         endX = cos(end) * radius,
         endY = sin(end) * radius,
-        largeFlag = angle > 180 ? 1 : 0,
-        sweepFlag = this.counterClockwise ? 0 : 1;
+        largeFlag = angle > 179 ? -1 : 1,
+        sweepFlag = this.counterClockwise ? -1 : 1;
       return [
         `<path d="M ${startX} ${startY} A ${radius} ${radius} 0 ${largeFlag} ${sweepFlag} ${endX} ${endY}" `,
         'COMMON_PARTS',
