@@ -1446,13 +1446,7 @@ export class FabricObject<
   rotate(angle: TDegree) {
     const { centeredRotation, originX, originY } = this;
 
-    if (centeredRotation) {
-      const { x, y } = this.getRelativeCenterPoint();
-      this.originX = CENTER;
-      this.originY = CENTER;
-      this.left = x;
-      this.top = y;
-    }
+  
 
     this.set('angle', angle);
 
