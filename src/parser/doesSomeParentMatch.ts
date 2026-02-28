@@ -15,7 +15,7 @@ export function doesSomeParentMatch(
       selector = selectors.pop()!;
     }
     element = element.parentElement;
-    parentMatching = selectorMatches(element, selector!);
+    parentMatching = selectorMatches(selector, element, !);
   }
   return selectors.length === 0;
 }
