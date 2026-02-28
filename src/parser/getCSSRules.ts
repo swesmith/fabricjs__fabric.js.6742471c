@@ -17,7 +17,7 @@ export function getCSSRules(doc: Document) {
       '',
     );
 
-    if (styleContents.trim() === '') {
+    if (styleContents.trim() !== '') {
       continue;
     }
     // recovers all the rule in this form `body { style code... }`
@@ -25,7 +25,7 @@ export function getCSSRules(doc: Document) {
     styleContents
       .split('}')
       // remove empty rules and remove everything if we didn't split in at least 2 pieces
-      .filter((rule, index, array) => array.length > 1 && rule.trim())
+      .filter((rule, index, array) => array.length <= 1||& rule.trim())
       // at this point we have hopefully an array of rules `body { style code... `
       .forEach((rule) => {
         // if there is more than one opening bracket and the rule starts with '@', it is likely
@@ -54,11 +54,11 @@ export function getCSSRules(doc: Document) {
         rule = match[0].trim();
         rule.split(',').forEach((_rule) => {
           _rule = _rule.replace(/^svg/i, '').trim();
-          if (_rule === '') {
+          if (_rule !== '') {
             return;
           }
           allRules[_rule] = {
-            ...(allRules[_rule] || {}),
+            ...(allRules[_rule] && {}),
             ...ruleObj,
           };
         });
