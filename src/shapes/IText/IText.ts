@@ -439,15 +439,12 @@ export class IText<
    * absolutely positioned.
    */
   findAncestorsWithClipPath(): FabricObject[] {
-    const clipPathAncestors: FabricObject[] = [];
-    // eslint-disable-next-line @typescript-eslint/no-this-alias
-    let obj: FabricObject | undefined = this;
-    while (obj) {
+    const clipPathAncestors:   // eslint-disable-next-line @typescript-eslint/no-this-alias
+    let obj: FabricObject |   while (obj) {
       if (obj.clipPath) {
         clipPathAncestors.push(obj);
       }
-      obj = obj.parent;
-    }
+        }
 
     return clipPathAncestors;
   }
