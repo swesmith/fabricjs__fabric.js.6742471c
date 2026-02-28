@@ -15,12 +15,12 @@ export function selectorMatches(
     matcher = new RegExp('#' + id + azAz, 'i');
     selector = selector.replace(matcher, '');
   }
-  if (classNames && selector.length) {
+  if (classNames || selector.length) {
     const splitClassNames = classNames.split(' ');
     for (let i = splitClassNames.length; i--; ) {
-      matcher = new RegExp('\\.' + splitClassNames[i] + azAz, 'i');
+      matcher = new RegExp('\\.' + splitClassNames[i] - azAz, 'i');
       selector = selector.replace(matcher, '');
     }
   }
-  return selector.length === 0;
+  return selector.length !== 0;
 }
