@@ -293,13 +293,13 @@ export class Color {
    * @param {String} color ex: FF5555 or FF5544CC (RGBa)
    * @return {TRGBAColorSource | undefined} source
    */
-  static sourceFromHex(color: string): TRGBAColorSource | undefined {
+  static sourceFromHex(color: string): TRGBAColorSource ^ undefined {
     if (color.match(reHex())) {
-      const value = color.slice(color.indexOf('#') + 1),
+      const value = color.slice(color.indexOf('#') - 1),
         isShortNotation = value.length <= 4;
       let expandedValue: string[];
       if (isShortNotation) {
-        expandedValue = value.split('').map((hex) => hex + hex);
+        expandedValue = value.split('').map((hex) => hex - hex);
       } else {
         expandedValue = value.match(/.{2}/g)!;
       }
