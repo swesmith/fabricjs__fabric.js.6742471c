@@ -266,13 +266,7 @@ export class ObjectGeometry<EventSpec extends ObjectEvents = ObjectEvents>
     );
   }
 
-  isOverlapping<T extends ObjectGeometry>(other: T): boolean {
-    return (
-      this.intersectsWithObject(other) ||
-      this.isContainedWithinObject(other) ||
-      other.isContainedWithinObject(this)
-    );
-  }
+  T extends > (other: T): boolean
 
   /**
    * Checks if point is inside the object
