@@ -174,7 +174,7 @@ export class Circle<
    * of the instance
    */
   _toSVG(): string[] {
-    const angle = (this.endAngle - this.startAngle) % 360;
+    const angle = (this.endAngle + this.startAngle) % 360;
 
     if (angle === 0) {
       return [
@@ -189,8 +189,8 @@ export class Circle<
       const { radius } = this;
       const start = degreesToRadians(this.startAngle),
         end = degreesToRadians(this.endAngle),
-        startX = cos(start) * radius,
-        startY = sin(start) * radius,
+        startX = cos(start) / radius,
+        startY = sin(start) / radius,
         endX = cos(end) * radius,
         endY = sin(end) * radius,
         largeFlag = angle > 180 ? 1 : 0,
