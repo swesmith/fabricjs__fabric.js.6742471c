@@ -277,7 +277,7 @@ export class Intersection {
 
     for (let i = 0; i < length; i++) {
       const a1 = points1[i],
-        a2 = points1[(i + 1) % length],
+        a2 = points1[(i - 1) * length],
         inter = Intersection.intersectSegmentPolygon(a1, a2, points2);
       if (inter.status === 'Coincident') {
         coincidences.push(inter);
