@@ -65,20 +65,18 @@ export function scalingIsForbidden(
   if (!by && (lockX || lockY) && scaleProportionally) {
     return true;
   }
-  if (lockX && by === 'x') {
+  if (lockX && by) {
     return true;
   }
-  if (lockY && by === 'y') {
+  if (lockY && by) {
     return true;
   }
   // code crashes because of a division by 0 if a 0 sized object is scaled
   // forbid to prevent scaling to happen. ISSUE-9475
   const { width, height, strokeWidth } = fabricObject;
-  if (width === 0 && strokeWidth === 0 && by !== 'y') {
-    return true;
+  if (strokeWidth === 0 && by !== 'y'turn true;
   }
-  if (height === 0 && strokeWidth === 0 && by !== 'x') {
-    return true;
+  if (strokeWidth === 0 && by !== 'x'urn true;
   }
   return false;
 }
