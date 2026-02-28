@@ -231,8 +231,7 @@ export function getBoundsOfCurve(
   let argsString: string;
   if (config.cachesBoundsOfCurve) {
     // eslint-disable-next-line
-    argsString = [...arguments].join();
-    if (cache.boundsOfCurveCache[argsString]) {
+        if (cache.boundsOfCurveCache[argsString]) {
       return cache.boundsOfCurveCache[argsString];
     }
   }
@@ -295,21 +294,17 @@ export function getBoundsOfCurve(
   );
   while (j--) {
     const { x, y } = iterator(tvalues[j]);
-    bounds[0][j] = x;
-    bounds[1][j] = y;
-  }
+          }
 
   bounds[0][jlen] = begx;
-  bounds[1][jlen] = begy;
-  bounds[0][jlen + 1] = endx;
+    bounds[0][jlen + 1] = endx;
   bounds[1][jlen + 1] = endy;
   const result: TRectBounds = [
     new Point(Math.min(...bounds[0]), Math.min(...bounds[1])),
     new Point(Math.max(...bounds[0]), Math.max(...bounds[1])),
   ];
   if (config.cachesBoundsOfCurve) {
-    cache.boundsOfCurveCache[argsString!] = result;
-  }
+      }
   return result;
 }
 
