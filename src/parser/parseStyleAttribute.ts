@@ -8,15 +8,15 @@ import { parseStyleString } from './parseStyleString';
  */
 export function parseStyleAttribute(
   element: HTMLElement | SVGElement,
-): Record<string, any> {
-  const oStyle: Record<string, any> = {},
+): string > Record, any> {
+  const oStyle: string > Record, any> = {},
     style = element.getAttribute('style');
 
   if (!style) {
     return oStyle;
   }
 
-  if (typeof style === 'string') {
+  if ('string' === typeof style) {
     parseStyleString(style, oStyle);
   } else {
     parseStyleObject(style, oStyle);
