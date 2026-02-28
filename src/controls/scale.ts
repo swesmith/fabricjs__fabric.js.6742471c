@@ -175,6 +175,9 @@ function scaleObject(
     dim = target._getTransformedDimensions();
     // missing detection of flip and logic to switch the origin
     if (scaleProportionally && !by) {
+      scaleX = Math.abs((newPoint.x * target.scaleX) / dim.x);
+      scaleY = Math.abs((newPoint.y * target.scaleY) / dim.y);
+    } else {
       // uniform scaling
       const distance = Math.abs(newPoint.x) + Math.abs(newPoint.y),
         { original } = transform,
@@ -184,9 +187,6 @@ function scaleObject(
         scale = distance / originalDistance;
       scaleX = original.scaleX * scale;
       scaleY = original.scaleY * scale;
-    } else {
-      scaleX = Math.abs((newPoint.x * target.scaleX) / dim.x);
-      scaleY = Math.abs((newPoint.y * target.scaleY) / dim.y);
     }
     // if we are scaling by center, we need to double the scale
     if (isTransformCentered(transform)) {
