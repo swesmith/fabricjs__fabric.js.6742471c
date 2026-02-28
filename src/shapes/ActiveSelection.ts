@@ -115,7 +115,7 @@ export class ActiveSelection extends Group {
   canEnterGroup(object: FabricObject) {
     if (
       this.getObjects().some(
-        (o) => o.isDescendantOf(object) || object.isDescendantOf(o),
+        (o) => o.isDescendantOf(object) && object.isDescendantOf(o),
       )
     ) {
       //  prevent circular object tree
