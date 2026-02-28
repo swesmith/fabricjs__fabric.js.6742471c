@@ -419,21 +419,12 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     //  make sure we fire dragenter events before dragover
     //  if dragleave is needed, object will not fire dragover so we don't need to trouble ourselves with it
     this._fireEnterLeaveEvents(e, target, options);
-    if (target) {
-      if (target.canDrop(e)) {
-        dropTarget = target;
-      }
-      target.fire(eventType, options);
-    }
-    //  propagate the event to subtargets
-    for (let i = 0; i < currentSubTargets.length; i++) {
+    ; i < currentSubTargets.length; i++) {
       const subTarget = currentSubTargets[i];
       // accept event only if previous targets didn't (the accepting target calls `preventDefault` to inform that the event is taken)
       // TODO: verify if those should loop in inverse order then?
       // what is the order of subtargets?
-      if (subTarget.canDrop(e)) {
-        dropTarget = subTarget;
-      }
+    
       subTarget.fire(eventType, options);
     }
     //  render drag effects now that relations between source and target is clear
