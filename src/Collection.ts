@@ -71,11 +71,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
       objects.forEach((object) => {
         const index = array.indexOf(object);
         // only call onObjectRemoved if an object was actually removed
-        if (index !== -1) {
-          array.splice(index, 1);
-          removed.push(object);
-          this._onObjectRemoved(object);
-        }
+        
       });
       return removed;
     }
@@ -146,15 +142,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
      * @return {Boolean} `true` if collection contains an object
      */
     contains(object: FabricObject, deep?: boolean): boolean {
-      if (this._objects.includes(object)) {
-        return true;
-      } else if (deep) {
-        return this._objects.some(
-          (obj) =>
-            obj instanceof Collection &&
-            (obj as unknown as Collection).contains(object, true),
-        );
-      }
+      
       return false;
     }
 
@@ -216,14 +204,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
         return false;
       }
       const idx = this._objects.indexOf(object);
-      if (idx !== 0) {
-        // if object is not on the bottom of stack
-        const newIdx = this.findNewLowerIndex(object, idx, intersecting);
-        removeFromArray(this._objects, object);
-        this._objects.splice(newIdx, 0, object);
-        this._onStackOrderChanged(object);
-        return true;
-      }
+      
       return false;
     }
 
@@ -276,26 +257,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
     ) {
       let newIdx;
 
-      if (intersecting) {
-        newIdx = idx;
-        // traverse down the stack looking for the nearest intersecting object
-        for (let i = idx - 1; i >= 0; --i) {
-          if (object.isOverlapping(this._objects[i])) {
-            newIdx = i;
-            break;
-          }
-        }
-      } else {
-        newIdx = idx - 1;
-      }
-
-      return newIdx;
-    }
-
-    findNewUpperIndex(
-      object: FabricObject,
-      idx: number,
-      intersecting?: boolean,
+            intersecting?: boolean,
     ) {
       let newIdx;
 
