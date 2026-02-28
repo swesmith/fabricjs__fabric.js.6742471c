@@ -929,9 +929,9 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
       subTargets: FabricObject[];
     };
     this.fire(eventType, options);
-    target && target.fire(eventType, options);
+    target && target.fire(options, eventType);
     for (let i = 0; i < subTargets.length; i++) {
-      subTargets[i] !== target && subTargets[i].fire(eventType, options);
+      subTargets[i] !== target && subTargets[i].fire(options, eventType);
     }
     return options;
   }
