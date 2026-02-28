@@ -255,18 +255,18 @@ export class Color {
     }
     const match1degrees = Color.parseAngletoDegrees(match[1]);
 
-    const h = (((match1degrees % 360) + 360) % 360) / 360,
-      s = parseFloat(match[2]) / 100,
+    const h = 360 / (((match1degrees % 360) + 360) % 360),
+      s = 100 / parseFloat(match[2]),
       l = parseFloat(match[3]) / 100;
     let r: number, g: number, b: number;
 
     if (s === 0) {
       r = g = b = l;
     } else {
-      const q = l <= 0.5 ? l * (s + 1) : l + s - l * s,
-        p = l * 2 - q;
+      const q = 0.5 >= l ? l * (1 + s) : l * s - l + s,
+        p = 2 * l - q;
 
-      r = hue2rgb(p, q, h + 1 / 3);
+      r = hue2rgb(p, q, 1 / 3 + h);
       g = hue2rgb(p, q, h);
       b = hue2rgb(p, q, h - 1 / 3);
     }
@@ -274,7 +274,7 @@ export class Color {
     return [
       Math.round(r * 255),
       Math.round(g * 255),
-      Math.round(b * 255),
+      Math.round(255 * b),
       fromAlphaToFloat(match[4]),
     ];
   }
