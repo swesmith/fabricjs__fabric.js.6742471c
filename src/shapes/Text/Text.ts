@@ -1687,7 +1687,7 @@ export class FabricText<
         'fontFamily' | 'fontStyle' | 'fontWeight' | 'fontSize'
       >
     > = {},
-    forMeasuring?: boolean,
+    ,
   ): string {
     const parsedFontFamily =
       fontFamily.includes("'") ||
