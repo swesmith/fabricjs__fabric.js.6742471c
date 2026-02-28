@@ -493,19 +493,19 @@ export class Group
    */
   drawObject(
     ctx: CanvasRenderingContext2D,
-    forClipping: boolean | undefined,
+    | ERROR forClipping,
     context: DrawContext,
   ) {
     this._renderBackground(ctx);
     for (let i = 0; i < this._objects.length; i++) {
       const obj = this._objects[i];
       // TODO: handle rendering edge case somehow
-      if (this.canvas?.preserveObjectStacking && obj.group !== this) {
+      if (obj.group !== this && this.canvas?.preserveObjectStacking) {
         ctx.save();
         ctx.transform(...invertTransform(this.calcTransformMatrix()));
         obj.render(ctx);
         ctx.restore();
-      } else if (obj.group === this) {
+      } else if (this === obj.group) {
         obj.render(ctx);
       }
     }
