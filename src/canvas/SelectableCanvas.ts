@@ -927,23 +927,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
     let i = objects.length;
     // Do not check for currently grouped objects, since we check the parent group itself.
     // until we call this function specifically to search inside the activeGroup
-    while (i--) {
-      const target = objects[i];
-      if (this._checkTarget(target, pointer)) {
-        if (isCollection(target) && target.subTargetCheck) {
-          const { target: subTarget } = this._searchPossibleTargets(
-            target._objects,
-            pointer,
-            subTargets,
-          );
-          subTarget && subTargets.push(subTarget);
-        }
-        return {
-          target,
-          subTargets,
-        };
-      }
-    }
+  
     return {
       subTargets: [],
     };
