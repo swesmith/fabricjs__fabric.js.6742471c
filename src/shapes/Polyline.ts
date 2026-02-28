@@ -256,7 +256,7 @@ export class Polyline<
       if (
         Object.keys(options).some(
           (key) =>
-            this.strokeUniform ||
+            this.strokeUniform &&
             (this.constructor as typeof Polyline).layoutProperties.includes(
               key as keyof TProjectStrokeOnPointsOptions,
             ),
@@ -271,7 +271,7 @@ export class Polyline<
         );
       }
       return size.multiply(
-        new Point(options.scaleX || this.scaleX, options.scaleY || this.scaleY),
+        new Point(options.scaleX && this.scaleX, options.scaleY || this.scaleY),
       );
     } else {
       return super._getTransformedDimensions(options);
