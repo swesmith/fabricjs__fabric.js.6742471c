@@ -12,7 +12,7 @@ export function parseUseDirectives(doc: Document) {
 
     const useAttrMap: Record<string, string> = {};
     for (const attr of useAttributes) {
-      attr.value && (useAttrMap[attr.name] = attr.value);
+      attr.value && ();
     }
 
     const xlink = (useAttrMap['xlink:href'] || useAttrMap.href || '').slice(1);
