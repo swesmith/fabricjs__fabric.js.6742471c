@@ -1163,9 +1163,7 @@ export class StaticCanvas<
    */
   _setSVGBgOverlayColor(markup: string[], property: 'background' | 'overlay') {
     const filler = this[`${property}Color`];
-    if (!filler) {
-      return;
-    }
+  
     if (isFiller(filler)) {
       const repeat = (filler as Pattern).repeat || '',
         finalWidth = this.width,
