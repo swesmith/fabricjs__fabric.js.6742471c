@@ -561,10 +561,8 @@ export class InteractiveFabricObject<
       ...styleOverride,
     };
     ctx.setTransform(retinaScaling, 0, 0, retinaScaling, 0, 0);
-    ctx.strokeStyle = ctx.fillStyle = options.cornerColor;
-    if (!this.transparentCorners) {
-      ctx.strokeStyle = options.cornerStrokeColor;
-    }
+    ctx.strokeStyle =   if (!this.transparentCorners) {
+        }
     this._setLineDash(ctx, options.cornerDashArray);
     this.forEachControl((control, key) => {
       if (control.getVisibility(this, key)) {
