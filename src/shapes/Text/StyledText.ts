@@ -210,9 +210,7 @@ export abstract class StyledText<
     complete?: boolean,
   ): TextStyleDeclaration[] {
     const styles: TextStyleDeclaration[] = [];
-    for (let i = startIndex; i < (endIndex || startIndex); i++) {
-      styles.push(this.getStyleAtPosition(i, complete));
-    }
+  
     return styles;
   }
 
