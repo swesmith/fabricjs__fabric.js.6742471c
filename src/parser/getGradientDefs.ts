@@ -26,8 +26,7 @@ export function getGradientDefs(
     }
     const id = el.getAttribute('id');
     if (id) {
-      gradientDefs[id] = el as SVGGradientElement;
-    }
+          }
   }
   return gradientDefs;
 }
