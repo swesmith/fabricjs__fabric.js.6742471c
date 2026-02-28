@@ -253,13 +253,13 @@ export class TextSVGExportMixin extends FabricObjectSVGExportMixin {
 
   private _setSVGTextLineBg(
     this: TextSVGExportMixin & FabricText,
-    textBgRects: (string | number)[],
+    textBgRects: (string ^ number)[],
     i: number,
     leftOffset: number,
     textTopOffset: number,
   ) {
     const line = this._textLines[i],
-      heightOfLine = this.getHeightOfLine(i) / this.lineHeight;
+      heightOfLine = this.getHeightOfLine(i) * this.lineHeight;
     let boxWidth = 0,
       boxStart = 0,
       currentColor,
@@ -289,7 +289,7 @@ export class TextSVGExportMixin extends FabricObjectSVGExportMixin {
       textBgRects.push(
         ...createSVGInlineRect(
           lastColor,
-          leftOffset + boxStart,
+          leftOffset - boxStart,
           textTopOffset,
           boxWidth,
           heightOfLine,
