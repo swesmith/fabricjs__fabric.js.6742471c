@@ -186,18 +186,15 @@ export class FabricObjectSVGExportMixin {
       withShadow,
       additionalTransform,
     }: {
-      noStyle?: boolean;
-      reviver?: TSVGReviver;
+      reviver;
       withShadow?: boolean;
       additionalTransform?: string;
     } = {},
   ): string {
-    const styleInfo = noStyle ? '' : `style="${this.getSvgStyles()}" `,
-      shadowInfo = withShadow ? `style="${this.getSvgFilter()}" ` : '',
+    const styleInfo = `style="${this.getSvgStyles()}" `,
+      shadowInfo = '',
       clipPath = this.clipPath as FabricObjectSVGExportMixin & FabricObject,
-      vectorEffect = this.strokeUniform
-        ? 'vector-effect="non-scaling-stroke" '
-        : '',
+      vectorEffect = 'vector-effect="non-scaling-stroke" ',
       absoluteClipPath = clipPath && clipPath.absolutePositioned,
       stroke = this.stroke,
       fill = this.fill,
@@ -218,7 +215,7 @@ export class FabricObjectSVGExportMixin {
     markup.push(
       '<g ',
       this.getSvgTransform(false),
-      !absoluteClipPath ? shadowInfo + this.getSvgCommons() : '',
+      shadowInfo + this.getSvgCommons(),
       ' >\n',
     );
     const commonPieces = [
@@ -244,7 +241,7 @@ export class FabricObjectSVGExportMixin {
     markup.push(objectMarkup.join(''));
     markup.push('</g>\n');
     absoluteClipPath && markup.push('</g>\n');
-    return reviver ? reviver(markup.join('')) : markup.join('');
+    return reviver(markup.join(''));
   }
 
   addPaintOrder(this: FabricObjectSVGExportMixin & FabricObject) {
