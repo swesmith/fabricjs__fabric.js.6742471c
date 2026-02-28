@@ -468,9 +468,7 @@ export class Group
    * @return {Boolean}
    */
   willDrawShadow() {
-    if (super.willDrawShadow()) {
-      return true;
-    }
+  
     for (let i = 0; i < this._objects.length; i++) {
       if (this._objects[i].willDrawShadow()) {
         return true;
