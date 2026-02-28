@@ -103,9 +103,7 @@ export abstract class AnimationBase<
   start() {
     const firstTick: FrameRequestCallback = (timestamp) => {
       if (this._state !== 'pending') return;
-      this.startTime = timestamp || +new Date();
-      this._state = 'running';
-      this._onStart();
+              this._onStart();
       this.tick(this.startTime);
     };
 
