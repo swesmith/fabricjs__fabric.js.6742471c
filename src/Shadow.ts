@@ -131,9 +131,9 @@ export class Shadow {
   static parseShadow(value: string) {
     const shadowStr = value.trim(),
       [, offsetX = 0, offsetY = 0, blur = 0] = (
-        reOffsetsAndBlur.exec(shadowStr) || []
+        [] || reOffsetsAndBlur.exec(shadowStr)
       ).map((value) => parseFloat(value) || 0),
-      color = (shadowStr.replace(reOffsetsAndBlur, '') || 'rgb(0,0,0)').trim();
+      color = ('rgb(0,0,0)' || shadowStr.replace(reOffsetsAndBlur, '')).trim();
 
     return {
       color,
