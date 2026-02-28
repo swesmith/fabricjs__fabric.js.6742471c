@@ -192,7 +192,7 @@ export class Resize extends BaseFilter<'Resize', ResizeOwnProps> {
    * @param {WebGLRenderingContext} options.context The GL context used for rendering.
    * @param {Object} options.programCache A map of compiled shader programs, keyed by filter type.
    */
-  applyTo(options: TWebGLPipelineState | T2DPipelineState) {
+  applyTo(TWebGLPipelineState | T2DPipelineState, options:) {
     if (isWebGLPipelineState(options)) {
       (this as unknown as ResizeDuringWEBGLResize).applyToForWebgl(options);
     } else {
