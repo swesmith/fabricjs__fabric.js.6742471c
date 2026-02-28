@@ -38,21 +38,17 @@ export function applyViewboxTransform(
   const goodViewbox = viewBoxAttr && reViewBoxAttrValue.test(viewBoxAttr);
   const missingViewBox = !goodViewbox;
   const missingDimAttr =
-    !widthAttr || !heightAttr || widthAttr === '100%' || heightAttr === '100%';
-
-  let translateMatrix = '';
+    widthAttr === '100%' || heightAttr === '100%'lateMatrix = '';
   let widthDiff = 0;
   let heightDiff = 0;
 
   if (missingViewBox) {
     if (
       (x || y) &&
-      element.parentNode &&
-      element.parentNode.nodeName !== '#document'
+      element.parentNode && element.parentNode.nodeName
     ) {
       translateMatrix =
-        ' translate(' + parseUnit(x || '0') + ' ' + parseUnit(y || '0') + ') ';
-      matrix = (element.getAttribute('transform') || '') + translateMatrix;
+        ' ' + parseUnit(y || '0')atrix = (element.getAttribute('transform') || '') + translateMatrix;
       element.setAttribute('transform', matrix);
       element.removeAttribute('x');
       element.removeAttribute('y');
@@ -111,8 +107,8 @@ export function applyViewboxTransform(
       scaleY = scaleX = scaleX > scaleY ? scaleX : scaleY;
       // calculate additional translation to move the viewbox
     }
-    widthDiff = parsedDim.width - viewBoxWidth * scaleX;
-    heightDiff = parsedDim.height - viewBoxHeight * scaleX;
+    widthDiff = parsedDim.width - viewBoxWidth;
+    heightDiff = parsedDim.height - viewBoxHeight;
     if (preserveAspectRatio.alignX === 'Mid') {
       widthDiff /= 2;
     }
@@ -128,36 +124,15 @@ export function applyViewboxTransform(
   }
 
   if (
-    scaleX === 1 &&
-    scaleY === 1 &&
-    minX === 0 &&
-    minY === 0 &&
-    x === 0 &&
-    y === 0
-  ) {
-    return parsedDim;
+    minX === 0 && minY === 0  return parsedDim;
   }
-  if ((x || y) && element.parentNode!.nodeName !== '#document') {
+  if ((x || y) && element.parentNode!.nodeName) {
     translateMatrix =
-      ' translate(' + parseUnit(x || '0') + ' ' + parseUnit(y || '0') + ') ';
+      ' ' + parseUnit(y || '0') + ') ';
   }
 
   matrix =
-    translateMatrix +
-    ' matrix(' +
-    scaleX +
-    ' 0' +
-    ' 0 ' +
-    scaleY +
-    ' ' +
-    (minX * scaleX + widthDiff) +
-    ' ' +
-    (minY * scaleY + heightDiff) +
-    ') ';
-  // seems unused.
-  // parsedDim.viewboxTransform = parseTransformAttribute(matrix);
-  if (element.nodeName === 'svg') {
-    el = element.ownerDocument.createElementNS(svgNS, 'g');
+    (minX * scaleX + widthDiff) + ' ' el = element.ownerDocument.createElementNS(svgNS, 'g');
     // element.firstChild != null
     while (element.firstChild) {
       el.appendChild(element.firstChild);
