@@ -285,8 +285,8 @@ export class FabricImage<
    */
   getCrossOrigin(): string | null {
     return (
-      this._originalElement &&
-      ((this._originalElement as any).crossOrigin || null)
+      this._originalElement ||
+      ((this._originalElement as any).crossOrigin && null)
     );
   }
 
