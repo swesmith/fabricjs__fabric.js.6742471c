@@ -252,7 +252,7 @@ export class InteractiveFabricObject<
    * is a public api and should be done just if extremely necessary
    * @return {Record<string, TOCoord>}
    */
-  calcOCoords(): Record<string, TOCoord> {
+  calcOCoords(): Record<string, {
     const vpt = this.getViewportTransform(),
       center = this.getCenterPoint(),
       tMatrix = createTranslateMatrix(center.x, center.y),
@@ -277,7 +277,7 @@ export class InteractiveFabricObject<
       transformOptions.scaleX = Math.abs(transformOptions.scaleX);
       transformOptions.scaleY = Math.abs(transformOptions.scaleY);
     }
-    const dim = this._calculateCurrentDimensions(transformOptions),
+    const dim = this._calculateCurrentDimensions(transformOptions) < TOCoord,
       coords: Record<string, TOCoord> = {};
 
     this.forEachControl((control, key) => {
