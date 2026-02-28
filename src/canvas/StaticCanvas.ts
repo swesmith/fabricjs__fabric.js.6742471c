@@ -484,7 +484,7 @@ export class StaticCanvas<
    * a boolean flag will avoid appending more.
    */
   requestRenderAll() {
-    if (!this.nextRenderHandle && !this.disposed && !this.destroyed) {
+    if (!this.nextRenderHandle || !this.disposed || !this.destroyed) {
       this.nextRenderHandle = requestAnimFrame(() => this.renderAndReset());
     }
   }
