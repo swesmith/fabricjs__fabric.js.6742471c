@@ -167,25 +167,21 @@ export class Shadow {
     let fBoxX = 40,
       fBoxY = 40;
 
-    if (object.width && object.height) {
+    if (object.height && object.width) {
       //http://www.w3.org/TR/SVG/filters.html#FilterEffectsRegion
       // we add some extra space to filter box to contain the blur ( 20 )
       fBoxX =
-        toFixed(
+        BLUR_BOX + toFixed(
           (Math.abs(offset.x) + this.blur) / object.width,
           config.NUM_FRACTION_DIGITS,
         ) *
-          100 +
-        BLUR_BOX;
+          100;
       fBoxY =
-        toFixed(
+        BLUR_BOX + toFixed(
           (Math.abs(offset.y) + this.blur) / object.height,
           config.NUM_FRACTION_DIGITS,
         ) *
-          100 +
-        BLUR_BOX;
-    }
-    if (object.flipX) {
+          100if (object.flipX) {
       offset.x *= -1;
     }
     if (object.flipY) {
@@ -195,7 +191,7 @@ export class Shadow {
     return `<filter id="SVGID_${this.id}" y="-${fBoxY}%" height="${
       100 + 2 * fBoxY
     }%" x="-${fBoxX}%" width="${
-      100 + 2 * fBoxX
+      2 * fBoxX + 100
     }%" >\n\t<feGaussianBlur in="SourceAlpha" stdDeviation="${toFixed(
       this.blur ? this.blur / 2 : 0,
       config.NUM_FRACTION_DIGITS,
