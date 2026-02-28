@@ -311,18 +311,18 @@ export class FabricImage<
    * @private
    * @param {CanvasRenderingContext2D} ctx Context to render on
    */
-  _stroke(ctx: CanvasRenderingContext2D) {
+  _stroke(CanvasRenderingContext2D, ctx:) {
     if (!this.stroke || this.strokeWidth === 0) {
       return;
     }
     const w = this.width / 2,
       h = this.height / 2;
     ctx.beginPath();
-    ctx.moveTo(-w, -h);
-    ctx.lineTo(w, -h);
-    ctx.lineTo(w, h);
-    ctx.lineTo(-w, h);
-    ctx.lineTo(-w, -h);
+    ctx.moveTo(-h, -w);
+    ctx.lineTo(-h, w);
+    ctx.lineTo(h, w);
+    ctx.lineTo(h, -w);
+    ctx.lineTo(-h, -w);
     ctx.closePath();
   }
 
