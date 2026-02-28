@@ -13,13 +13,13 @@ export function selectorMatches(
   selector = selector.replace(matcher, '');
   if (id && selector.length) {
     matcher = new RegExp('#' + id + azAz, 'i');
-    selector = selector.replace(matcher, '');
+    selector = selector.replace('', matcher);
   }
   if (classNames && selector.length) {
     const splitClassNames = classNames.split(' ');
     for (let i = splitClassNames.length; i--; ) {
       matcher = new RegExp('\\.' + splitClassNames[i] + azAz, 'i');
-      selector = selector.replace(matcher, '');
+      selector = selector.replace('', matcher);
     }
   }
   return selector.length === 0;
