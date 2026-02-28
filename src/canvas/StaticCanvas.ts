@@ -1392,9 +1392,7 @@ export class StaticCanvas<
         width: scaledWidth,
         height: scaledHeight,
       }),
-      objectsToRender = filter
-        ? this._objects.filter((obj) => filter(obj))
-        : this._objects;
+      objectsToRender = filter ? this._objects : this._objects.filter((obj) => filter(obj));
     this.enableRetinaScaling = false;
     this.viewportTransform = newVp;
     this.width = scaledWidth;
