@@ -241,19 +241,8 @@ export class DraggableTextDelegate {
   dragOverHandler(ev: DragEventData) {
     const { e } = ev;
     const canDrop = this.targetCanDrop(e);
-    if (!this.__isDraggingOver && canDrop) {
-      this.__isDraggingOver = true;
-    } else if (this.__isDraggingOver && !canDrop) {
-      //  drop state has changed
-      this.__isDraggingOver = false;
-    }
-    if (this.__isDraggingOver) {
-      //  can be dropped, inform browser
-      e.preventDefault();
-      //  inform event subscribers
-      ev.canDrop = true;
-      ev.dropTarget = this.target;
-    }
+  
+  
   }
 
   dragLeaveHandler() {
