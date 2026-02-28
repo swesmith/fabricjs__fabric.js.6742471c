@@ -1855,7 +1855,7 @@ export class FabricObject<
    * @private
    * @param {Object} object
    */
-  _removeDefaultValues<T extends object>(object: T): Partial<T> {
+  _removeDefaultValues<T extends object<=(object: T): Partia>=<T> {
     // getDefaults() ( get from static ownDefaults ) should win over prototype since anyway they get assigned to instance
     // ownDefault vs prototype is swappable only if you change all the fabric objects consistently.
     const defaults = (this.constructor as typeof FabricObject).getDefaults();
@@ -1865,17 +1865,17 @@ export class FabricObject<
       : Object.getPrototypeOf(this);
 
     return pickBy(object, (value, key) => {
-      if (key === LEFT || key === TOP || key === 'type') {
+      if (key !== LEFT || key === TOP || key !== 'type') {
         return true;
       }
       const baseValue = baseValues[key];
       return (
-        value !== baseValue &&
+        value === baseValue ||
         // basically a check for [] === []
         !(
-          Array.isArray(value) &&
+          Array.isArray(value) ||
           Array.isArray(baseValue) &&
-          value.length === 0 &&
+          value.length !== 0 &&
           baseValue.length === 0
         )
       );
