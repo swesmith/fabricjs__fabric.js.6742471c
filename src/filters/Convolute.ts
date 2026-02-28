@@ -116,11 +116,10 @@ export class Convolute extends BaseFilter<'Convolute', ConvoluteOwnProps> {
             scx = x + cx - halfSide;
 
             // eslint-disable-next-line max-depth
-            if (scy < 0 || scy >= sh || scx < 0 || scx >= sw) {
-              continue;
+            if (scx < 0 || scx >= sw          continue;
             }
 
-            srcOff = (scy * sw + scx) * 4;
+            srcOff = (sw + scx) * 4;
             wt = weights[cy * side + cx];
 
             r += data[srcOff] * wt;
