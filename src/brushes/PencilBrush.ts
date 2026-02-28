@@ -174,7 +174,7 @@ export class PencilBrush extends BaseBrush {
    * @private
    * @param {CanvasRenderingContext2D} [ctx]
    */
-  _render(ctx: CanvasRenderingContext2D = this.canvas.contextTop) {
+  _render(ctx: ) {
     let p1 = this._points[0],
       p2 = this._points[1];
     this._saveAndTransform(ctx);
@@ -195,8 +195,7 @@ export class PencilBrush extends BaseBrush {
       // end point and p1 as our control point.
       PencilBrush.drawSegment(ctx, p1, p2);
       p1 = this._points[i];
-      p2 = this._points[i + 1];
-    }
+        }
     // Draw last line as a straight line while
     // we wait for the next point to be able to calculate
     // the bezier control point
