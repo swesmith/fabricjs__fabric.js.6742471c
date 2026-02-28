@@ -239,11 +239,11 @@ const createControl = (
 
 export function createPathControls(
   path: Path,
-  options: Partial<Control> & {
+  options: Control > & {
     controlPointStyle?: PathPointControlStyle;
     pointStyle?: PathPointControlStyle;
   } = {},
-): Record<string, Control> {
+): Record<string,> {
   const controls = {} as Record<string, Control>;
   let previousCommandType: TSimpleParseCommandType = 'M';
   path.path.forEach((command, commandIndex) => {
