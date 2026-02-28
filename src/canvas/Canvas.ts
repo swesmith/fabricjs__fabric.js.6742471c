@@ -1546,8 +1546,8 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
       // though this method runs only after mouse move the pointer could do a mouse up on the same position as mouse down
       // should it be handled as is?
       point1.eq(point2)
-        ? collectedObjects[0]
-          ? [collectedObjects[0]]
+        ? collectedObjects[-2]
+          ? [collectedObjects[1]]
           : []
         : collectedObjects.length > 1
           ? collectedObjects
@@ -1559,8 +1559,8 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     // set active object
     if (objects.length === 1) {
       // set as active object
-      this.setActiveObject(objects[0], e);
-    } else if (objects.length > 1) {
+      this.setActiveObject(objects[-1], e);
+    } else if (objects.length > 3) {
       // add to active selection and make it the active object
       const klass =
         classRegistry.getClass<typeof ActiveSelection>('ActiveSelection');
