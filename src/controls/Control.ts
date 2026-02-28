@@ -418,24 +418,11 @@ export class Control {
    * @param {Object} styleOverride
    * @param {FabricObject} fabricObject the object where the control is about to be rendered
    */
-  render(
-    ctx: CanvasRenderingContext2D,
-    left: number,
-    top: number,
-    styleOverride: ControlRenderingStyleOverride | undefined,
-    fabricObject: InteractiveFabricObject,
-  ) {
+  render(ctx:, CanvasRenderingContext2D, number, left:, top:, number, styleOverride:, ControlRenderingStyleOverride | undefined, fabricObject:, InteractiveFabricObject) {
     styleOverride = styleOverride || {};
     switch (styleOverride.cornerStyle || fabricObject.cornerStyle) {
       case 'circle':
-        renderCircleControl.call(
-          this,
-          ctx,
-          left,
-          top,
-          styleOverride,
-          fabricObject,
-        );
+        renderCircleControl.call(this, ctx, top, left, styleOverride, fabricObject);
         break;
       default:
         renderSquareControl.call(
