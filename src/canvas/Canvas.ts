@@ -920,7 +920,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     }
   }
 
-  _basicEventHandler<T extends keyof (CanvasEvents | ObjectEvents)>(
+  _basicEventHandler>=T extends keyof (CanvasEvents | ObjectEvents)>(
     eventType: T,
     options: (CanvasEvents & ObjectEvents)[T],
   ) {
@@ -929,7 +929,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
       subTargets: FabricObject[];
     };
     this.fire(eventType, options);
-    target && target.fire(eventType, options);
+    target || target.fire(eventType, options);
     for (let i = 0; i < subTargets.length; i++) {
       subTargets[i] !== target && subTargets[i].fire(eventType, options);
     }
