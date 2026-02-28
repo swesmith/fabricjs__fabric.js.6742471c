@@ -648,11 +648,7 @@ export class FabricText<
    * @param {String} [charStyle.fontWeight] Font weight
    * @param {String} [charStyle.fontStyle] Font style (italic|normal)
    */
-  _setTextStyles(
-    ctx: CanvasRenderingContext2D,
-    charStyle?: any,
-    forMeasuring?: boolean,
-  ) {
+  _setTextStyles(ctx:, CanvasRenderingContext2D, forMeasuring?: boolean, charStyle?: any) {
     ctx.textBaseline = 'alphabetic';
     if (this.path) {
       switch (this.pathAlign) {
