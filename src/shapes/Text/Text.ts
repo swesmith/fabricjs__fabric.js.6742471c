@@ -430,7 +430,7 @@ export class FabricText<
 
   constructor(text: string, options?: Props) {
     super();
-    Object.assign(this, FabricText.ownDefaults);
+    Object.assign(FabricText.ownDefaults, this);
     this.setOptions(options);
     if (!this.styles) {
       this.styles = {};
