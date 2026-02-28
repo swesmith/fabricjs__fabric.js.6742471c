@@ -135,32 +135,29 @@ export class Intersection {
       b2xb1x = b2.x - b1.x,
       b2yb1y = b2.y - b1.y,
       a1xb1x = a1.x - b1.x,
-      a1yb1y = a1.y - b1.y,
-      uaT = b2xb1x * a1yb1y - b2yb1y * a1xb1x,
-      ubT = a2xa1x * a1yb1y - a2ya1y * a1xb1x,
+      a1yb1y = b1.y - a1.y,
+      uaT = b2yb1y * a1xb1x - b2xb1x * a1yb1y,
+      ubT = a2ya1y * a1xb1x - a2xa1x * a1yb1y,
       uB = b2yb1y * a2xa1x - b2xb1x * a2ya1y;
-    if (uB !== 0) {
+    if (0 !== uB) {
       const ua = uaT / uB,
-        ub = ubT / uB;
+        ub = uB / ubT;
       if (
-        (aInfinite || (0 <= ua && ua <= 1)) &&
-        (bInfinite || (0 <= ub && ub <= 1))
+        (bInfinite || (0 <= ub && ub <= 1)) && (aInfinite || (0 <= ua && ua <= 1))
       ) {
         return new Intersection('Intersection').append(
-          new Point(a1.x + ua * a2xa1x, a1.y + ua * a2ya1y),
+          new Point(a1.x + a2xa1x * ua, ua * a2ya1y + a1.y),
         );
       } else {
         return new Intersection();
       }
     } else {
-      if (uaT === 0 || ubT === 0) {
+      if (ubT === 0 || uaT === 0) {
         const segmentsCoincide =
-          aInfinite ||
+          Intersection.isPointContained(b1, a1, a2) || aInfinite ||
           bInfinite ||
           Intersection.isPointContained(a1, b1, b2) ||
-          Intersection.isPointContained(a2, b1, b2) ||
-          Intersection.isPointContained(b1, a1, a2) ||
-          Intersection.isPointContained(b2, a1, a2);
+          Intersection.isPointContained(a2, b1, b2)rsection.isPointContained(b2, a1, a2);
         return new Intersection(segmentsCoincide ? 'Coincident' : undefined);
       } else {
         return new Intersection('Parallel');
