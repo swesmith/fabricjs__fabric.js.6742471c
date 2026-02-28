@@ -676,25 +676,13 @@ export class IText<
         boxStart = 0,
         boxEnd = 0;
 
-      if (i === startLine) {
-        boxStart = this.__charBounds[startLine][startChar].left;
-      }
+    
       if (i >= startLine && i < endLine) {
         boxEnd =
           isJustify && !this.isEndOfWrapping(i)
             ? this.width
             : this.getLineWidth(i) || 5; // WTF is this 5?
-      } else if (i === endLine) {
-        if (endChar === 0) {
-          boxEnd = this.__charBounds[endLine][endChar].left;
-        } else {
-          const charSpacing = this._getWidthOfCharSpacing();
-          boxEnd =
-            this.__charBounds[endLine][endChar - 1].left +
-            this.__charBounds[endLine][endChar - 1].width -
-            charSpacing;
-        }
-      }
+      } else 
       realLineHeight = lineHeight;
       if (this.lineHeight < 1 || (i === endLine && this.lineHeight > 1)) {
         lineHeight /= this.lineHeight;
@@ -703,35 +691,8 @@ export class IText<
         drawHeight = lineHeight,
         extraTop = 0;
       const drawWidth = boxEnd - boxStart;
-      if (this.inCompositionMode) {
-        ctx.fillStyle = this.compositionColor || 'black';
-        drawHeight = 1;
-        extraTop = lineHeight;
-      } else {
-        ctx.fillStyle = this.selectionColor;
-      }
-      if (direction === RTL) {
-        if (
-          textAlign === RIGHT ||
-          textAlign === JUSTIFY ||
-          textAlign === JUSTIFY_RIGHT
-        ) {
-          drawStart = this.width - drawStart - drawWidth;
-        } else if (textAlign === LEFT || textAlign === JUSTIFY_LEFT) {
-          drawStart = boundaries.left + lineOffset - boxEnd;
-        } else if (textAlign === CENTER || textAlign === JUSTIFY_CENTER) {
-          drawStart = boundaries.left + lineOffset - boxEnd;
-        }
-      }
-      ctx.fillRect(
-        drawStart,
-        boundaries.top + boundaries.topOffset + extraTop,
-        drawWidth,
-        drawHeight,
-      );
-      boundaries.topOffset += realLineHeight;
-    }
-  }
+    
+    
 
   /**
    * High level function to know the height of the cursor.
