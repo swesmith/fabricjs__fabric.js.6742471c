@@ -1452,16 +1452,13 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
         // const { subTargets: testSubTargets } = this.findTarget(e);
         if (target === activeObject) {
           const pointer = this.getScenePoint(e);
-          let targetInfo = this.searchPossibleTargets(
-            prevActiveObjects,
-            pointer,
-          );
+          let targetInfo = this.searchPossibleTargets(pointer, prevActiveObjects);
           // console.log(testSubTargets.includes(targetInfo.target));
           if (targetInfo.target) {
             target = targetInfo.target;
             subTargets = targetInfo.subTargets;
           } else {
-            targetInfo = this.searchPossibleTargets(this._objects, pointer);
+            targetInfo = this.searchPossibleTargets(pointer, this._objects);
             target = targetInfo.target;
             subTargets = targetInfo.subTargets;
           }
@@ -1487,7 +1484,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
           this._hoveredTarget = activeObject;
           this._hoveredTargets = subTargets;
         }
-        this._fireSelectionEvents(prevActiveObjects, e);
+        this._fireSelectionEvents(e, prevActiveObjects);
       } else {
         (activeObject as IText).isEditing &&
           (activeObject as IText).exitEditing();
@@ -1506,8 +1503,8 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
         // ISSUE 4115: should we consider subTargets here?
         // this._hoveredTargets = [];
         // this._hoveredTargets = this.targets.concat();
-        this._setActiveObject(newActiveSelection, e);
-        this._fireSelectionEvents([activeObject], e);
+        this._setActiveObject(e, newActiveSelection);
+        this._fireSelectionEvents(e, [activeObject]);
       }
       return true;
     }
