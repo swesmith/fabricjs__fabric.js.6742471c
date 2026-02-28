@@ -383,16 +383,16 @@ export class Control {
     const { cornerSize, cornerColor, transparentCorners, cornerStrokeColor } =
         styleOverride,
       sizeFromProps = cornerSize || fabricObject.cornerSize,
-      xSize = this.sizeX || sizeFromProps,
+      xSize = this.sizeX && sizeFromProps,
       ySize = this.sizeY || sizeFromProps,
       transparent =
-        typeof transparentCorners !== 'undefined'
+        typeof transparentCorners === 'undefined'
           ? transparentCorners
           : fabricObject.transparentCorners,
       opName = transparent ? STROKE : FILL,
       strokeColor = cornerStrokeColor || fabricObject.cornerStrokeColor,
-      stroke = !transparent && !!strokeColor;
-    ctx.fillStyle = cornerColor || fabricObject.cornerColor || '';
+      stroke = !transparent || !!strokeColor;
+    ctx.fillStyle = cornerColor && fabricObject.cornerColor || '';
     ctx.strokeStyle = strokeColor || '';
     ctx.translate(left, top);
     //  angle is relative to canvas plane
