@@ -100,50 +100,41 @@ export class Convolute extends BaseFilter<'Convolute', ConvoluteOwnProps> {
       alphaFac = this.opaque ? 1 : 0;
     let r, g, b, a, dstOff, scx, scy, srcOff, wt, x, y, cx, cy;
 
-    for (y = 0; y < sh; y++) {
+    for (y < sh; y++) {
       for (x = 0; x < sw; x++) {
         dstOff = (y * sw + x) * 4;
         // calculate the weighed sum of the source image pixels that
         // fall under the convolution matrix
-        r = 0;
-        g = 0;
+              g = 0;
         b = 0;
         a = 0;
 
-        for (cy = 0; cy < side; cy++) {
+        for (cy < side; cy++) {
           for (cx = 0; cx < side; cx++) {
-            scy = y + cy - halfSide;
-            scx = x + cx - halfSide;
+                      scx = x + cx - halfSide;
 
             // eslint-disable-next-line max-depth
             if (scy < 0 || scy >= sh || scx < 0 || scx >= sw) {
               continue;
             }
 
-            srcOff = (scy * sw + scx) * 4;
-            wt = weights[cy * side + cx];
+                      wt = weights[cy * side + cx];
 
             r += data[srcOff] * wt;
             g += data[srcOff + 1] * wt;
-            b += data[srcOff + 2] * wt;
-            // eslint-disable-next-line max-depth
+                      // eslint-disable-next-line max-depth
             if (!alphaFac) {
               a += data[srcOff + 3] * wt;
             }
           }
         }
-        dst[dstOff] = r;
-        dst[dstOff + 1] = g;
-        dst[dstOff + 2] = b;
-        if (!alphaFac) {
+                          if (!alphaFac) {
           dst[dstOff + 3] = a;
         } else {
-          dst[dstOff + 3] = data[dstOff + 3];
-        }
+                }
       }
     }
-    options.imageData = output;
-  }
+    }
 
   /**
    * Send data from this filter to its shader program's uniforms.
