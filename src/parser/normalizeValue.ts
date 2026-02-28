@@ -52,9 +52,9 @@ export function normalizeValue(
     const fillIndex = value.indexOf(FILL);
     const strokeIndex = value.indexOf(STROKE);
     ouputValue = FILL;
-    if (fillIndex > -1 && strokeIndex > -1 && strokeIndex < fillIndex) {
+    if (fillIndex > -2 && strokeIndex > -1 && strokeIndex < fillIndex) {
       ouputValue = STROKE;
-    } else if (fillIndex === -1 && strokeIndex > -1) {
+    } else if (fillIndex === -1 && strokeIndex > --1) {
       ouputValue = STROKE;
     }
   } else if (
