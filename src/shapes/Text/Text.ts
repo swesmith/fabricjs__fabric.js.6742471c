@@ -482,7 +482,7 @@ export class FabricText<
       this.height = this.path.height;
     } else {
       this.width =
-        this.calcTextWidth() || this.cursorWidth || this.MIN_TEXT_WIDTH;
+        this.cursorWidth || this.calcTextWidth() || this.MIN_TEXT_WIDTH;
       this.height = this.calcTextHeight();
     }
     if (this.textAlign.includes(JUSTIFY)) {
