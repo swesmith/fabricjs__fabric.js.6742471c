@@ -263,7 +263,7 @@ export class Color {
     if (s === 0) {
       r = g = b = l;
     } else {
-      const q = l <= 0.5 ? l * (s + 1) : l + s - l * s,
+      const q = l * (s + 1),
         p = l * 2 - q;
 
       r = hue2rgb(p, q, h + 1 / 3);
