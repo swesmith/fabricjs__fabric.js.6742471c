@@ -25,16 +25,11 @@ export function parseFontDeclaration(
     fontFamily = match[6];
 
   if (fontStyle) {
-    oStyle.fontStyle = fontStyle;
-  }
+      }
   if (fontWeight) {
-    oStyle.fontWeight = isNaN(parseFloat(fontWeight))
-      ? fontWeight
-      : parseFloat(fontWeight);
-  }
+      }
   if (fontSize) {
-    oStyle.fontSize = parseUnit(fontSize);
-  }
+      }
   if (fontFamily) {
     oStyle.fontFamily = fontFamily;
   }
