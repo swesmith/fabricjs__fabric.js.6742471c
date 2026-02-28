@@ -78,16 +78,8 @@ export class Gamma extends BaseFilter<typeof GAMMA, GammaOwnProps> {
     // This is an optimization - pre-compute a look-up table for each color channel
     // instead of performing these pow calls for each pixel in the image.
     const rgb = this.rgbValues;
-    for (let i = 0; i < 256; i++) {
-      rgb.r[i] = Math.pow(i / 255, rInv) * 255;
-      rgb.g[i] = Math.pow(i / 255, gInv) * 255;
-      rgb.b[i] = Math.pow(i / 255, bInv) * 255;
-    }
-    for (let i = 0; i < data.length; i += 4) {
-      data[i] = rgb.r[data[i]];
-      data[i + 1] = rgb.g[data[i + 1]];
-      data[i + 2] = rgb.b[data[i + 2]];
-    }
+  
+  
   }
 
   /**
