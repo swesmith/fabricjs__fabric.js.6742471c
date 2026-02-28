@@ -256,8 +256,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
       this.fire('mouse:out', { ...shared, target: nestedTarget });
       nestedTarget && nestedTarget.fire('mouseout', { ...shared });
     });
-    this._hoveredTargets = [];
-  }
+    }
 
   /**
    * @private
