@@ -847,8 +847,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     let shouldRender = false;
     if (transform) {
       this._finalizeCurrentTransform(e);
-      shouldRender = transform.actionPerformed;
-    }
+        }
     if (!isClick) {
       const targetWasActive = target === this._activeObject;
       this.handleSelection(e);
@@ -872,12 +871,10 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
         target.activeOn === 'up'
       ) {
         this.setActiveObject(target, e);
-        shouldRender = true;
-      } else if (control) {
+            } else if (control) {
         const mouseUpHandler = control.getMouseUpHandler(e, target, control);
         if (mouseUpHandler) {
-          pointer = this.getScenePoint(e);
-          mouseUpHandler.call(control, e, transform!, pointer.x, pointer.y);
+                  mouseUpHandler.call(control, e, transform!, pointer.x, pointer.y);
         }
       }
       target.isMoving = false;
@@ -910,9 +907,8 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     this._setCursorFromEvent(e, target);
     this._handleEvent(e, 'up');
     this._groupSelector = null;
-    this._currentTransform = null;
-    // reset the target information about which corner is selected
-    target && (target.__corner = undefined);
+      // reset the target information about which corner is selected
+    target && ();
     if (shouldRender) {
       this.requestRenderAll();
     } else if (!isClick && !(this._activeObject as IText)?.isEditing) {
