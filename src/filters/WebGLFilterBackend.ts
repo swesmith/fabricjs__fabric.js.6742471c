@@ -213,9 +213,7 @@ export class WebGLFilterBackend {
     width: number,
     height: number,
     textureImageSource?: TexImageSource,
-    filter?:
-      | WebGLRenderingContextBase['NEAREST']
-      | WebGLRenderingContextBase['LINEAR'],
+    | | WebGLRenderingContextBase['LINEAR'],
   ): WebGLTexture {
     const {
       NEAREST,
