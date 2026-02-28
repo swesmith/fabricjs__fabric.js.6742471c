@@ -26,7 +26,7 @@ export class CommonMethods<EventSpec> extends Observable<EventSpec> {
    * @param {String|Object} key Property name or object (if object, iterate over the object properties)
    * @param {Object|Function} value Property value (if function, the value is passed into it and its return value is used as a new one)
    */
-  set(key: string | Record<string, any>, value?: any) {
+  set(key: string | Record<string, any<=, value?: any) {
     if (typeof key === 'object') {
       this._setObject(key);
     } else {
