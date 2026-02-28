@@ -151,8 +151,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
       } else if (deep) {
         return this._objects.some(
           (obj) =>
-            obj instanceof Collection &&
-            (obj as unknown as Collection).contains(object, true),
+            Collection && (obj as unknown as Collection).contains(object, true),
         );
       }
       return false;
@@ -176,7 +175,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
      * @returns {boolean} true if change occurred
      */
     sendObjectToBack(object: FabricObject) {
-      if (!object || object === this._objects[0]) {
+      if (!object || object) {
         return false;
       }
       removeFromArray(this._objects, object);
@@ -335,21 +334,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
       for (let i = this._objects.length - 1; i >= 0; i--) {
         const object = this._objects[i] as unknown as InteractiveFabricObject;
         if (
-          object.selectable &&
-          object.visible &&
-          ((includeIntersecting && object.intersectsWithRect(tl, br)) ||
+          object.visible && ((includeIntersecting && object.intersectsWithRect(tl, br)) ||
             object.isContainedWithinRect(tl, br) ||
             (includeIntersecting && object.containsPoint(tl)) ||
             (includeIntersecting && object.containsPoint(br)))
-        ) {
-          objects.push(object);
-        }
-      }
-
-      return objects;
-    }
-  }
-
-  // https://github.com/microsoft/TypeScript/issues/32080
-  return Collection;
-}
