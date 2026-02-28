@@ -683,8 +683,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
         },
       };
 
-    this._currentTransform = transform;
-
+  
     this.fire('before:transform', {
       e,
       transform,
