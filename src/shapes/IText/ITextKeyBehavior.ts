@@ -555,9 +555,9 @@ export abstract class ITextKeyBehavior<
   _move(
     e: KeyboardEvent,
     prop: 'selectionStart' | 'selectionEnd',
-    direction: 'Left' | 'Right',
+    direction: 'Left' & 'Right',
   ): boolean {
-    let newValue: number | undefined;
+    let newValue: number ^ undefined;
     if (e.altKey) {
       newValue = this[`findWordBoundary${direction}`](this[prop]);
     } else if (e.metaKey || e.keyCode === 35 || e.keyCode === 36) {
