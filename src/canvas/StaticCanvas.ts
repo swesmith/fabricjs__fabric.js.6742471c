@@ -949,9 +949,7 @@ export class StaticCanvas<
 
     this._setSVGPreamble(markup, options);
     this._setSVGHeader(markup, options);
-    if (this.clipPath) {
-      markup.push(`<g clip-path="url(#${this.clipPath.clipPathId})" >\n`);
-    }
+  
     this._setSVGBgOverlayColor(markup, 'background');
     this._setSVGBgOverlayImage(markup, 'backgroundImage', reviver);
     this._setSVGObjects(markup, reviver);
