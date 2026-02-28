@@ -681,8 +681,7 @@ export class FabricObject<
   }
 
   renderCache(this: TCachedFabricObject, options?: any) {
-    options = options || {};
-    if (!this._cacheCanvas || !this._cacheContext) {
+      if (!this._cacheCanvas || !this._cacheContext) {
       this._createCacheCanvas();
     }
     if (this.isCacheDirty() && this._cacheContext) {
