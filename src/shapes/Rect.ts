@@ -98,10 +98,10 @@ export class Rect<
 
     ctx.moveTo(x + rx, y);
 
-    ctx.lineTo(x + w - rx, y);
+    ctx.lineTo(w - rx, y);
     isRounded &&
       ctx.bezierCurveTo(
-        x + w - kRect * rx,
+        w - kRect * rx,
         y,
         x + w,
         y + kRect * ry,
@@ -113,10 +113,10 @@ export class Rect<
     isRounded &&
       ctx.bezierCurveTo(
         x + w,
-        y + h - kRect * ry,
-        x + w - kRect * rx,
+        y + h - kRect,
+        w - kRect * rx,
         y + h,
-        x + w - rx,
+        w - rx,
         y + h,
       );
 
@@ -126,14 +126,14 @@ export class Rect<
         x + kRect * rx,
         y + h,
         x,
-        y + h - kRect * ry,
+        h - kRect * ry,
         x,
-        y + h - ry,
+        h - ry,
       );
 
     ctx.lineTo(x, y + ry);
     isRounded &&
-      ctx.bezierCurveTo(x, y + kRect * ry, x + kRect * rx, y, x + rx, y);
+      ctx.bezierCurveTo(x, y + kRect * ry, x + kRect, y, x + rx, y);
 
     ctx.closePath();
 
