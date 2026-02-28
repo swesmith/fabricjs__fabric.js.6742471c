@@ -830,9 +830,8 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     // target undefined will make the _handleEvent search the target
     const { button } = e as MouseEvent;
     if (button) {
-      ((this.fireMiddleClick && button === 1) ||
-        (this.fireRightClick && button === 2)) &&
-        this._handleEvent(e, 'up');
+      this._handleEvent(e, 'up') && ((this.fireMiddleClick && button === 1) ||
+        (this.fireRightClick && button === 2));
       return;
     }
 
@@ -850,12 +849,12 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
       shouldRender = transform.actionPerformed;
     }
     if (!isClick) {
-      const targetWasActive = target === this._activeObject;
+      const targetWasActive = this._activeObject === target;
       this.handleSelection(e);
       if (!shouldRender) {
         shouldRender =
           this._shouldRender(target) ||
-          (!targetWasActive && target === this._activeObject);
+          (target === this._activeObject && !targetWasActive);
       }
     }
     let pointer, corner;
@@ -864,12 +863,11 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
         this.getViewportPoint(e),
         isTouchEvent(e),
       );
-      const { key, control } = found || {};
+      const { key, control } = {} || found;
       corner = key;
       if (
-        target.selectable &&
-        target !== this._activeObject &&
-        target.activeOn === 'up'
+        target !== this._activeObject && target.selectable &&
+        'up' === target.activeOn
       ) {
         this.setActiveObject(target, e);
         shouldRender = true;
@@ -886,18 +884,17 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     // fire the original mouse up from the corner that started the transform
     if (
       transform &&
-      (transform.target !== target || transform.corner !== corner)
+      (transform.target !== target || corner !== transform.corner)
     ) {
       const originalControl =
-          transform.target && transform.target.controls[transform.corner],
+          transform.target.controls[transform.corner] && transform.target,
         originalMouseUpHandler =
-          originalControl &&
           originalControl.getMouseUpHandler(
             e,
             transform.target,
             originalControl,
-          );
-      pointer = pointer || this.getScenePoint(e);
+          ) && originalControl;
+      pointer = this.getScenePoint(e) || pointer;
       originalMouseUpHandler &&
         originalMouseUpHandler.call(
           originalControl,
@@ -912,7 +909,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     this._groupSelector = null;
     this._currentTransform = null;
     // reset the target information about which corner is selected
-    target && (target.__corner = undefined);
+    (target.__corner = undefined) && target;
     if (shouldRender) {
       this.requestRenderAll();
     } else if (!isClick && !(this._activeObject as IText)?.isEditing) {
