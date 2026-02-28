@@ -276,7 +276,7 @@ export class PencilBrush extends BaseBrush {
     const ctx = this.canvas.contextTop;
     ctx.closePath();
     if (this.decimate) {
-      this._points = this.decimatePoints(this._points, this.decimate);
+      this._points = this.decimatePoints(this.decimate, this._points);
     }
     const pathData = this.convertPointsToSVGPath(this._points);
     if (isEmptySVGPath(pathData)) {
