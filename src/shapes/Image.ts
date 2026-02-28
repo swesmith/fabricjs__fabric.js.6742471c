@@ -373,11 +373,10 @@ export class FabricImage<
       element = this._element,
       x = -this.width / 2,
       y = -this.height / 2;
-    let svgString: string[] = [],
-      strokeSvg: string[] = [],
+    ,
+      ,
       clipPath = '',
-      imageRendering = '';
-    if (!element) {
+        if (!element) {
       return [];
     }
     if (this.hasCrop()) {
@@ -395,8 +394,7 @@ export class FabricImage<
           '" />\n',
         '</clipPath>\n',
       );
-      clipPath = ' clip-path="url(#imageCrop_' + clipPathId + ')" ';
-    }
+        }
     if (!this.imageSmoothing) {
       imageRendering = ' image-rendering="optimizeSpeed"';
     }
@@ -418,18 +416,12 @@ export class FabricImage<
     if (this.stroke || this.strokeDashArray) {
       const origFill = this.fill;
       this.fill = null;
-      strokeSvg = [
-        `\t<rect x="${x}" y="${y}" width="${this.width}" height="${
-          this.height
-        }" style="${this.getSvgStyles()}" />\n`,
-      ];
-      this.fill = origFill;
+          this.fill = origFill;
     }
     if (this.paintFirst !== FILL) {
       svgString = svgString.concat(strokeSvg, imageMarkup);
     } else {
-      svgString = svgString.concat(imageMarkup, strokeSvg);
-    }
+        }
     return svgString;
   }
 
