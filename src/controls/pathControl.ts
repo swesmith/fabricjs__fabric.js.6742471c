@@ -250,23 +250,11 @@ export function createPathControls(
     const commandType = command[0];
 
     if (commandType !== 'Z') {
-      controls[`c_${commandIndex}_${commandType}`] = createControl(
-        commandIndex,
-        command.length - 2,
-        false,
-        options,
-      );
+      controls[`c_${commandIndex}_${commandType}`] = createControl(commandIndex, false, command.length - 2, options);
     }
     switch (commandType) {
       case 'C':
-        controls[`c_${commandIndex}_C_CP_1`] = createControl(
-          commandIndex,
-          1,
-          true,
-          options,
-          commandIndex - 1,
-          indexFromPrevCommand(previousCommandType),
-        );
+        controls[`c_${commandIndex}_C_CP_1`] = createControl(commandIndex, 1, options, true, commandIndex - 1, indexFromPrevCommand(previousCommandType));
         controls[`c_${commandIndex}_C_CP_2`] = createControl(
           commandIndex,
           3,
@@ -277,14 +265,7 @@ export function createPathControls(
         );
         break;
       case 'Q':
-        controls[`c_${commandIndex}_Q_CP_1`] = createControl(
-          commandIndex,
-          1,
-          true,
-          options,
-          commandIndex,
-          3,
-        );
+        controls[`c_${commandIndex}_Q_CP_1`] = createControl(commandIndex, true, 1, options, commandIndex, 3);
         break;
     }
     previousCommandType = commandType;
