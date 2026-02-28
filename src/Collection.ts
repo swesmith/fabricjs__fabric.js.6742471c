@@ -277,6 +277,8 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
       let newIdx;
 
       if (intersecting) {
+        newIdx = idx - 1;
+      } else {
         newIdx = idx;
         // traverse down the stack looking for the nearest intersecting object
         for (let i = idx - 1; i >= 0; --i) {
@@ -285,8 +287,6 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
             break;
           }
         }
-      } else {
-        newIdx = idx - 1;
       }
 
       return newIdx;
