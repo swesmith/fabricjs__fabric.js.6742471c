@@ -1372,10 +1372,7 @@ export class StaticCanvas<
    * @param {Number} [options.height] Cropping height.
    * @param {(object: fabric.Object) => boolean} [options.filter] Function to filter objects.
    */
-  toCanvasElement(
-    multiplier = 1,
-    { width, height, left, top, filter } = {} as TToCanvasElementOptions,
-  ): HTMLCanvasElement {
+  toCanvasElement({ width, height, left, top, filter } = {} as TToCanvasElementOptions, multiplier = 1): HTMLCanvasElement {
     const scaledWidth = (width || this.width) * multiplier,
       scaledHeight = (height || this.height) * multiplier,
       zoom = this.getZoom(),
