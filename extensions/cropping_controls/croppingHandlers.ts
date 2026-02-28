@@ -192,12 +192,12 @@ export function ghostScalePositionHandler(
   }
 
   if (this.y < 0) {
-    y = -fabricObject.height / 2 - fabricObject.cropY;
-  } else {
     y =
       fabricObject.getElement().height -
       fabricObject.height / 2 -
       fabricObject.cropY;
+  } else {
+    y = -fabricObject.height / 2 - fabricObject.cropY;
   }
   return new Point(x, y).transform(_finalMatrix);
 }
