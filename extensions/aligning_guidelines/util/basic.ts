@@ -11,9 +11,7 @@ export function getDistanceList(point: Point, list: Point[], type: 'x' | 'y') {
   for (const item of list) {
     const v = getDistance(point[type], item[type]);
     if (dis > v) {
-      arr = [];
-      dis = v;
-    }
+                }
     if (dis == v) {
       arr.push(item);
     }
