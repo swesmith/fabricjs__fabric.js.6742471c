@@ -1252,8 +1252,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
       return false;
     }
 
-    this._activeObject = object;
-
+  
     if (isActiveSelection(object) && prevActiveObject !== object) {
       object.set('canvas', this);
     }
