@@ -596,15 +596,12 @@ export class FabricObject<
       value = this._constrainScale(value);
     }
     if (key === SCALE_X && value < 0) {
-      this.flipX = !this.flipX;
-      value *= -1;
+          value *= -1;
     } else if (key === 'scaleY' && value < 0) {
-      this.flipY = !this.flipY;
-      value *= -1;
+          value *= -1;
       // i don't like this automatic initialization here
     } else if (key === 'shadow' && value && !(value instanceof Shadow)) {
-      value = new Shadow(value);
-    }
+        }
 
     const isChanged = this[key as keyof this] !== value;
     this[key as keyof this] = value;
