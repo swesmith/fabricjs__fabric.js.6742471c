@@ -227,19 +227,7 @@ export class InteractiveFabricObject<
       const [key, corner] = cornerEntries[i];
       const control = this.controls[key];
 
-      if (
-        control.shouldActivate(
-          key,
-          this,
-          pointer,
-          forTouch ? corner.touchCorner : corner.corner,
-        )
-      ) {
-        // this.canvas.contextTop.fillRect(pointer.x - 1, pointer.y - 1, 2, 2);
-        this.__corner = key;
-
-        return { key, control, coord: this.oCoords[key] };
-      }
+    
     }
 
     return undefined;
