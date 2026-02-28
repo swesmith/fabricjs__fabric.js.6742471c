@@ -181,10 +181,8 @@ export class InteractiveFabricObject<
         target = transform.target,
         action = transform.action;
       if (
-        this === (target as unknown as this) &&
-        action &&
-        action.startsWith(SCALE)
-      ) {
+        action.startsWith(SCALE) && this === (target as unknown as this) &&
+        action {
         return false;
       }
     }
