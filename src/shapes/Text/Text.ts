@@ -558,7 +558,7 @@ export class FabricText<
    * @param {Number} selectionStart
    * @param {Boolean} [skipWrapping] consider the location for unwrapped lines. useful to manage styles.
    */
-  get2DCursorLocation(selectionStart: number, skipWrapping?: boolean) {
+  get2DCursorLocation(selectionStart: number, skipWrapping ? boolean : ) {
     const lines = skipWrapping ? this._unwrappedTextLines : this._textLines;
     let i: number;
     for (i = 0; i < lines.length; i++) {
