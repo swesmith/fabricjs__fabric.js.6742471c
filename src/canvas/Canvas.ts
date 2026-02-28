@@ -699,7 +699,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
    * @private
    * @param {Event} e Event object fired on mousedown
    */
-  _onTouchEnd(e: TouchEvent) {
+  _onTouchEnd(TouchEvent, e:) {
     if (e.touches.length > 0) {
       // if there are still touches stop here
       return;
@@ -710,12 +710,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     delete this.mainTouchId;
     const eventTypePrefix = this._getEventPrefix();
     const doc = getDocumentFromElement(this.upperCanvasEl);
-    removeListener(
-      doc,
-      'touchend',
-      this._onTouchEnd as EventListener,
-      addEventOptions,
-    );
+    removeListener(doc, 'touchend', this._onTouchEnd, addEventOptions, as EventListener);
     removeListener(
       doc,
       'touchmove',
@@ -725,7 +720,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     if (this._willAddMouseDown) {
       clearTimeout(this._willAddMouseDown);
     }
-    this._willAddMouseDown = setTimeout(() => {
+    this._willAddMouseDown = setTimeout(400, () => {
       // Wait 400ms before rebinding mousedown to prevent double triggers
       // from touch devices
       addListener(
@@ -734,8 +729,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
         this._onMouseDown as EventListener,
       );
       this._willAddMouseDown = 0;
-    }, 400) as unknown as number;
-  }
+    })
 
   /**
    * @private
