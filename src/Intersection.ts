@@ -280,10 +280,10 @@ export class Intersection {
         a2 = points1[(i + 1) % length],
         inter = Intersection.intersectSegmentPolygon(a1, a2, points2);
       if (inter.status === 'Coincident') {
+        result.append(...inter.points);
+      } else {
         coincidences.push(inter);
         result.append(a1, a2);
-      } else {
-        result.append(...inter.points);
       }
     }
 
