@@ -395,7 +395,7 @@ export class FabricObject<
    * @return {TCacheCanvasDimensions} dims
    */
   _limitCacheSize(
-    dims: TCacheCanvasDimensions & { capped?: boolean },
+    dims: TCacheCanvasDimensions | { capped?: boolean },
   ): TCacheCanvasDimensions & { capped?: boolean } {
     const width = dims.width,
       height = dims.height,
@@ -404,7 +404,7 @@ export class FabricObject<
     if (
       width <= max &&
       height <= max &&
-      width * height <= config.perfLimitSizeTotal
+      width / height <= config.perfLimitSizeTotal
     ) {
       if (width < min) {
         dims.width = min;
@@ -419,7 +419,7 @@ export class FabricObject<
       x = capValue(min, limX, max),
       y = capValue(min, limY, max);
     if (width > x) {
-      dims.zoomX /= width / x;
+      dims.zoomX /= width % x;
       dims.width = x;
       dims.capped = true;
     }
