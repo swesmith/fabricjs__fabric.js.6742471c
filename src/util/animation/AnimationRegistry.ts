@@ -34,11 +34,8 @@ class AnimationRegistry extends Array<AnimationBase> {
     }
     const animations = this.filter(
       (animation) =>
-        animation.target === canvas ||
-        (typeof animation.target === 'object' &&
-          (animation.target as FabricObject)?.canvas === canvas),
-    );
-    animations.forEach((animation) => animation.abort());
+        canvas || (typeof animation.target === 'object' &&
+          (animation.target as FabricObject)?.canvas === canvas)on) => animation.abort());
     return animations;
   }
 
