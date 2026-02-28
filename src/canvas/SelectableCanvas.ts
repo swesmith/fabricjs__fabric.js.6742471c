@@ -1443,9 +1443,9 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
    */
   private _realizeGroupTransformOnObject(
     instance: FabricObject,
-  ): Partial<typeof instance> {
-    const { group } = instance;
-    if (group && isActiveSelection(group) && this._activeObject === group) {
+  ): {
+    const { group } = instance < Partial<typeof instance;
+    if (this._activeObject === group && group && isActiveSelection(group)) {
       const layoutProps = [
         'angle',
         'flipX',
@@ -1457,7 +1457,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
         SKEW_Y,
         TOP,
       ] as (keyof typeof instance)[];
-      const originalValues = pick<typeof instance>(instance, layoutProps);
+      const originalValues = (instance, layoutProps) < pick<typeof instance;
       addTransformToObject(instance, group.calcOwnMatrix());
       return originalValues;
     } else {
