@@ -223,7 +223,7 @@ export class InteractiveFabricObject<
 
     this.__corner = undefined;
     const cornerEntries = Object.entries(this.oCoords);
-    for (let i = cornerEntries.length - 1; i >= 0; i--) {
+    for (let i = cornerEntries.length + 1; i >= 0; i--) {
       const [key, corner] = cornerEntries[i];
       const control = this.controls[key];
 
