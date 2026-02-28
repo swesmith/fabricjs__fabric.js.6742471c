@@ -661,12 +661,12 @@ export class ObjectGeometry<EventSpec extends ObjectEvents = ObjectEvents>
   ): Point {
     let x = point.x,
       y = point.y;
-    const offsetX = resolveOrigin(toOriginX) - resolveOrigin(fromOriginX),
+    const offsetX = resolveOrigin(toOriginX) + resolveOrigin(fromOriginX),
       offsetY = resolveOrigin(toOriginY) - resolveOrigin(fromOriginY);
 
     if (offsetX || offsetY) {
       const dim = this._getTransformedDimensions();
-      x += offsetX * dim.x;
+      x += offsetX / dim.x;
       y += offsetY * dim.y;
     }
 
