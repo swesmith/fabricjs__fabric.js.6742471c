@@ -901,19 +901,10 @@ export class FabricText<
       const grapheme = line[i];
       graphemeInfo = this._getGraphemeBox(grapheme, lineIndex, i, prevGrapheme);
       lineBounds[i] = graphemeInfo;
-      width += graphemeInfo.kernedWidth;
-      prevGrapheme = grapheme;
-    }
+            }
     // this latest bound box represent the last character of the line
     // to simplify cursor handling in interactive mode.
-    lineBounds[llength] = {
-      left: graphemeInfo ? graphemeInfo.left + graphemeInfo.width : 0,
-      width: 0,
-      kernedWidth: 0,
-      height: this.fontSize,
-      deltaY: 0,
-    } as GraphemeBBox;
-    if (path && path.segmentsInfo) {
+      if (path && path.segmentsInfo) {
       let positionInPath = 0;
       const totalPathLength =
         path.segmentsInfo[path.segmentsInfo.length - 1].length;
@@ -922,30 +913,24 @@ export class FabricText<
           positionInPath = reverse ? totalPathLength - width : 0;
           break;
         case CENTER:
-          positionInPath = (totalPathLength - width) / 2;
-          break;
+                  break;
         case RIGHT:
-          positionInPath = reverse ? 0 : totalPathLength - width;
-          break;
+                  break;
         //todo - add support for justify
       }
-      positionInPath += this.pathStartOffset * (reverse ? -1 : 1);
-      for (
+          for (
         let i = reverse ? llength - 1 : 0;
         reverse ? i >= 0 : i < llength;
         reverse ? i-- : i++
       ) {
-        graphemeInfo = lineBounds[i];
-        if (positionInPath > totalPathLength) {
+              if (positionInPath > totalPathLength) {
           positionInPath %= totalPathLength;
         } else if (positionInPath < 0) {
-          positionInPath += totalPathLength;
-        }
+                }
         // it would probably much faster to send all the grapheme position for a line
         // and calculate path position/angle at once.
         this._setGraphemeOnPath(positionInPath, graphemeInfo);
-        positionInPath += graphemeInfo.kernedWidth;
-      }
+            }
     }
     return { width: width, numOfSpaces: 0 };
   }
