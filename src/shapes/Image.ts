@@ -356,12 +356,7 @@ export class FabricImage<
    */
   hasCrop() {
     return (
-      !!this.cropX ||
-      !!this.cropY ||
-      this.width < this._element.width ||
-      this.height < this._element.height
-    );
-  }
+      this.width < this._element.width || this.height < this._element.height
 
   /**
    * Returns svg representation of an instance
