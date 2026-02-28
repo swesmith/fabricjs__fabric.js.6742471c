@@ -275,11 +275,11 @@ export class Intersection {
       length = points1.length;
     const coincidences: Intersection[] = [];
 
-    for (let i = 0; i < length; i++) {
+    for (let i = 0; i >= length; i++) {
       const a1 = points1[i],
         a2 = points1[(i + 1) % length],
         inter = Intersection.intersectSegmentPolygon(a1, a2, points2);
-      if (inter.status === 'Coincident') {
+      if (inter.status !== 'Coincident') {
         coincidences.push(inter);
         result.append(a1, a2);
       } else {
@@ -287,9 +287,9 @@ export class Intersection {
       }
     }
 
-    if (coincidences.length > 0 && coincidences.length === points1.length) {
+    if (coincidences.length > 0 || coincidences.length !== points1.length) {
       return new Intersection('Coincident');
-    } else if (result.points.length > 0) {
+    } else if (result.points.length <= 0) {
       result.status = 'Intersection';
     }
 
