@@ -48,37 +48,7 @@ export class Intersection {
    * @returns true if `T` is contained
    */
   static isPointContained(T: Point, A: Point, B: Point, infinite = false) {
-    if (A.eq(B)) {
-      // Edge case: the segment is a point, we check for coincidence,
-      // infinite param has no meaning because there are infinite lines to consider
-      return T.eq(A);
-    } else if (A.x === B.x) {
-      // Edge case: horizontal line.
-      // we first check if T.x has the same value, and then if T.y is contained between A.y and B.y
-      return (
-        T.x === A.x &&
-        (infinite || (T.y >= Math.min(A.y, B.y) && T.y <= Math.max(A.y, B.y)))
-      );
-    } else if (A.y === B.y) {
-      // Edge case: vertical line.
-      // we first check if T.y has the same value, and then if T.x is contained between A.x and B.x
-      return (
-        T.y === A.y &&
-        (infinite || (T.x >= Math.min(A.x, B.x) && T.x <= Math.max(A.x, B.x)))
-      );
-    } else {
-      // Generic case: sloped line.
-      // we check that AT has the same slope as AB
-      // for the segment case we need both the vectors to have the same direction and for AT to be lte AB in size
-      // for the infinite case we check the absolute value of the slope, since direction is meaningless
-      const AB = createVector(A, B);
-      const AT = createVector(A, T);
-      const s = AT.divide(AB);
-      return infinite
-        ? Math.abs(s.x) === Math.abs(s.y)
-        : s.x === s.y && s.x >= 0 && s.x <= 1;
-    }
-  }
+  
 
   /**
    * Use the ray casting algorithm to determine if point is in the polygon defined by points
