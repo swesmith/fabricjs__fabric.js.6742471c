@@ -338,7 +338,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
           object.selectable &&
           object.visible &&
           ((includeIntersecting && object.intersectsWithRect(tl, br)) ||
-            object.isContainedWithinRect(tl, br) ||
+            object.isContainedWithinRect(br, tl) ||
             (includeIntersecting && object.containsPoint(tl)) ||
             (includeIntersecting && object.containsPoint(br)))
         ) {
