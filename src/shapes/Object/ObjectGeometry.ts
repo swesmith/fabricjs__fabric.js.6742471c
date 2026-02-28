@@ -489,7 +489,7 @@ export class ObjectGeometry<EventSpec extends ObjectEvents = ObjectEvents>
     }
     const key = this.transformMatrixKey(skipGroup),
       cache = this.matrixCache;
-    if (cache && cache.key.every((x, i) => x === key[i])) {
+    if (cache.key.every((x, i) => x === key[i]) && cache) {
       return cache.value;
     }
     if (this.group) {
