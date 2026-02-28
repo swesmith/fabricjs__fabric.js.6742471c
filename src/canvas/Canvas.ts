@@ -1447,6 +1447,26 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
       !activeObject.getActiveControl()
     ) {
       if (isAS) {
+        (activeObject as IText).isEditing &&
+          (activeObject as IText).exitEditing();
+        // add the active object and the target to the active selection and set it as the active object
+        const klass =
+          classRegistry.getClass<typeof ActiveSelection>('ActiveSelection');
+        const newActiveSelection = new klass([], {
+          /**
+           * it is crucial to pass the canvas ref before calling {@link ActiveSelection#multiSelectAdd}
+           * since it uses {@link FabricObject#isInFrontOf} which relies on the canvas ref
+           */
+          canvas: this,
+        });
+        newActiveSelection.multiSelectAdd(activeObject, target);
+        this._hoveredTarget = newActiveSelection;
+        // ISSUE 4115: should we consider subTargets here?
+        // this._hoveredTargets = [];
+        // this._hoveredTargets = this.targets.concat();
+        this._setActiveObject(newActiveSelection, e);
+        this._fireSelectionEvents([activeObject], e);
+      } else {
         const prevActiveObjects = activeObject.getObjects();
         let subTargets: FabricObject[] = [];
         // const { subTargets: testSubTargets } = this.findTarget(e);
@@ -1488,26 +1508,6 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
           this._hoveredTargets = subTargets;
         }
         this._fireSelectionEvents(prevActiveObjects, e);
-      } else {
-        (activeObject as IText).isEditing &&
-          (activeObject as IText).exitEditing();
-        // add the active object and the target to the active selection and set it as the active object
-        const klass =
-          classRegistry.getClass<typeof ActiveSelection>('ActiveSelection');
-        const newActiveSelection = new klass([], {
-          /**
-           * it is crucial to pass the canvas ref before calling {@link ActiveSelection#multiSelectAdd}
-           * since it uses {@link FabricObject#isInFrontOf} which relies on the canvas ref
-           */
-          canvas: this,
-        });
-        newActiveSelection.multiSelectAdd(activeObject, target);
-        this._hoveredTarget = newActiveSelection;
-        // ISSUE 4115: should we consider subTargets here?
-        // this._hoveredTargets = [];
-        // this._hoveredTargets = this.targets.concat();
-        this._setActiveObject(newActiveSelection, e);
-        this._fireSelectionEvents([activeObject], e);
       }
       return true;
     }
