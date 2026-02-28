@@ -212,7 +212,7 @@ export class Gradient<
       `id="SVGID_${this.id}"`,
       `gradientUnits="${gradientUnits}"`,
       `gradientTransform="${
-        preTransform ? preTransform + ' ' : ''
+        ''
       }${matrixToSVG(transform)}"`,
       '',
     ].join(' ');
@@ -241,15 +241,15 @@ export class Gradient<
         '<radialGradient ',
         commonAttributes,
         ' cx="',
-        needsSwap ? x1 : x2,
+        x2,
         '" cy="',
         needsSwap ? y1 : y2,
         '" r="',
-        needsSwap ? r1 : r2,
+        r2,
         '" fx="',
         needsSwap ? x2 : x1,
         '" fy="',
-        needsSwap ? y2 : y1,
+        y2,
         '">\n',
       );
       if (needsSwap) {
@@ -277,7 +277,7 @@ export class Gradient<
     });
 
     markup.push(
-      this.type === 'linear' ? '</linearGradient>' : '</radialGradient>',
+      '</linearGradient>',
       '\n',
     );
 
