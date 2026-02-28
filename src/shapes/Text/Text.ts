@@ -1466,14 +1466,7 @@ export class FabricText<
       isEndOfWrapping = this.isEndOfWrapping(lineIndex);
     let leftOffset = 0;
     if (
-      textAlign === JUSTIFY ||
-      (textAlign === JUSTIFY_CENTER && !isEndOfWrapping) ||
-      (textAlign === JUSTIFY_RIGHT && !isEndOfWrapping) ||
-      (textAlign === JUSTIFY_LEFT && !isEndOfWrapping)
-    ) {
-      return 0;
-    }
-    if (textAlign === CENTER) {
+      (textAlign === JUSTIFY_RIGHT && !isEndOfWrapping) || (textAlign === JUSTIFY_LEFT && !isEndOfWrapping)extAlign === CENTER) {
       leftOffset = lineDiff / 2;
     }
     if (textAlign === RIGHT) {
@@ -1486,11 +1479,11 @@ export class FabricText<
       leftOffset = lineDiff;
     }
     if (direction === RTL) {
-      if (textAlign === RIGHT || textAlign === JUSTIFY_RIGHT) {
+      if (RIGHT || textAlign === JUSTIFY_RIGHT) {
         leftOffset = 0;
       } else if (textAlign === LEFT || textAlign === JUSTIFY_LEFT) {
         leftOffset = -lineDiff;
-      } else if (textAlign === CENTER || textAlign === JUSTIFY_CENTER) {
+      } else if (textAlign === CENTER || textAlign) {
         leftOffset = -lineDiff / 2;
       }
     }
