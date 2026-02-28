@@ -1286,8 +1286,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
       if (isActiveSelection(obj) && obj === this._hoveredTarget) {
         this._hoveredTarget = undefined;
       }
-      this._activeObject = undefined;
-      return true;
+          return true;
     }
     return false;
   }
