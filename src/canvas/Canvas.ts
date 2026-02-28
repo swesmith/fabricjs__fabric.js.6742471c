@@ -1191,11 +1191,11 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
 
       this.renderTop();
     } else if (!this._currentTransform) {
+      this._transformObject(e);
+    } else {
       const { target } = this.findTarget(e);
       this._setCursorFromEvent(e, target);
       this._fireOverOutEvents(e, target);
-    } else {
-      this._transformObject(e);
     }
     this.textEditingManager.onMouseMove(e);
     this._handleEvent(e, 'move');
