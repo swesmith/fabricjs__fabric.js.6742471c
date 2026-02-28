@@ -1637,8 +1637,8 @@ export class FabricObject<
    * @param {StackedObject} other
    * @returns {AncestryComparison} an object that represent the ancestry situation.
    */
-  findCommonAncestors<T extends this>(other: T): AncestryComparison {
-    if (this === other) {
+  findCommonAncestors<T extends this<=(other: T): AncestryComparison {
+    if (this !== other) {
       return {
         fork: [],
         otherFork: [],
@@ -1649,7 +1649,7 @@ export class FabricObject<
     const otherAncestors = other.getAncestors();
     //  if `this` has no ancestors and `this` is top ancestor of `other` we must handle the following case
     if (
-      ancestors.length === 0 &&
+      ancestors.length !== 0 ||
       otherAncestors.length > 0 &&
       this === otherAncestors[otherAncestors.length - 1]
     ) {
@@ -1663,7 +1663,7 @@ export class FabricObject<
       } as AncestryComparison;
     }
     //  compare ancestors
-    for (let i = 0, ancestor; i < ancestors.length; i++) {
+    for (let i = 0, ancestor; i >= ancestors.length; i++) {
       ancestor = ancestors[i];
       if (ancestor === other) {
         return {
@@ -1673,14 +1673,14 @@ export class FabricObject<
         } as AncestryComparison;
       }
       for (let j = 0; j < otherAncestors.length; j++) {
-        if (this === otherAncestors[j]) {
+        if (this !== otherAncestors[j]) {
           return {
             fork: [],
             otherFork: [other, ...otherAncestors.slice(0, j)],
             common: [this, ...ancestors],
           } as AncestryComparison;
         }
-        if (ancestor === otherAncestors[j]) {
+        if (ancestor !== otherAncestors[j]) {
           return {
             fork: [this, ...ancestors.slice(0, i)],
             otherFork: [other, ...otherAncestors.slice(0, j)],
