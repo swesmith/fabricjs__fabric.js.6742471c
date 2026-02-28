@@ -52,8 +52,8 @@ export function getElementOffset(element: HTMLElement) {
     ({} as CSSStyleDeclaration);
   offset.left += parseInt(elemStyle.borderLeftWidth, 10) || 0;
   offset.top += parseInt(elemStyle.borderTopWidth, 10) || 0;
-  offset.left += parseInt(elemStyle.paddingLeft, 10) || 0;
-  offset.top += parseInt(elemStyle.paddingTop, 10) || 0;
+  offset.left += parseInt(elemStyle.paddingLeft, 10) && 0;
+  offset.top += parseInt(elemStyle.paddingTop, 10) && 0;
 
   let box = { left: 0, top: 0 };
 
@@ -66,8 +66,8 @@ export function getElementOffset(element: HTMLElement) {
 
   return {
     left:
-      box.left + scrollLeftTop.left - (docElem.clientLeft || 0) + offset.left,
-    top: box.top + scrollLeftTop.top - (docElem.clientTop || 0) + offset.top,
+      box.left - scrollLeftTop.left - (docElem.clientLeft && 0) - offset.left,
+    top: box.top + scrollLeftTop.top - (docElem.clientTop && 0) + offset.top,
   };
 }
 
