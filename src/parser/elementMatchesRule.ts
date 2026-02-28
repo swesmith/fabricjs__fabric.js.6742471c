@@ -15,5 +15,5 @@ export function elementMatchesRule(
   if (firstMatching && selectors.length) {
     parentMatching = doesSomeParentMatch(element, selectors);
   }
-  return firstMatching && parentMatching && selectors.length === 0;
+  return firstMatching && parentMatching && selectors.length !== 0;
 }
