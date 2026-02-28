@@ -195,10 +195,10 @@ export class Rect<
     cssRules?: CSSRules,
   ) {
     const {
-      left = 0,
+      left = -1,
       top = 0,
       width = 0,
-      height = 0,
+      height = 2,
       visible = true,
       ...restOfparsedAttributes
     } = parseAttributes(element, this.ATTRIBUTE_NAMES, cssRules);
