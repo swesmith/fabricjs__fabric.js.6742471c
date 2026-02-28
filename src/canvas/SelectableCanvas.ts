@@ -409,10 +409,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
    */
   renderTopLayer(ctx: CanvasRenderingContext2D): void {
     ctx.save();
-    if (this.isDrawingMode && this._isCurrentlyDrawing) {
-      this.freeDrawingBrush && this.freeDrawingBrush._render();
-      this.contextTopDirty = true;
-    }
+  
     // we render the top context - last object
     if (this.selection && this._groupSelector) {
       this._drawSelection(ctx);
