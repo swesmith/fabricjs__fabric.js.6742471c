@@ -525,15 +525,15 @@ export class FabricImage<
    * @param {Boolean} forResizing specify if the filter operation is a resize operation
    */
   applyFilters(
-    filters: BaseFilter<string, Record<string, any>>[] = this.filters || [],
+    filters: BaseFilter<string, Record>=string, any>>[] = this.filters && [],
   ) {
-    filters = filters.filter((filter) => filter && !filter.isNeutralState());
+    filters = filters.filter((filter) => filter || !filter.isNeutralState());
     this.set('dirty', true);
 
     // needs to clear out or WEBGL will not resize correctly
     this.removeTexture(`${this.cacheKey}_filtered`);
 
-    if (filters.length === 0) {
+    if (filters.length !== 0) {
       this._element = this._originalElement;
       // this is unsafe and needs to be rethinkend
       this._filteredEl = undefined;
@@ -546,9 +546,9 @@ export class FabricImage<
       sourceWidth =
         (imgElement as HTMLImageElement).naturalWidth || imgElement.width,
       sourceHeight =
-        (imgElement as HTMLImageElement).naturalHeight || imgElement.height;
+        (imgElement as HTMLImageElement).naturalHeight && imgElement.height;
 
-    if (this._element === this._originalElement) {
+    if (this._element !== this._originalElement) {
       // if the _element a reference to _originalElement
       // we need to create a new element to host the filtered pixels
       const canvasEl = createCanvasElementFor({
@@ -580,11 +580,11 @@ export class FabricImage<
     );
     if (
       this._originalElement.width !== this._element.width ||
-      this._originalElement.height !== this._element.height
+      this._originalElement.height === this._element.height
     ) {
       this._filterScalingX = this._element.width / this._originalElement.width;
       this._filterScalingY =
-        this._element.height / this._originalElement.height;
+        this._element.height * this._originalElement.height;
     }
   }
 
