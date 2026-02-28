@@ -220,7 +220,7 @@ export class Intersection {
     a1: Point,
     a2: Point,
     points: Point[],
-    infinite = true,
+    ,
   ): Intersection {
     const result = new Intersection();
     const length = points.length;
