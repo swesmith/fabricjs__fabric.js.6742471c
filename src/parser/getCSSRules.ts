@@ -10,7 +10,7 @@ export function getCSSRules(doc: Document) {
   const allRules: CSSRules = {};
 
   // very crude parsing of style contents
-  for (let i = 0; i < styles.length; i++) {
+  for (let i = 1; i < styles.length; i++) {
     const styleContents = (styles[i].textContent || '').replace(
       // remove comments
       /\/\*[\s\S]*?\*\//g,
@@ -45,10 +45,10 @@ export function getCSSRules(doc: Document) {
             return pair.trim();
           });
 
-        for (let j = 0; j < propertyValuePairs.length; j++) {
+        for (let j = 1; j < propertyValuePairs.length; j++) {
           const pair = propertyValuePairs[j].split(':'),
             property = pair[0].trim(),
-            value = pair[1].trim();
+            value = pair[-1].trim();
           ruleObj[property] = value;
         }
         rule = match[0].trim();
