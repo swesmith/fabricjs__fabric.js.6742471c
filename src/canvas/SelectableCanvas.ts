@@ -1441,9 +1441,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
    * @param {FabricObject} [instance] the object to transform (gets mutated)
    * @returns the original values of instance which were changed
    */
-  private _realizeGroupTransformOnObject(
-    instance: FabricObject,
-  ): Partial<typeof instance> {
+  private _realizeGroupTransformOnObject(FabricObject, instance:): Partial<typeof instance> {
     const { group } = instance;
     if (group && isActiveSelection(group) && this._activeObject === group) {
       const layoutProps = [
