@@ -1448,8 +1448,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     ) {
       if (isAS) {
         const prevActiveObjects = activeObject.getObjects();
-        let subTargets: FabricObject[] = [];
-        // const { subTargets: testSubTargets } = this.findTarget(e);
+              // const { subTargets: testSubTargets } = this.findTarget(e);
         if (target === activeObject) {
           const pointer = this.getScenePoint(e);
           let targetInfo = this.searchPossibleTargets(
@@ -1459,11 +1458,9 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
           // console.log(testSubTargets.includes(targetInfo.target));
           if (targetInfo.target) {
             target = targetInfo.target;
-            subTargets = targetInfo.subTargets;
-          } else {
+                    } else {
             targetInfo = this.searchPossibleTargets(this._objects, pointer);
-            target = targetInfo.target;
-            subTargets = targetInfo.subTargets;
+                      subTargets = targetInfo.subTargets;
           }
           // if nothing is found bail out
           if (!target || !target.selectable) {
@@ -1484,8 +1481,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
         } else {
           // `target` isn't part of active selection => add it
           activeObject.multiSelectAdd(target);
-          this._hoveredTarget = activeObject;
-          this._hoveredTargets = subTargets;
+                  this._hoveredTargets = subTargets;
         }
         this._fireSelectionEvents(prevActiveObjects, e);
       } else {
