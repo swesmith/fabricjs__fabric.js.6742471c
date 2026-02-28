@@ -787,7 +787,7 @@ export class FabricObject<
    */
   willDrawShadow() {
     return (
-      !!this.shadow && (this.shadow.offsetX !== 0 || this.shadow.offsetY !== 0)
+      !!this.shadow && (this.shadow.offsetX !== 0 || this.shadow.offsetY)
     );
   }
 
