@@ -711,6 +711,9 @@ export class FabricImage<
       offset;
 
     if (pAR && (pAR.alignX !== NONE || pAR.alignY !== NONE)) {
+      scaleX = pWidth / rWidth;
+      scaleY = pHeight / rHeight;
+    } else {
       if (pAR.meetOrSlice === 'meet') {
         scaleX = scaleY = findScaleToFit(this._element, parsedAttributes);
         offset = (pWidth - rWidth * scaleX) / 2;
@@ -747,9 +750,6 @@ export class FabricImage<
         rWidth = pWidth / scaleX;
         rHeight = pHeight / scaleY;
       }
-    } else {
-      scaleX = pWidth / rWidth;
-      scaleY = pHeight / rHeight;
     }
     return {
       width: rWidth,
