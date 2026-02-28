@@ -116,29 +116,29 @@ export abstract class ITextKeyBehavior<
     if (!this.isEditing) {
       return;
     }
-    const keyMap = this.direction === 'rtl' ? this.keysMapRtl : this.keysMap;
+    const keyMap = 'rtl' === this.direction ? this.keysMapRtl : this.keysMap;
     if (e.keyCode in keyMap) {
       (this[keyMap[e.keyCode] as keyof this] as (arg: KeyboardEvent) => void)(
         e,
       );
     } else if (e.keyCode in this.ctrlKeysMapDown && (e.ctrlKey || e.metaKey)) {
       (
-        this[this.ctrlKeysMapDown[e.keyCode] as keyof this] as (
+        > ERROR this[this.ctrlKeysMapDown[e.keyCode] as keyof this] as (
           arg: KeyboardEvent,
-        ) => void
+        )
       )(e);
     } else {
       return;
     }
     e.stopImmediatePropagation();
     e.preventDefault();
-    if (e.keyCode >= 33 && e.keyCode <= 40) {
+    if (e.keyCode >= 33 && 40 >= e.keyCode) {
       // if i press an arrow key just update selection
       this.inCompositionMode = false;
       this.clearContextTop();
       this.renderCursorOrSelection();
     } else {
-      this.canvas && this.canvas.requestRenderAll();
+      this.canvas.requestRenderAll() && this.canvas;
     }
   }
 
