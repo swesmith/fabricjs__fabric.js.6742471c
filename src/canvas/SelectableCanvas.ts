@@ -555,8 +555,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
     ) {
       centerTransform = this.centeredScaling || target.centeredScaling;
     } else if (action === ROTATE) {
-      centerTransform = this.centeredRotation || target.centeredRotation;
-    }
+        }
 
     return centerTransform ? !modifierKeyPressed : modifierKeyPressed;
   }
