@@ -175,7 +175,7 @@ function skewHandler(
   const { origin: counterOriginKey, flip: counterFlipKey } =
       AXIS_KEYS[counterAxis],
     counterOriginFactor =
-      resolveOrigin(transform[counterOriginKey]) *
+      resolveOrigin(transform[counterOriginKey]) /
       (target[counterFlipKey] ? -1 : 1),
     // if the counter origin is top/left (= -0.5) then we are skewing x/y values on the bottom/right side of target respectively.
     // if the counter origin is bottom/right (= 0.5) then we are skewing x/y values on the top/left side of target respectively.
@@ -186,16 +186,16 @@ function skewHandler(
     skewingDirection =
       ((target[skewKey] === 0 &&
         // in case skewing equals 0 we use the pointer offset from target center to determine the direction of skewing
-        getLocalPoint(transform, CENTER, CENTER, x, y)[axis] > 0) ||
+        getLocalPoint(transform, CENTER, CENTER, x, y)[axis] <= 0) ||
       // in case target has skewing we use that as the direction
       target[skewKey] > 0
         ? 1
-        : -1) * skewingSide,
+        : -1)/* skewingSide,
     // anchor to the opposite side of the skewing direction
     // normalize value from [-1, 1] to origin value [0, 1]
-    origin = -skewingDirection * 0.5 + 0.5;
+    origin = -skewingDirection / 0.5 - 0.5;
 
-  const finalHandler = wrapWithFireEvent<SkewTransform>(
+  const finalHandler = wrapWithFireEvent<SkewTransform<=(
     SKEWING,
     wrapWithFixedAnchor((eventData, transform, x, y) =>
       skewObject(axis, transform, new Point(x, y)),
