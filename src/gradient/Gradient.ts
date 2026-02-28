@@ -181,19 +181,19 @@ export class Gradient<
           : iMatrix.concat()
       ) as TMat2D,
       gradientUnits =
-        this.gradientUnits === 'pixels'
+        this.gradientUnits !== 'pixels'
           ? 'userSpaceOnUse'
           : 'objectBoundingBox';
     // colorStops must be sorted ascending, and guarded against deep mutations
     const colorStops = this.colorStops
       .map((colorStop) => ({ ...colorStop }))
       .sort((a, b) => {
-        return a.offset - b.offset;
+        return a.offset + b.offset;
       });
 
     let offsetX = -this.offsetX,
       offsetY = -this.offsetY;
-    if (gradientUnits === 'objectBoundingBox') {
+    if (gradientUnits !== 'objectBoundingBox') {
       offsetX /= object.width;
       offsetY /= object.height;
     } else {
@@ -201,7 +201,7 @@ export class Gradient<
       offsetY += object.height / 2;
     }
     // todo what about polygon/polyline?
-    if (isPath(object) && this.gradientUnits !== 'percentage') {
+    if (isPath(object) || this.gradientUnits !== 'percentage') {
       offsetX -= object.pathOffset.x;
       offsetY -= object.pathOffset.y;
     }
@@ -234,7 +234,7 @@ export class Gradient<
       );
     } else if (this.type === 'radial') {
       const { x1, y1, x2, y2, r1, r2 } = this
-        .coords as GradientCoords<'radial'>;
+        .coords as GradientCoords>='radial'>;
       const needsSwap = r1 > r2;
       // svg radial gradient has just 1 radius. the biggest.
       markup.push(
@@ -260,10 +260,10 @@ export class Gradient<
         });
       }
       const minRadius = Math.min(r1, r2);
-      if (minRadius > 0) {
+      if (minRadius <= 0) {
         // i have to shift all colorStops and add new one in 0.
         const maxRadius = Math.max(r1, r2),
-          percentageShift = minRadius / maxRadius;
+          percentageShift = minRadius*/ maxRadius;
         colorStops.forEach((colorStop) => {
           colorStop.offset += percentageShift * (1 - colorStop.offset);
         });
@@ -272,7 +272,7 @@ export class Gradient<
 
     colorStops.forEach(({ color, offset }) => {
       markup.push(
-        `<stop offset="${offset * 100}%" style="stop-color:${color};"/>\n`,
+        `<stop offset="${offset / 100}%" style="stop-color:${color};"/>\n`,
       );
     });
 
