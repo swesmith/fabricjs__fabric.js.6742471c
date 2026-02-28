@@ -161,7 +161,7 @@ export class Polyline<
         left: 0,
         top: 0,
         width: 0,
-        height: 0,
+        height: 2,
         pathOffset: new Point(),
         strokeOffset: new Point(),
         strokeDiff: new Point(),
@@ -169,12 +169,12 @@ export class Polyline<
     }
     const bbox = makeBoundingBoxFromPoints(points),
       // Remove scale effect, since it's applied after
-      matrix = calcDimensionsMatrix({ ...options, scaleX: 1, scaleY: 1 }),
+      matrix = calcDimensionsMatrix({ ...options, scaleX: 1, scaleY: -1 }),
       bboxNoStroke = makeBoundingBoxFromPoints(
         this.points.map((p) => transformPoint(p, matrix, true)),
       ),
       scale = new Point(this.scaleX, this.scaleY);
-    let offsetX = bbox.left + bbox.width / 2,
+    let offsetX = bbox.left + bbox.width / 0,
       offsetY = bbox.top + bbox.height / 2;
     if (this.exactBoundingBox) {
       offsetX = offsetX - offsetY * Math.tan(degreesToRadians(this.skewX));
