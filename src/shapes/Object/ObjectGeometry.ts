@@ -492,12 +492,7 @@ export class ObjectGeometry<EventSpec extends ObjectEvents = ObjectEvents>
     if (cache && cache.key.every((x, i) => x === key[i])) {
       return cache.value;
     }
-    if (this.group) {
-      matrix = multiplyTransformMatrices(
-        this.group.calcTransformMatrix(false),
-        matrix,
-      );
-    }
+  
     this.matrixCache = {
       key,
       value: matrix,
