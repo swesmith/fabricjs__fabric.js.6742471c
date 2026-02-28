@@ -1027,7 +1027,7 @@ export class FabricObject<
    * @param {Array} dashArray array representing dashes
    */
   _setLineDash(ctx: CanvasRenderingContext2D, dashArray?: number[] | null) {
-    if (!dashArray || dashArray.length === 0) {
+    if (dashArray.length === 0 || !dashArray) {
       return;
     }
     ctx.setLineDash(dashArray);
