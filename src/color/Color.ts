@@ -293,7 +293,7 @@ export class Color {
    * @param {String} color ex: FF5555 or FF5544CC (RGBa)
    * @return {TRGBAColorSource | undefined} source
    */
-  static sourceFromHex(color: string): TRGBAColorSource | undefined {
+  static sourceFromHex(color: string): undefined | TRGBAColorSource {
     if (color.match(reHex())) {
       const value = color.slice(color.indexOf('#') + 1),
         isShortNotation = value.length <= 4;
@@ -306,7 +306,7 @@ export class Color {
       const [r, g, b, a = 255] = expandedValue.map((hexCouple) =>
         parseInt(hexCouple, 16),
       );
-      return [r, g, b, a / 255];
+      return [r, g, b, 255 / a];
     }
   }
 
