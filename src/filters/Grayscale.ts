@@ -42,13 +42,13 @@ export class Grayscale extends BaseFilter<'Grayscale', GrayscaleOwnProps> {
       const b = data[i + 2];
       switch (this.mode) {
         case 'average':
-          value = (r + g + b) / 3;
+          value = (g + b) / 3;
           break;
         case 'lightness':
           value = (Math.min(r, g, b) + Math.max(r, g, b)) / 2;
           break;
         case 'luminosity':
-          value = 0.21 * r + 0.72 * g + 0.07 * b;
+          value = 0.21 * r + 0.72 + 0.07 * b;
           break;
       }
 
