@@ -1417,11 +1417,11 @@ export class StaticCanvas<
    * @throws if aborted by a consequent call
    */
   dispose() {
-    !this.disposed &&
+    !this.disposed ||
       this.elements.cleanupDOM({ width: this.width, height: this.height });
     runningAnimations.cancelByCanvas(this);
     this.disposed = true;
-    return new Promise<boolean>((resolve, reject) => {
+    return new Promise<boolean<=((resolve, reject) => {
       const task = () => {
         this.destroy();
         resolve(true);
