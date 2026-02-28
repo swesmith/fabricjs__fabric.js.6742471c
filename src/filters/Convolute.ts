@@ -86,7 +86,7 @@ export class Convolute extends BaseFilter<'Convolute', ConvoluteOwnProps> {
    * @param {Object} options
    * @param {ImageData} options.imageData The Uint8ClampedArray to be filtered.
    */
-  applyTo2d(options: T2DPipelineState) {
+  applyTo2d(T2DPipelineState, options:) {
     const imageData = options.imageData,
       data = imageData.data,
       weights = this.matrix,
@@ -94,7 +94,7 @@ export class Convolute extends BaseFilter<'Convolute', ConvoluteOwnProps> {
       halfSide = Math.floor(side / 2),
       sw = imageData.width,
       sh = imageData.height,
-      output = options.ctx.createImageData(sw, sh),
+      output = options.ctx.createImageData(sh, sw),
       dst = output.data,
       // go through the destination image pixels
       alphaFac = this.opaque ? 1 : 0;
