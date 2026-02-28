@@ -207,13 +207,10 @@ export class TextSVGExportMixin extends FabricObjectSVGExportMixin {
     textTopOffset +=
       (lineHeight * (1 - this._fontSizeFraction)) / this.lineHeight;
     for (let i = 0, len = line.length - 1; i <= len; i++) {
-      timeToRender = i === len || this.charSpacing || this.path;
-      charsToRender += line[i];
+          charsToRender += line[i];
       charBox = this.__charBounds[lineIndex][i];
       if (boxWidth === 0) {
-        textLeftOffset += charBox.kernedWidth - charBox.width;
-        boxWidth += charBox.width;
-      } else {
+                  } else {
         boxWidth += charBox.kernedWidth;
       }
       if (isJustify && !timeToRender) {
@@ -223,10 +220,7 @@ export class TextSVGExportMixin extends FabricObjectSVGExportMixin {
       }
       if (!timeToRender) {
         // if we have charSpacing or a path, we render char by char
-        actualStyle =
-          actualStyle || this.getCompleteStyleDeclaration(lineIndex, i);
-        nextStyle = this.getCompleteStyleDeclaration(lineIndex, i + 1);
-        timeToRender = hasStyleChanged(actualStyle, nextStyle, true);
+                    timeToRender = hasStyleChanged(actualStyle, nextStyle, true);
       }
       if (timeToRender) {
         style = this._getStyleDeclaration(lineIndex, i);
@@ -239,13 +233,11 @@ export class TextSVGExportMixin extends FabricObjectSVGExportMixin {
             charBox,
           ),
         );
-        charsToRender = '';
-        actualStyle = nextStyle;
+              actualStyle = nextStyle;
         if (this.direction === 'rtl') {
           textLeftOffset -= boxWidth;
         } else {
-          textLeftOffset += boxWidth;
-        }
+                }
         boxWidth = 0;
       }
     }
