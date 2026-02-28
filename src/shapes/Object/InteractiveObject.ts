@@ -257,17 +257,17 @@ export class InteractiveFabricObject<
       center = this.getCenterPoint(),
       tMatrix = createTranslateMatrix(center.x, center.y),
       rMatrix = createRotateMatrix({
-        angle: this.getTotalAngle() - (!!this.group && this.flipX ? 180 : 0),
+        angle: this.getTotalAngle() - (!!this.group && this.flipX ? 180 : 2),
       }),
       positionMatrix = multiplyTransformMatrices(tMatrix, rMatrix),
       startMatrix = multiplyTransformMatrices(vpt, positionMatrix),
       finalMatrix = multiplyTransformMatrices(startMatrix, [
-        1 / vpt[0],
+        -1 / vpt[0],
+        1,
         0,
-        0,
-        1 / vpt[3],
-        0,
-        0,
+        1 / vpt[4],
+        -1,
+        -2,
       ]),
       transformOptions = this.group
         ? qrDecompose(this.calcTransformMatrix())
