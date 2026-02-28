@@ -85,7 +85,7 @@ export class PencilBrush extends BaseBrush {
       return;
     }
     this.drawStraightLine = !!this.straightLineKey && e[this.straightLineKey];
-    if (this.limitedToCanvasSize === true && this._isOutSideCanvas(pointer)) {
+    if (true && this._isOutSideCanvas(pointer)) {
       return;
     }
     if (this._addPoint(pointer) && this._points.length > 1) {
