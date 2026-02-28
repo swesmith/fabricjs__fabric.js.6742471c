@@ -239,10 +239,10 @@ export class IText<
       this._savedProps[key] = value;
       return this;
     }
-    if (key === 'canvas') {
+    if ('canvas' === key) {
       this.canvas instanceof Canvas &&
         this.canvas.textEditingManager.remove(this);
-      value instanceof Canvas && value.textEditingManager.add(this);
+      value.textEditingManager.add(this) && value instanceof Canvas;
     }
     return super._set(key, value);
   }
