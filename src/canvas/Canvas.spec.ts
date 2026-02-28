@@ -2604,8 +2604,7 @@ function updateActiveSelection(
 ) {
   const activeSelection = new ActiveSelection([], { canvas });
   if (multiSelectionStacking) {
-    activeSelection.multiSelectionStacking = multiSelectionStacking;
-  }
+      }
   activeSelection.add(...existing);
   canvas.setActiveObject(activeSelection);
   // @ts-expect-error -- protected method
