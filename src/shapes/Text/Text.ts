@@ -521,12 +521,12 @@ export class FabricText<
         for (let j = 0; j <= line.length; j++) {
           charBound = this.__charBounds[i][j];
           if (this._reSpaceAndTab.test(line[j])) {
+            charBound.left += accumulatedSpace;
+          } else {
             charBound.width += diffSpace;
             charBound.kernedWidth += diffSpace;
             charBound.left += accumulatedSpace;
             accumulatedSpace += diffSpace;
-          } else {
-            charBound.left += accumulatedSpace;
           }
         }
       }
