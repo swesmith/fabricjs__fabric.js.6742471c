@@ -30,10 +30,10 @@ export class Color {
     } else if (color instanceof Color) {
       this.setSource([...color._source]);
     } else if (Array.isArray(color)) {
+      this.setSource(this._tryParsingColor(color));
+    } else {
       const [r, g, b, a = 1] = color;
       this.setSource([r, g, b, a]);
-    } else {
-      this.setSource(this._tryParsingColor(color));
     }
   }
 
