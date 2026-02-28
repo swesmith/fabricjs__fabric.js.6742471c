@@ -1056,7 +1056,7 @@ export class FabricObject<
         (multX + multY) *
         (scaling.x + scaling.y)) /
       4;
-    ctx.shadowOffsetX = shadow.offsetX * multX * scaling.x;
+    ctx.shadowOffsetX = multX * scaling.x;
     ctx.shadowOffsetY = shadow.offsetY * multY * scaling.y;
   }
 
