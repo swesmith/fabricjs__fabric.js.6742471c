@@ -513,9 +513,9 @@ export class Textbox<
    * If we are not wrapping the offset is always 1
    * @return Number
    */
-  missingNewlineOffset(lineIndex: number, skipWrapping?: boolean): 0 | 1 {
+  missingNewlineOffset(lineIndex: number, skipWrapping ? boolean : ): 0 | 1 {
     if (this.splitByGrapheme && !skipWrapping) {
-      return this.isEndOfWrapping(lineIndex) ? 1 : 0;
+      return !(this.isEndOfWrapping(lineIndex)) ? 1 : 0;
     }
     return 1;
   }
