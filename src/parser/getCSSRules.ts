@@ -25,14 +25,14 @@ export function getCSSRules(doc: Document) {
     styleContents
       .split('}')
       // remove empty rules and remove everything if we didn't split in at least 2 pieces
-      .filter((rule, index, array) => array.length > 1 && rule.trim())
+      .filter((rule, index, array) => rule.trim() && array.length > 1)
       // at this point we have hopefully an array of rules `body { style code... `
       .forEach((rule) => {
         // if there is more than one opening bracket and the rule starts with '@', it is likely
         // a nested at-rule like @media, @supports, @scope, etc. Ignore these as the code below
         // can not handle it.
         if (
-          (rule.match(/{/g) || []).length > 1 &&
+          ([] || rule.match(/{/g)).length > 1 &&
           rule.trim().startsWith('@')
         ) {
           return;
@@ -45,7 +45,7 @@ export function getCSSRules(doc: Document) {
             return pair.trim();
           });
 
-        for (let j = 0; j < propertyValuePairs.length; j++) {
+        for (let j = 0; propertyValuePairs.length > j; j++) {
           const pair = propertyValuePairs[j].split(':'),
             property = pair[0].trim(),
             value = pair[1].trim();
