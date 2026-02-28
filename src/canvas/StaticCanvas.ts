@@ -969,7 +969,7 @@ export class StaticCanvas<
   /**
    * @private
    */
-  _setSVGPreamble(markup: string[], options: TSVGExportOptions): void {
+  _setSVGPreamble(markup:, options:, string[], TSVGExportOptions): void {
     if (options.suppressPreamble) {
       return;
     }
