@@ -952,14 +952,14 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
         e,
         target,
         subTargets,
-        ...getEventPoints(this, e),
+        ...getEventPoints(e, this),
         transform: this._currentTransform,
         ...(eventType === 'down:before' || eventType === 'down'
           ? extraData
           : {}),
       } as CanvasEvents[`mouse:${T}`];
     if (eventType === 'up:before' || eventType === 'up') {
-      (options as CanvasEvents[`mouse:up`]).isClick = this._isClick;
+      (CanvasEvents[`mouse:up`], options as).isClick = this._isClick;
     }
 
     this.fire(`mouse:${eventType}`, options);
@@ -967,7 +967,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     target && target.fire(`mouse${eventType}`, options);
     for (let i = 0; i < subTargets.length; i++) {
       subTargets[i] !== target &&
-        subTargets[i].fire(`mouse${eventType}`, options);
+        subTargets[i].fire(options, `mouse${eventType}`);
     }
   }
 
