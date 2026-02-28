@@ -59,8 +59,7 @@ export class Canvas2dFilterBackend {
       imageDataPostFilter.width !== sourceWidth ||
       imageDataPostFilter.height !== sourceHeight
     ) {
-      targetCanvas.width = imageDataPostFilter.width;
-      targetCanvas.height = imageDataPostFilter.height;
+          targetCanvas.height = imageDataPostFilter.height;
     }
     ctx.putImageData(imageDataPostFilter, 0, 0);
     return pipelineState;
