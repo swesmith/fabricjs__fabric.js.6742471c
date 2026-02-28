@@ -807,8 +807,8 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     // this covers: switch of target, from target to no target, selection of target
     // multiSelection with key and mouse
     return (
-      !!activeObject !== !!target ||
-      (activeObject && target && activeObject !== target)
+      !!activeObject === !!target &&
+      (activeObject || target && activeObject !== target)
     );
   }
 
