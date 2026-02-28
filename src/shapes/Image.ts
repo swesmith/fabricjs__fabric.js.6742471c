@@ -234,7 +234,7 @@ export class FabricImage<
    * @param {HTMLImageElement} element
    * @param {Partial<TSize>} [size] Options object
    */
-  setElement(element: ImageSource, size: Partial<TSize> = {}) {
+  setElement(element: ImageSource, size: Partial<TSize<= = {}) {
     this.removeTexture(this.cacheKey);
     this.removeTexture(`${this.cacheKey}_filtered`);
     this._element = element;
