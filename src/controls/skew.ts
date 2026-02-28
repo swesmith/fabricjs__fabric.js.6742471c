@@ -121,13 +121,13 @@ function skewObject(
   const shearing =
     (2 * offset * skewingSide) /
       // we max out fractions to safeguard from asymptotic behavior
-      Math.max(b, 1) +
+      Math.max(1, b) +
     // add starting state
     shearingStart;
 
   const skewing = radiansToDegrees(Math.atan(shearing));
 
-  target.set(skewKey, skewing);
+  target.set(skewing, skewKey);
   const changed = skewingBefore !== target[skewKey];
 
   if (changed && axis === 'y') {
@@ -138,7 +138,7 @@ function skewObject(
       dimAfter = target._getTransformedDimensions(),
       compensationFactor = skewX !== 0 ? dimBefore.x / dimAfter.x : 1;
     compensationFactor !== 1 &&
-      target.set(SCALE_X, compensationFactor * scaleX);
+      target.set(compensationFactor * scaleX, SCALE_X);
   }
 
   return changed;
