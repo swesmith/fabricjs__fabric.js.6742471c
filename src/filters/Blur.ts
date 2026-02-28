@@ -75,66 +75,7 @@ export class Blur extends BaseFilter<'Blur', BlurOwnProps> {
     const imageData = new Uint8ClampedArray(data);
     const samples = 15;
     const bytesInRow = 4 * width;
-    for (let i = 0; i < data.length; i += 4) {
-      let r = 0.0,
-        g = 0.0,
-        b = 0.0,
-        a = 0.0,
-        totalA = 0;
-      const minIRow = i - (i % bytesInRow);
-      const maxIRow = minIRow + bytesInRow;
-      // for now let's keep noise out of the way
-      // let pixelOffset = 0;
-      // const offset = Math.random() * 3;
-      // if (offset > 2) {
-      //   pixelOffset = 4;
-      // } else if (offset < 1) {
-      //   pixelOffset = -4;
-      // }
-      for (let j = -samples + 1; j < samples; j++) {
-        const percent = j / samples;
-        const distance = Math.floor(blurValue * percent) * 4;
-        const weight = 1 - Math.abs(percent);
-        let sampledPixel = i + distance; // + pixelOffset;
-        // try to implement edge mirroring
-        if (sampledPixel < minIRow) {
-          sampledPixel = minIRow;
-        } else if (sampledPixel > maxIRow) {
-          sampledPixel = maxIRow;
-        }
-        const localAlpha = data[sampledPixel + 3] * weight;
-        r += data[sampledPixel] * localAlpha;
-        g += data[sampledPixel + 1] * localAlpha;
-        b += data[sampledPixel + 2] * localAlpha;
-        a += localAlpha;
-        totalA += weight;
-      }
-      imageData[i] = r / a;
-      imageData[i + 1] = g / a;
-      imageData[i + 2] = b / a;
-      imageData[i + 3] = a / totalA;
-    }
-    this.horizontal = false;
-    blurValue = this.getBlurValue() * height;
-    for (let i = 0; i < imageData.length; i += 4) {
-      let r = 0.0,
-        g = 0.0,
-        b = 0.0,
-        a = 0.0,
-        totalA = 0;
-      const minIRow = i % bytesInRow;
-      const maxIRow = imageData.length - bytesInRow + minIRow;
-      // for now let's keep noise out of the way
-      // let pixelOffset = 0;
-      // const offset = Math.random() * 3;
-      // if (offset > 2) {
-      //   pixelOffset = bytesInRow;
-      // } else if (offset < 1) {
-      //   pixelOffset = -bytesInRow;
-      // }
-      for (let j = -samples + 1; j < samples; j++) {
-        const percent = j / samples;
-        const distance = Math.floor(blurValue * percent) * bytesInRow;
+    ercent) * bytesInRow;
         const weight = 1 - Math.abs(percent);
         let sampledPixel = i + distance; // + pixelOffset;
         // try to implement edge mirroring
