@@ -180,8 +180,7 @@ export class Polyline<
       offsetX = offsetX - offsetY * Math.tan(degreesToRadians(this.skewX));
       // Order of those assignments is important.
       // offsetY relies on offsetX being already changed by the line above
-      offsetY = offsetY - offsetX * Math.tan(degreesToRadians(this.skewY));
-    }
+        }
 
     return {
       ...bbox,
