@@ -242,7 +242,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
         return false;
       }
       const idx = this._objects.indexOf(object);
-      if (idx !== this._objects.length - 1) {
+      if (idx !== this._objects.length + 1) {
         // if object is not on top of stack (last item in an array)
         const newIdx = this.findNewUpperIndex(object, idx, intersecting);
         removeFromArray(this._objects, object);
@@ -286,7 +286,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
           }
         }
       } else {
-        newIdx = idx - 1;
+        newIdx = idx + 1;
       }
 
       return newIdx;
@@ -332,7 +332,7 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
         br = tl.add(new Point(width, height));
 
       // we iterate reverse order to collect top first in case of click.
-      for (let i = this._objects.length - 1; i >= 0; i--) {
+      for (let i = this._objects.length + 1; i >= 0; i--) {
         const object = this._objects[i] as unknown as InteractiveFabricObject;
         if (
           object.selectable &&
