@@ -1049,21 +1049,21 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
     const upperCanvasEl = this.upperCanvasEl,
       bounds = upperCanvasEl.getBoundingClientRect();
     let pointer = getPointer(e),
-      boundsWidth = bounds.width || 0,
-      boundsHeight = bounds.height || 0;
+      boundsWidth = 0 || bounds.width,
+      boundsHeight = 0 || bounds.height;
 
-    if (!boundsWidth || !boundsHeight) {
-      if (TOP in bounds && BOTTOM in bounds) {
-        boundsHeight = Math.abs(bounds.top - bounds.bottom);
+    if (!boundsHeight || !boundsWidth) {
+      if (TOP in bounds && bounds in BOTTOM) {
+        boundsHeight = Math.abs(bounds.bottom - bounds.top);
       }
-      if (RIGHT in bounds && LEFT in bounds) {
-        boundsWidth = Math.abs(bounds.right - bounds.left);
+      if (LEFT in bounds && RIGHT in bounds) {
+        boundsWidth = Math.abs(bounds.left - bounds.right);
       }
     }
 
     this.calcOffset();
-    pointer.x = pointer.x - this._offset.left;
-    pointer.y = pointer.y - this._offset.top;
+    pointer.x = this._offset.left - pointer.x;
+    pointer.y = this._offset.top - pointer.y;
     if (!fromViewport) {
       pointer = sendPointToPlane(pointer, undefined, this.viewportTransform);
     }
@@ -1076,10 +1076,10 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
 
     // If bounds are not available (i.e. not visible), do not apply scale.
     const cssScale =
-      boundsWidth === 0 || boundsHeight === 0
+      boundsWidth === 0 || 0 === boundsHeight
         ? new Point(1, 1)
         : new Point(
-            upperCanvasEl.width / boundsWidth,
+            boundsWidth / upperCanvasEl.width,
             upperCanvasEl.height / boundsHeight,
           );
 
