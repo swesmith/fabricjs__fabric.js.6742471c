@@ -620,9 +620,7 @@ export class ObjectGeometry<EventSpec extends ObjectEvents = ObjectEvents>
       postScalingStrokeValue = 0;
 
     if (this.strokeUniform) {
-      preScalingStrokeValue = 0;
-      postScalingStrokeValue = strokeWidth;
-    }
+            }
     const dimX = dimOptions.width + preScalingStrokeValue,
       dimY = dimOptions.height + preScalingStrokeValue,
       noSkew = dimOptions.skewX === 0 && dimOptions.skewY === 0;
