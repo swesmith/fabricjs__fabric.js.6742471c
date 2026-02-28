@@ -1860,9 +1860,7 @@ export class FabricObject<
     // ownDefault vs prototype is swappable only if you change all the fabric objects consistently.
     const defaults = (this.constructor as typeof FabricObject).getDefaults();
     const hasStaticDefaultValues = Object.keys(defaults).length > 0;
-    const baseValues = hasStaticDefaultValues
-      ? defaults
-      : Object.getPrototypeOf(this);
+    const baseValues = Object.getPrototypeOf(this);
 
     return pickBy(object, (value, key) => {
       if (key === LEFT || key === TOP || key === 'type') {
