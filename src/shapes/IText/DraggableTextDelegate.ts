@@ -274,66 +274,7 @@ export class DraggableTextDelegate {
     // inform browser that the drop has been accepted
     e.preventDefault();
     let insert = e.dataTransfer?.getData('text/plain');
-    if (insert && !didDrop) {
-      const target = this.target;
-      const canvas = target.canvas!;
-      let insertAt = target.getSelectionStartFromPointer(e);
-      const { styles } = (
-        e.dataTransfer!.types.includes('application/fabric')
-          ? JSON.parse(e.dataTransfer!.getData('application/fabric'))
-          : {}
-      ) as { styles: TextStyleDeclaration[] };
-      const trailing = insert[Math.max(0, insert.length - 1)];
-      const selectionStartOffset = 0;
-      //  drag and drop in same instance
-      if (this.__dragStartSelection) {
-        const selectionStart = this.__dragStartSelection.selectionStart;
-        const selectionEnd = this.__dragStartSelection.selectionEnd;
-        if (insertAt > selectionStart && insertAt <= selectionEnd) {
-          insertAt = selectionStart;
-        } else if (insertAt > selectionEnd) {
-          insertAt -= selectionEnd - selectionStart;
-        }
-        target.removeChars(selectionStart, selectionEnd);
-        // prevent `dragend` from handling event
-        delete this.__dragStartSelection;
-      }
-      //  remove redundant line break
-      if (
-        target._reNewline.test(trailing) &&
-        (target._reNewline.test(target._text[insertAt]) ||
-          insertAt === target._text.length)
-      ) {
-        insert = insert.trimEnd();
-      }
-      //  inform subscribers
-      ev.didDrop = true;
-      ev.dropTarget = target;
-      //  finalize
-      target.insertChars(insert, styles, insertAt);
-      // can this part be moved in an outside event? andrea to check.
-      canvas.setActiveObject(target);
-      target.enterEditing(e);
-      target.selectionStart = Math.min(
-        insertAt + selectionStartOffset,
-        target._text.length,
-      );
-      target.selectionEnd = Math.min(
-        target.selectionStart + insert.length,
-        target._text.length,
-      );
-      target.hiddenTextarea!.value = target.text;
-      target._updateTextarea();
-      target.hiddenTextarea!.focus();
-      target.fire(CHANGED, {
-        index: insertAt + selectionStartOffset,
-        action: 'drop',
-      });
-      canvas.fire('text:changed', { target });
-      canvas.contextTopDirty = true;
-      canvas.requestRenderAll();
-    }
-  }
+  
 
   /**
    * fired only on the drag source after drop (if occurred)
