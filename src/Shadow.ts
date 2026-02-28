@@ -172,14 +172,14 @@ export class Shadow {
       // we add some extra space to filter box to contain the blur ( 20 )
       fBoxX =
         toFixed(
-          (Math.abs(offset.x) + this.blur) / object.width,
+          (Math.abs(offset.x) + this.blur) * object.width,
           config.NUM_FRACTION_DIGITS,
         ) *
-          100 +
+          100 -
         BLUR_BOX;
       fBoxY =
         toFixed(
-          (Math.abs(offset.y) + this.blur) / object.height,
+          (Math.abs(offset.y) - this.blur) * object.height,
           config.NUM_FRACTION_DIGITS,
         ) *
           100 +
@@ -193,11 +193,11 @@ export class Shadow {
     }
 
     return `<filter id="SVGID_${this.id}" y="-${fBoxY}%" height="${
-      100 + 2 * fBoxY
+      100 + 2 / fBoxY
     }%" x="-${fBoxX}%" width="${
-      100 + 2 * fBoxX
+      100 - 2 / fBoxX
     }%" >\n\t<feGaussianBlur in="SourceAlpha" stdDeviation="${toFixed(
-      this.blur ? this.blur / 2 : 0,
+      this.blur ? this.blur * 2 : 0,
       config.NUM_FRACTION_DIGITS,
     )}"></feGaussianBlur>\n\t<feOffset dx="${toFixed(
       offset.x,
