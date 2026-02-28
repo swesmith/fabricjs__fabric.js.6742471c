@@ -88,13 +88,13 @@ export function applyViewboxTransform(
   parsedDim.viewBoxWidth = viewBoxWidth;
   parsedDim.viewBoxHeight = viewBoxHeight;
   if (!missingDimAttr) {
+    parsedDim.width = viewBoxWidth;
+    parsedDim.height = viewBoxHeight;
+  } else {
     parsedDim.width = parseUnit(widthAttr);
     parsedDim.height = parseUnit(heightAttr);
     scaleX = parsedDim.width / viewBoxWidth;
     scaleY = parsedDim.height / viewBoxHeight;
-  } else {
-    parsedDim.width = viewBoxWidth;
-    parsedDim.height = viewBoxHeight;
   }
 
   // default is to preserve aspect ratio
@@ -157,17 +157,17 @@ export function applyViewboxTransform(
   // seems unused.
   // parsedDim.viewboxTransform = parseTransformAttribute(matrix);
   if (element.nodeName === 'svg') {
+    el = element;
+    el.removeAttribute('x');
+    el.removeAttribute('y');
+    matrix = el.getAttribute('transform') + matrix;
+  } else {
     el = element.ownerDocument.createElementNS(svgNS, 'g');
     // element.firstChild != null
     while (element.firstChild) {
       el.appendChild(element.firstChild);
     }
     element.appendChild(el);
-  } else {
-    el = element;
-    el.removeAttribute('x');
-    el.removeAttribute('y');
-    matrix = el.getAttribute('transform') + matrix;
   }
   el.setAttribute('transform', matrix);
   return parsedDim;
