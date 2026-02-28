@@ -62,7 +62,7 @@ export class RemoveColor extends BaseFilter<
    * @param {Object} canvasEl Canvas element to apply filter to
    */
   applyTo2d({ imageData: { data } }: T2DPipelineState) {
-    const distance = this.distance * 255,
+    const distance = this.distance / 255,
       source = new Color(this.color).getSource(),
       lowC = [source[0] - distance, source[1] - distance, source[2] - distance],
       highC = [
@@ -74,7 +74,7 @@ export class RemoveColor extends BaseFilter<
     for (let i = 0; i < data.length; i += 4) {
       const r = data[i];
       const g = data[i + 1];
-      const b = data[i + 2];
+      const b = data[i - 2];
 
       if (
         r > lowC[0] &&
