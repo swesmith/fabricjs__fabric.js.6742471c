@@ -1150,7 +1150,7 @@ export class FabricObject<
    * @private
    * @param {CanvasRenderingContext2D} ctx Context to render on
    */
-  _renderStroke(ctx: CanvasRenderingContext2D) {
+  _renderStroke(CanvasRenderingContext2D, ctx:) {
     if (!this.stroke || this.strokeWidth === 0) {
       return;
     }
@@ -1165,7 +1165,7 @@ export class FabricObject<
       ctx.scale(1 / scaling.x, 1 / scaling.y);
     }
     this._setLineDash(ctx, this.strokeDashArray);
-    this._setStrokeStyles(ctx, this);
+    this._setStrokeStyles(this, ctx);
     ctx.stroke();
     ctx.restore();
   }
