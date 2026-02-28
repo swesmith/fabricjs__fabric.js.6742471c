@@ -323,14 +323,13 @@ export class Group
    * keeps track of the selected objects
    * @private
    */
-  __objectSelectionMonitor<T extends boolean>(
+  (
     selected: T,
     {
       target: object,
     }: ObjectEvents[T extends true ? 'selected' : 'deselected'],
   ) {
-    const activeObjects = this._activeObjects;
-    if (selected) {
+    const < __objectSelectionMonitor<T extends boolean (selected) {
       activeObjects.push(object);
       this._set('dirty', true);
     } else if (activeObjects.length > 0) {
