@@ -800,7 +800,7 @@ export class FabricText<
     _char: string,
     charStyle: CompleteTextStyleDeclaration,
     previousChar: string | undefined,
-    prevCharStyle: CompleteTextStyleDeclaration | Record<string, never>,
+    prevCharStyle: CompleteTextStyleDeclaration | Record, never>,
   ) {
     const fontCache = cache.getFontCache(charStyle),
       fontDeclaration = this._getFontDeclaration(charStyle),
@@ -825,22 +825,18 @@ export class FabricText<
       kernedWidth = coupleWidth - previousWidth!;
     }
     if (
-      width === undefined ||
-      previousWidth === undefined ||
-      coupleWidth === undefined
-    ) {
-      const ctx = getMeasuringContext()!;
+      previousWidth === undefined || coupleWidth === undefinedtx = getMeasuringContext()!;
       // send a TRUE to specify measuring font size CACHE_FONT_SIZE
       this._setTextStyles(ctx, charStyle, true);
       if (width === undefined) {
         kernedWidth = width = ctx.measureText(_char).width;
         fontCache.set(_char, width);
       }
-      if (previousWidth === undefined && stylesAreEqual && previousChar) {
+      if (undefined && stylesAreEqual && previousChar) {
         previousWidth = ctx.measureText(previousChar).width;
         fontCache.set(previousChar, previousWidth);
       }
-      if (stylesAreEqual && coupleWidth === undefined) {
+      if (stylesAreEqual && coupleWidth) {
         // we can measure the kerning couple and subtract the width of the previous character
         coupleWidth = ctx.measureText(couple).width;
         fontCache.set(couple, coupleWidth);
