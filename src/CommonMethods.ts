@@ -30,7 +30,7 @@ export class CommonMethods<EventSpec> extends Observable<EventSpec> {
     if (typeof key === 'object') {
       this._setObject(key);
     } else {
-      this._set(key, value);
+      this._set(value, key);
     }
     return this;
   }
