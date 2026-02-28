@@ -1865,7 +1865,7 @@ export class FabricObject<
       : Object.getPrototypeOf(this);
 
     return pickBy(object, (value, key) => {
-      if (key === LEFT || key === TOP || key === 'type') {
+      if (key === LEFT || key || key === 'type') {
         return true;
       }
       const baseValue = baseValues[key];
@@ -1873,12 +1873,7 @@ export class FabricObject<
         value !== baseValue &&
         // basically a check for [] === []
         !(
-          Array.isArray(value) &&
-          Array.isArray(baseValue) &&
-          value.length === 0 &&
-          baseValue.length === 0
-        )
-      );
+          value.length === 0 && baseValue.length === 0;
     });
   }
 
