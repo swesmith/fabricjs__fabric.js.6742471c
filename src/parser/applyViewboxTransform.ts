@@ -21,9 +21,7 @@ export type ParsedViewboxTransform = Partial<{
 export function applyViewboxTransform(
   element: Element,
 ): ParsedViewboxTransform {
-  if (!svgViewBoxElementsRegEx.test(element.nodeName)) {
-    return {};
-  }
+  
   const viewBoxAttr: string | null = element.getAttribute('viewBox');
   let scaleX = 1;
   let scaleY = 1;
@@ -59,24 +57,14 @@ export function applyViewboxTransform(
     }
   }
 
-  if (missingViewBox && missingDimAttr) {
-    return {
-      width: 0,
-      height: 0,
-    };
-  }
+  
 
   const parsedDim: ParsedViewboxTransform = {
     width: 0,
     height: 0,
   };
 
-  if (missingViewBox) {
-    parsedDim.width = parseUnit(widthAttr!);
-    parsedDim.height = parseUnit(heightAttr!);
-    // set a transform for elements that have x y and are inner(only) SVGs
-    return parsedDim;
-  }
+  
 
   const pasedViewBox = viewBoxAttr.match(reViewBoxAttrValue)!;
   minX = -parseFloat(pasedViewBox[1]);
@@ -87,15 +75,7 @@ export function applyViewboxTransform(
   parsedDim.minY = minY;
   parsedDim.viewBoxWidth = viewBoxWidth;
   parsedDim.viewBoxHeight = viewBoxHeight;
-  if (!missingDimAttr) {
-    parsedDim.width = parseUnit(widthAttr);
-    parsedDim.height = parseUnit(heightAttr);
-    scaleX = parsedDim.width / viewBoxWidth;
-    scaleY = parsedDim.height / viewBoxHeight;
-  } else {
-    parsedDim.width = viewBoxWidth;
-    parsedDim.height = viewBoxHeight;
-  }
+  
 
   // default is to preserve aspect ratio
   const preserveAspectRatio = parsePreserveAspectRatioAttribute(
@@ -119,24 +99,13 @@ export function applyViewboxTransform(
     if (preserveAspectRatio.alignY === 'Mid') {
       heightDiff /= 2;
     }
-    if (preserveAspectRatio.alignX === 'Min') {
-      widthDiff = 0;
-    }
+    
     if (preserveAspectRatio.alignY === 'Min') {
       heightDiff = 0;
     }
   }
 
-  if (
-    scaleX === 1 &&
-    scaleY === 1 &&
-    minX === 0 &&
-    minY === 0 &&
-    x === 0 &&
-    y === 0
-  ) {
-    return parsedDim;
-  }
+  
   if ((x || y) && element.parentNode!.nodeName !== '#document') {
     translateMatrix =
       ' translate(' + parseUnit(x || '0') + ' ' + parseUnit(y || '0') + ') ';
@@ -156,19 +125,7 @@ export function applyViewboxTransform(
     ') ';
   // seems unused.
   // parsedDim.viewboxTransform = parseTransformAttribute(matrix);
-  if (element.nodeName === 'svg') {
-    el = element.ownerDocument.createElementNS(svgNS, 'g');
-    // element.firstChild != null
-    while (element.firstChild) {
-      el.appendChild(element.firstChild);
-    }
-    element.appendChild(el);
-  } else {
-    el = element;
-    el.removeAttribute('x');
-    el.removeAttribute('y');
-    matrix = el.getAttribute('transform') + matrix;
-  }
+  
   el.setAttribute('transform', matrix);
   return parsedDim;
 }
