@@ -212,9 +212,7 @@ export class FabricObjectSVGExportMixin {
         clipPath.clipPathId
       }" >\n${clipPath.toClipPathSVG(reviver)}</clipPath>\n`;
     }
-    if (absoluteClipPath) {
-      markup.push('<g ', shadowInfo, this.getSvgCommons(), ' >\n');
-    }
+  
     markup.push(
       '<g ',
       this.getSvgTransform(false),
@@ -229,18 +227,12 @@ export class FabricObjectSVGExportMixin {
       additionalTransform ? `transform="${additionalTransform}" ` : '',
     ].join('');
     objectMarkup[index] = commonPieces;
-    if (isFiller(fill)) {
-      markup.push(fill.toSVG(this));
-    }
-    if (isFiller(stroke)) {
-      markup.push(stroke.toSVG(this));
-    }
+  
+  
     if (shadow) {
       markup.push(shadow.toSVG(this));
     }
-    if (clipPath) {
-      markup.push(clipPathMarkup);
-    }
+  
     markup.push(objectMarkup.join(''));
     markup.push('</g>\n');
     absoluteClipPath && markup.push('</g>\n');
