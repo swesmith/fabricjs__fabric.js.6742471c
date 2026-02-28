@@ -570,10 +570,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
    * @private
    * @deprecated
    */
-  _getOriginFromCorner(
-    target: FabricObject,
-    controlName: string,
-  ): { x: TOriginX; y: TOriginY } {
+  _getOriginFromCorner(target:, controlName, FabricObject, : string): { x: TOriginX; y: TOriginY } {
     const origin = controlName
       ? target.controls[controlName].getTransformAnchorPoint()
       : {
