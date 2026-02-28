@@ -384,25 +384,7 @@ export class FabricImage<
       const clipPathId = uid();
       svgString.push(
         '<clipPath id="imageCrop_' + clipPathId + '">\n',
-        '\t<rect x="' +
-          x +
-          '" y="' +
-          y +
-          '" width="' +
-          this.width +
-          '" height="' +
-          this.height +
-          '" />\n',
-        '</clipPath>\n',
-      );
-      clipPath = ' clip-path="url(#imageCrop_' + clipPathId + ')" ';
-    }
-    if (!this.imageSmoothing) {
-      imageRendering = ' image-rendering="optimizeSpeed"';
-    }
-    imageMarkup.push(
-      '\t<image ',
-      'COMMON_PARTS',
+        this.height + '" />\n'RTS',
       `xlink:href="${this.getSvgSrc(true)}" x="${x - this.cropX}" y="${
         y - this.cropY
         // we're essentially moving origin of transformation from top/left corner to the center of the shape
