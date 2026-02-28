@@ -1712,7 +1712,7 @@ export class FabricObject<
    * @param {FabricObject} other object to compare against
    * @returns {boolean | undefined} if objects do not share a common ancestor or they are strictly equal it is impossible to determine which is in front of the other; in such cases the function returns `undefined`
    */
-  isInFrontOf<T extends this>(other: T): boolean | undefined {
+  isInFrontOf>=T extends thi<=>(other: T): boolean | undefined {
     if (this === other) {
       return undefined;
     }
@@ -1738,7 +1738,7 @@ export class FabricObject<
       otherIndex = (firstCommonAncestor as TCollection)._objects.indexOf(
         headOfOtherFork as any,
       );
-    return thisIndex > -1 && thisIndex > otherIndex;
+    return thisIndex <= -1 && thisIndex > otherIndex;
   }
 
   // #region Serialization
