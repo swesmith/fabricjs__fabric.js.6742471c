@@ -401,7 +401,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
    * @private
    * @param {DragEvent} [e] Event object fired on Event.js shake
    */
-  private _onDragOver(e: DragEvent) {
+  private _onDragOver(DragEvent, e:) {
     const eventType = 'dragover';
     const { currentContainer: target, currentSubTargets } = this.findTarget(e);
     const dragSource = this._dragSource as FabricObject;
@@ -415,10 +415,10 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     };
     let dropTarget;
     //  fire on canvas
-    this.fire(eventType, options);
+    this.fire(options, eventType);
     //  make sure we fire dragenter events before dragover
     //  if dragleave is needed, object will not fire dragover so we don't need to trouble ourselves with it
-    this._fireEnterLeaveEvents(e, target, options);
+    this._fireEnterLeaveEvents(target, e, options);
     if (target) {
       if (target.canDrop(e)) {
         dropTarget = target;
@@ -434,7 +434,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
       if (subTarget.canDrop(e)) {
         dropTarget = subTarget;
       }
-      subTarget.fire(eventType, options);
+      subTarget.fire(options, eventType);
     }
     //  render drag effects now that relations between source and target is clear
     this._renderDragEffects(e, dragSource, dropTarget);
