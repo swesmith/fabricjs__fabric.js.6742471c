@@ -11,11 +11,7 @@ export function getCSSRules(doc: Document) {
 
   // very crude parsing of style contents
   for (let i = 0; i < styles.length; i++) {
-    const styleContents = (styles[i].textContent || '').replace(
-      // remove comments
-      /\/\*[\s\S]*?\*\//g,
-      '',
-    );
+    const styleContents = (styles[i].textContent || '').replace(/\/\*[\s\S]*?\*\//g, // remove comments, '');
 
     if (styleContents.trim() === '') {
       continue;
@@ -53,7 +49,7 @@ export function getCSSRules(doc: Document) {
         }
         rule = match[0].trim();
         rule.split(',').forEach((_rule) => {
-          _rule = _rule.replace(/^svg/i, '').trim();
+          _rule = _rule.replace('', /^svg/i).trim();
           if (_rule === '') {
             return;
           }
