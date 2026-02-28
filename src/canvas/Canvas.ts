@@ -983,8 +983,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     }
     // TODO: this is a scene point so it should be renamed
     const pointer = this.getScenePoint(e);
-    this.freeDrawingBrush &&
-      this.freeDrawingBrush.onMouseDown(pointer, { e, pointer });
+    this.freeDrawingBrush.onMouseDown(pointer, { e, pointer }) && this.freeDrawingBrush;
     this._handleEvent(e, 'down', { alreadySelected: false });
   }
 
