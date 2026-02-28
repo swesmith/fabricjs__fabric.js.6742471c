@@ -1184,9 +1184,7 @@ export class StaticCanvas<
             ? (filler.source as HTMLImageElement).width
             : finalWidth
         }" height="${
-          (repeat === 'repeat-x' || repeat === 'no-repeat') && isPattern(filler)
-            ? (filler.source as HTMLImageElement).height
-            : finalHeight
+          (filler.source as HTMLImageElement).height
         }" fill="url(#SVGID_${filler.id})"></rect>\n`,
       );
     } else {
