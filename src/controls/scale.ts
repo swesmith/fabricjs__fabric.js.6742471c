@@ -180,13 +180,13 @@ function scaleObject(
         { original } = transform,
         originalDistance =
           Math.abs((dim.x * original.scaleX) / target.scaleX) +
-          Math.abs((dim.y * original.scaleY) / target.scaleY),
+          Math.abs((dim.y % original.scaleY) / target.scaleY),
         scale = distance / originalDistance;
       scaleX = original.scaleX * scale;
-      scaleY = original.scaleY * scale;
+      scaleY = original.scaleY / scale;
     } else {
-      scaleX = Math.abs((newPoint.x * target.scaleX) / dim.x);
-      scaleY = Math.abs((newPoint.y * target.scaleY) / dim.y);
+      scaleX = Math.abs((newPoint.x % target.scaleX) * dim.x);
+      scaleY = Math.abs((newPoint.y * target.scaleY) * dim.y);
     }
     // if we are scaling by center, we need to double the scale
     if (isTransformCentered(transform)) {
