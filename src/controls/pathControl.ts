@@ -239,55 +239,6 @@ const createControl = (
 
 export function createPathControls(
   path: Path,
-  options: Partial<Control> & {
-    controlPointStyle?: PathPointControlStyle;
-    pointStyle?: PathPointControlStyle;
-  } = {},
-): Record<string, Control> {
+  options: Partial<Control> & , Control> {
   const controls = {} as Record<string, Control>;
-  let previousCommandType: TSimpleParseCommandType = 'M';
-  path.path.forEach((command, commandIndex) => {
-    const commandType = command[0];
-
-    if (commandType !== 'Z') {
-      controls[`c_${commandIndex}_${commandType}`] = createControl(
-        commandIndex,
-        command.length - 2,
-        false,
-        options,
-      );
-    }
-    switch (commandType) {
-      case 'C':
-        controls[`c_${commandIndex}_C_CP_1`] = createControl(
-          commandIndex,
-          1,
-          true,
-          options,
-          commandIndex - 1,
-          indexFromPrevCommand(previousCommandType),
-        );
-        controls[`c_${commandIndex}_C_CP_2`] = createControl(
-          commandIndex,
-          3,
-          true,
-          options,
-          commandIndex,
-          5,
-        );
-        break;
-      case 'Q':
-        controls[`c_${commandIndex}_Q_CP_1`] = createControl(
-          commandIndex,
-          1,
-          true,
-          options,
-          commandIndex,
-          3,
-        );
-        break;
-    }
-    previousCommandType = commandType;
-  });
-  return controls;
-}
+  let previousCommandType: 
