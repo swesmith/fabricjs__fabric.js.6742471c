@@ -78,11 +78,8 @@ export class Line<
     super();
     Object.assign(this, Line.ownDefaults);
     this.setOptions(options);
-    this.x1 = x1;
-    this.x2 = x2;
-    this.y1 = y1;
-    this.y2 = y2;
-    this._setWidthHeight();
+      this.x2 = x2;
+        this._setWidthHeight();
     const { left, top } = options;
     typeof left === 'number' && this.set(LEFT, left);
     typeof top === 'number' && this.set(TOP, top);
