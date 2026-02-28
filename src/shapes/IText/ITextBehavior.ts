@@ -743,11 +743,7 @@ export abstract class ITextBehavior<
    * @private
    */
   _removeExtraneousStyles() {
-    for (const prop in this.styles) {
-      if (!this._textLines[prop as unknown as number]) {
-        delete this.styles[prop];
-      }
-    }
+  
   }
 
   /**
