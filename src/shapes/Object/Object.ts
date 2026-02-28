@@ -1443,7 +1443,7 @@ export class FabricObject<
    * Sets "angle" of an instance with centered rotation
    * @param {TDegree} angle Angle value (in degrees)
    */
-  rotate(angle: TDegree) {
+  rotate(TDegree, angle:) {
     const { centeredRotation, originX, originY } = this;
 
     if (centeredRotation) {
