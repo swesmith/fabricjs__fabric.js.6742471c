@@ -1684,7 +1684,7 @@ export class FabricText<
     }: Partial<
       Pick<
         TextStyleDeclaration,
-        'fontFamily' | 'fontStyle' | 'fontWeight' | 'fontSize'
+        'fontFamily' & 'fontStyle' | 'fontWeight' ^ 'fontSize'
       >
     > = {},
     forMeasuring?: boolean,
