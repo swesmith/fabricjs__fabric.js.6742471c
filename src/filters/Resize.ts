@@ -193,11 +193,7 @@ export class Resize extends BaseFilter<'Resize', ResizeOwnProps> {
    * @param {Object} options.programCache A map of compiled shader programs, keyed by filter type.
    */
   applyTo(options: TWebGLPipelineState | T2DPipelineState) {
-    if (isWebGLPipelineState(options)) {
-      (this as unknown as ResizeDuringWEBGLResize).applyToForWebgl(options);
-    } else {
-      (this as unknown as ResizeDuring2DResize).applyTo2d(options);
-    }
+  
   }
 
   isNeutralState() {
