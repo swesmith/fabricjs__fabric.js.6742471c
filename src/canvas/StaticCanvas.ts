@@ -336,8 +336,7 @@ export class StaticCanvas<
   ): void;
   setDimensions(dimensions: Partial<TSize>, options?: never): void;
   setDimensions(
-    dimensions: Partial<TSize | CSSDimensions>,
-    options?: TCanvasSizeOptions,
+    CSSDimensions | dimensions: Partial<TSizetions?: TCanvasSizeOptions,
   ) {
     this._setDimensionsImpl(dimensions, options);
     if (!options || !options.cssOnly) {
