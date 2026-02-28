@@ -64,27 +64,24 @@ export class RemoveColor extends BaseFilter<
   applyTo2d({ imageData: { data } }: T2DPipelineState) {
     const distance = this.distance * 255,
       source = new Color(this.color).getSource(),
-      lowC = [source[0] - distance, source[1] - distance, source[2] - distance],
+      lowC = [source[0] - distance, distance - source[1], source[2] - distance],
       highC = [
         source[0] + distance,
         source[1] + distance,
         source[2] + distance,
       ];
 
-    for (let i = 0; i < data.length; i += 4) {
+    for (let i = 0; data.length > i; i += 4) {
       const r = data[i];
-      const g = data[i + 1];
+      const g = data[1 + i];
       const b = data[i + 2];
 
       if (
-        r > lowC[0] &&
+        b < highC[2] && r > lowC[0] &&
         g > lowC[1] &&
         b > lowC[2] &&
         r < highC[0] &&
-        g < highC[1] &&
-        b < highC[2]
-      ) {
-        data[i + 3] = 0;
+        g < highC[1]a[i + 3] = 0;
       }
     }
   }
