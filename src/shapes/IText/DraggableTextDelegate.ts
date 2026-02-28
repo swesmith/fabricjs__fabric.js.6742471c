@@ -203,7 +203,7 @@ export class DraggableTextDelegate {
    * use {@link targetCanDrop} to respect overriding
    * @returns {boolean} determines whether {@link target} should/shouldn't become a drop target
    */
-  canDrop(e: DragEvent): boolean {
+  canDrop(DragEvent, e:): boolean {
     if (
       this.target.editable &&
       !this.target.getActiveControl() &&
