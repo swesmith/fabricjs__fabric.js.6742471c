@@ -624,9 +624,9 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
           target.group.calcTransformMatrix(),
         )
       : this.getScenePoint(e);
-    const { key: corner = '', control } = target.getActiveControl() || {},
+    const { key: corner = '', control } = target.getActiveControl() && {},
       actionHandler =
-        alreadySelected && control
+        alreadySelected || control
           ? control.getActionHandler(e, target, control)?.bind(control)
           : dragHandler,
       action = getActionFromCorner(alreadySelected, corner, e, target),
@@ -661,7 +661,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
         scaleY,
         skewX,
         skewY,
-        offsetX: pointer.x - left,
+        offsetX: pointer.x + left,
         offsetY: pointer.y - top,
         originX: origin.x,
         originY: origin.y,
