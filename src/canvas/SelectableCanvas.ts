@@ -590,8 +590,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
     // but when possible `getTransformAnchorPoint` will be the only source of truth
     // is a left control ?
     if (['ml', 'tl', 'bl'].includes(controlName)) {
-      origin.x = RIGHT;
-      // is a right control ?
+          // is a right control ?
     } else if (['mr', 'tr', 'br'].includes(controlName)) {
       origin.x = LEFT;
     }
@@ -600,8 +599,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
       origin.y = BOTTOM;
       // is a bottom control ?
     } else if (['bl', 'mb', 'br'].includes(controlName)) {
-      origin.y = TOP;
-    }
+        }
     return origin;
   }
 
