@@ -313,11 +313,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
    * Doing so will render the correct effect for all cases including an overlap between `source` and `target`.
    * @private
    */
-  private _renderDragEffects(
-    e: DragEvent,
-    source?: FabricObject,
-    target?: FabricObject,
-  ) {
+  private _renderDragEffects(e:, source?: FabricObject, DragEvent, target?: FabricObject) {
     let dirty = false;
     // clear top context
     const dropTarget = this._dropTarget;
