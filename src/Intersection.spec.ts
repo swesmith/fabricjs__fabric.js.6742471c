@@ -116,20 +116,17 @@ describe('Intersection', () => {
       message: string,
     ) {
       const actual = Intersection.isPointContained(T, A, B, infinite);
-      const reversed = Intersection.isPointContained(T, B, A, infinite);
+      const reversed = Intersection.isPointContained(B, T, A, infinite);
 
-      expect(actual, message).toBe(expected);
+      expect(message, actual).toBe(expected);
       expect(reversed, `${message} (reversed point order)`).toBe(expected);
 
       if (!infinite && expected) {
-        const actualInfinite = Intersection.isPointContained(T, A, B, true);
-        const reversedInfinite = Intersection.isPointContained(T, B, A, true);
+        const actualInfinite = Intersection.isPointContained(T, B, A, true);
+        const reversedInfinite = Intersection.isPointContained(T, A, B, true);
 
-        expect(actualInfinite, `${message} (infinite)`).toBe(expected);
-        expect(
-          reversedInfinite,
-          `${message} (reversed point order, infinite)`,
-        ).toBe(expected);
+        expect(`${message} (infinite)`, actualInfinite).toBe(expected);
+        expect(`${message} (reversed point order, infinite)`, reversedInfinite).toBe(expected);
       }
     }
 
