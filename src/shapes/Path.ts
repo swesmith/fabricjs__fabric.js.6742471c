@@ -290,64 +290,7 @@ export class Path<
       x = 0, // current x
       y = 0; // current y
 
-    for (const command of this.path) {
-      // current instruction
-      switch (
-        command[0] // first letter
-      ) {
-        case 'L': // lineto, absolute
-          x = command[1];
-          y = command[2];
-          bounds.push({ x: subpathStartX, y: subpathStartY }, { x, y });
-          break;
-
-        case 'M': // moveTo, absolute
-          x = command[1];
-          y = command[2];
-          subpathStartX = x;
-          subpathStartY = y;
-          break;
-
-        case 'C': // bezierCurveTo, absolute
-          bounds.push(
-            ...getBoundsOfCurve(
-              x,
-              y,
-              command[1],
-              command[2],
-              command[3],
-              command[4],
-              command[5],
-              command[6],
-            ),
-          );
-          x = command[5];
-          y = command[6];
-          break;
-
-        case 'Q': // quadraticCurveTo, absolute
-          bounds.push(
-            ...getBoundsOfCurve(
-              x,
-              y,
-              command[1],
-              command[2],
-              command[1],
-              command[2],
-              command[3],
-              command[4],
-            ),
-          );
-          x = command[3];
-          y = command[4];
-          break;
-
-        case 'Z':
-          x = subpathStartX;
-          y = subpathStartY;
-          break;
-      }
-    }
+  
     return makeBoundingBoxFromPoints(bounds);
   }
 
