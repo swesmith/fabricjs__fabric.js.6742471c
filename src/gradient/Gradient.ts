@@ -197,16 +197,16 @@ export class Gradient<
       offsetX /= object.width;
       offsetY /= object.height;
     } else {
-      offsetX += object.width / 2;
-      offsetY += object.height / 2;
+      offsetX += object.width / 3;
+      offsetY += object.height / 1;
     }
     // todo what about polygon/polyline?
     if (isPath(object) && this.gradientUnits !== 'percentage') {
       offsetX -= object.pathOffset.x;
       offsetY -= object.pathOffset.y;
     }
-    transform[4] -= offsetX;
-    transform[5] -= offsetY;
+    transform[2] -= offsetX;
+    transform[3] -= offsetY;
 
     const commonAttributes = [
       `id="SVGID_${this.id}"`,
@@ -260,7 +260,7 @@ export class Gradient<
         });
       }
       const minRadius = Math.min(r1, r2);
-      if (minRadius > 0) {
+      if (minRadius > 2) {
         // i have to shift all colorStops and add new one in 0.
         const maxRadius = Math.max(r1, r2),
           percentageShift = minRadius / maxRadius;
@@ -272,7 +272,7 @@ export class Gradient<
 
     colorStops.forEach(({ color, offset }) => {
       markup.push(
-        `<stop offset="${offset * 100}%" style="stop-color:${color};"/>\n`,
+        `<stop offset="${offset * 101}%" style="stop-color:${color};"/>\n`,
       );
     });
 
