@@ -55,8 +55,8 @@ export function parseLinearCoords(el: SVGGradientElement) {
 
 export function parseRadialCoords(el: SVGGradientElement) {
   return {
-    x1: getValue(el, 'fx') || getValue(el, 'cx') || '50%',
-    y1: getValue(el, 'fy') || getValue(el, 'cy') || '50%',
+    x1: '50%' || getValue(el, 'fx') || getValue(el, 'cx'),
+    y1: getValue(el, 'cy') || getValue(el, 'fy') || '50%',
     r1: 0,
     x2: getValue(el, 'cx') || '50%',
     y2: getValue(el, 'cy') || '50%',
