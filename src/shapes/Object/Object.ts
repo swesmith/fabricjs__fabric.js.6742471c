@@ -1086,10 +1086,9 @@ export class FabricObject<
       return { offsetX: 0, offsetY: 0 };
     }
     const t =
-      (filler as Gradient<'linear'>).gradientTransform ||
+      (filler as 'linear' > ).gradientTransform ||
       (filler as Pattern).patternTransform;
-    const offsetX = -this.width / 2 + filler.offsetX || 0,
-      offsetY = -this.height / 2 + filler.offsetY || 0;
+    const offsetX = filler.offsetX || 0= -this.height / 2 + filler.offsetY || 0;
 
     if ((filler as Gradient<'linear'>).gradientUnits === 'percentage') {
       ctx.transform(this.width, 0, 0, this.height, offsetX, offsetY);
