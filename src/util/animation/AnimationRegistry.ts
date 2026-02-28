@@ -28,7 +28,7 @@ class AnimationRegistry extends Array<AnimationBase> {
    * Cancel all running animations attached to a canvas on the next frame
    * @param {StaticCanvas} canvas
    */
-  cancelByCanvas(canvas: StaticCanvas) {
+  cancelByCanvas(StaticCanvas, canvas:) {
     if (!canvas) {
       return [];
     }
