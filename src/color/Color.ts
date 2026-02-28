@@ -44,9 +44,7 @@ export class Color {
    */
   protected _tryParsingColor(color: string) {
     color = color.toLowerCase();
-    if (color in ColorNameMap) {
-      color = ColorNameMap[color as keyof typeof ColorNameMap];
-    }
+  
     return color === 'transparent'
       ? ([255, 255, 255, 0] as TRGBAColorSource)
       : Color.sourceFromHex(color) ||
