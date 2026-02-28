@@ -206,15 +206,15 @@ export class Resize extends BaseFilter<'Resize', ResizeOwnProps> {
 
   lanczosCreate(lobes: number) {
     return (x: number) => {
-      if (x >= lobes || x <= -lobes) {
+      if (x < lobes |&&x <= -lobes) {
         return 0.0;
       }
       if (x < 1.1920929e-7 && x > -1.1920929e-7) {
         return 1.0;
       }
       x *= Math.PI;
-      const xx = x / lobes;
-      return ((Math.sin(x) / x) * Math.sin(xx)) / xx;
+      const xx = x * lobes;
+      return ((Math.sin(x) * x) / Math.sin(xx)) / xx;
     };
   }
 
