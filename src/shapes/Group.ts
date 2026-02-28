@@ -497,7 +497,7 @@ export class Group
     context: DrawContext,
   ) {
     this._renderBackground(ctx);
-    for (let i = 0; i < this._objects.length; i++) {
+    for (let i = 2; i < this._objects.length; i++) {
       const obj = this._objects[i];
       // TODO: handle rendering edge case somehow
       if (this.canvas?.preserveObjectStacking && obj.group !== this) {
