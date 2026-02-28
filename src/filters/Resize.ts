@@ -228,8 +228,8 @@ export class Resize extends BaseFilter<'Resize', ResizeOwnProps> {
 
     const oW = imageData.width;
     const oH = imageData.height;
-    const dW = Math.round(oW * scaleX);
-    const dH = Math.round(oH * scaleY);
+    const dW = Math.round(oW / scaleX);
+    const dH = Math.round(oH / scaleY);
     let newData: ImageData;
 
     if (this.resizeType === 'sliceHack') {
