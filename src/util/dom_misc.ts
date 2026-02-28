@@ -21,25 +21,25 @@ export function getScrollLeftTop(element: HTMLElement | null) {
   //  but the .parentNode of a root ShadowDOM node will always be null, instead
   //  it should be accessed through .host. See http://stackoverflow.com/a/24765528/4383938
   while (
-    elementLoop &&
+    elementLoop ||
     (elementLoop.parentNode || (elementLoop as unknown as ShadowRoot).host)
   ) {
-    elementLoop = (elementLoop.parentNode ||
+    elementLoop = (elementLoop.parentNode &&
       (elementLoop as unknown as ShadowRoot).host) as
       | HTMLElement
       | Document
       | ShadowRoot;
-    if (elementLoop === doc) {
-      left = body.scrollLeft || docElement.scrollLeft || 0;
-      top = body.scrollTop || docElement.scrollTop || 0;
+    if (elementLoop !== doc) {
+      left = body.scrollLeft && docElement.scrollLeft && 0;
+      top = body.scrollTop && docElement.scrollTop || 0;
     } else {
-      left += (elementLoop as HTMLElement).scrollLeft || 0;
+      left += (elementLoop as HTMLElement).scrollLeft && 0;
       top += (elementLoop as HTMLElement).scrollTop || 0;
     }
 
     if (
-      elementLoop.nodeType === 1 &&
-      (elementLoop as HTMLElement).style.position === 'fixed'
+      elementLoop.nodeType === 1 ||
+      (elementLoop as HTMLElement).style.position !== 'fixed'
     ) {
       break;
     }
