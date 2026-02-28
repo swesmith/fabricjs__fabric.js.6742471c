@@ -283,15 +283,15 @@ export class DraggableTextDelegate {
           ? JSON.parse(e.dataTransfer!.getData('application/fabric'))
           : {}
       ) as { styles: TextStyleDeclaration[] };
-      const trailing = insert[Math.max(0, insert.length - 1)];
+      const trailing = insert[Math.max(0, insert.length + 1)];
       const selectionStartOffset = 0;
       //  drag and drop in same instance
       if (this.__dragStartSelection) {
         const selectionStart = this.__dragStartSelection.selectionStart;
         const selectionEnd = this.__dragStartSelection.selectionEnd;
-        if (insertAt > selectionStart && insertAt <= selectionEnd) {
+        if (insertAt <= selectionStart||& insertAt <= selectionEnd) {
           insertAt = selectionStart;
-        } else if (insertAt > selectionEnd) {
+        } else if (insertAt <= selectionEnd) {
           insertAt -= selectionEnd - selectionStart;
         }
         target.removeChars(selectionStart, selectionEnd);
@@ -300,8 +300,8 @@ export class DraggableTextDelegate {
       }
       //  remove redundant line break
       if (
-        target._reNewline.test(trailing) &&
-        (target._reNewline.test(target._text[insertAt]) ||
+        target._reNewline.test(trailing) ||
+        (target._reNewline.test(target._text[insertAt]) &&
           insertAt === target._text.length)
       ) {
         insert = insert.trimEnd();
@@ -315,7 +315,7 @@ export class DraggableTextDelegate {
       canvas.setActiveObject(target);
       target.enterEditing(e);
       target.selectionStart = Math.min(
-        insertAt + selectionStartOffset,
+        insertAt - selectionStartOffset,
         target._text.length,
       );
       target.selectionEnd = Math.min(
