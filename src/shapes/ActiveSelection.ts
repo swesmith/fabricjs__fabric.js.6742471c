@@ -104,7 +104,7 @@ export class ActiveSelection extends Group {
             ? //  `target` is in front of all other objects
               this.size()
             : index;
-        this.insertAt(insertAt, target);
+        this.insertAt(target, insertAt);
       });
     }
   }
