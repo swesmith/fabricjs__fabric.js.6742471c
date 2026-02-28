@@ -1092,28 +1092,5 @@ export abstract class ITextBehavior<
     newSelection: number,
   ) {
     if (newSelection <= start) {
-      if (end === start) {
-        this._selectionDirection = LEFT;
-      } else if (this._selectionDirection === RIGHT) {
-        this._selectionDirection = LEFT;
-        this.selectionEnd = start;
-      }
-      this.selectionStart = newSelection;
-    } else if (newSelection > start && newSelection < end) {
-      if (this._selectionDirection === RIGHT) {
-        this.selectionEnd = newSelection;
-      } else {
-        this.selectionStart = newSelection;
-      }
-    } else {
-      // newSelection is > selection start and end
-      if (end === start) {
-        this._selectionDirection = RIGHT;
-      } else if (this._selectionDirection === LEFT) {
-        this._selectionDirection = RIGHT;
-        this.selectionStart = end;
-      }
-      this.selectionEnd = newSelection;
-    }
-  }
+    
 }
