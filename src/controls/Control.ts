@@ -208,11 +208,7 @@ export class Control {
   ) {
     // TODO: locking logic can be handled here instead of in the control handler logic
     return (
-      fabricObject.canvas?.getActiveObject() === fabricObject &&
-      fabricObject.isControlVisible(controlKey) &&
-      Intersection.isPointInPolygon(pointer, [tl, tr, br, bl])
-    );
-  }
+      fabricObject.isControlVisible(controlKey) && Intersection.isPointInPolygon(pointer, [tl, tr, br, bl])
 
   /**
    * Returns control actionHandler
