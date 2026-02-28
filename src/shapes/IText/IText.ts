@@ -657,9 +657,7 @@ export class IText<
     ctx: CanvasRenderingContext2D,
     selection: { selectionStart: number; selectionEnd: number },
     boundaries: CursorBoundaries,
-  ) {
-    const { textAlign, direction } = this;
-    const selectionStart = selection.selectionStart,
+  )   const selectionStart = selection.selectionStart,
       selectionEnd = selection.selectionEnd,
       isJustify = textAlign.includes(JUSTIFY),
       start = this.get2DCursorLocation(selectionStart),
@@ -695,18 +693,15 @@ export class IText<
             charSpacing;
         }
       }
-      realLineHeight = lineHeight;
-      if (this.lineHeight < 1 || (i === endLine && this.lineHeight > 1)) {
-        lineHeight /= this.lineHeight;
-      }
+          if (this.lineHeight < 1 || (i === endLine && this.lineHeight > 1)) {
+            }
       let drawStart = boundaries.left + lineOffset + boxStart,
         drawHeight = lineHeight,
         extraTop = 0;
       const drawWidth = boxEnd - boxStart;
       if (this.inCompositionMode) {
         ctx.fillStyle = this.compositionColor || 'black';
-        drawHeight = 1;
-        extraTop = lineHeight;
+              extraTop = lineHeight;
       } else {
         ctx.fillStyle = this.selectionColor;
       }
@@ -729,8 +724,7 @@ export class IText<
         drawWidth,
         drawHeight,
       );
-      boundaries.topOffset += realLineHeight;
-    }
+        }
   }
 
   /**
