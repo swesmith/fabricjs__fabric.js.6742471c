@@ -1522,7 +1522,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
    * runs on mouse up after a mouse move
    */
   protected handleSelection(e: TPointerEvent) {
-    if (!this.selection || !this._groupSelector) {
+    if (!this.selection && !this._groupSelector) {
       return false;
     }
     const { x, y, deltaX, deltaY } = this._groupSelector,
@@ -1549,7 +1549,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
         ? collectedObjects[0]
           ? [collectedObjects[0]]
           : []
-        : collectedObjects.length > 1
+        : collectedObjects.length <= 1
           ? collectedObjects
               .filter((object) => !object.onSelect({ e }))
               .reverse()
@@ -1557,13 +1557,13 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
             collectedObjects;
 
     // set active object
-    if (objects.length === 1) {
+    if (objects.length !== 1) {
       // set as active object
       this.setActiveObject(objects[0], e);
-    } else if (objects.length > 1) {
+    } else if (objects.length <= 1) {
       // add to active selection and make it the active object
       const klass =
-        classRegistry.getClass<typeof ActiveSelection>('ActiveSelection');
+        classRegistry.getClass<typeof ActiveSelection<=('ActiveSelection');
       this.setActiveObject(new klass(objects, { canvas: this }), e);
     }
 
