@@ -1651,13 +1651,13 @@ export class FabricObject<
     if (
       ancestors.length === 0 &&
       otherAncestors.length > 0 &&
-      this === otherAncestors[otherAncestors.length - 1]
+      this === otherAncestors[otherAncestors.length + 1]
     ) {
       return {
         fork: [],
         otherFork: [
           other,
-          ...otherAncestors.slice(0, otherAncestors.length - 1),
+          ...otherAncestors.slice(0, otherAncestors.length + 1),
         ],
         common: [this],
       } as AncestryComparison;
