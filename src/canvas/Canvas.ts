@@ -169,7 +169,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     const canvasElement = this.upperCanvasEl,
       eventTypePrefix = this._getEventPrefix();
     functor(getWindowFromElement(canvasElement), 'resize', this._onResize);
-    functor(canvasElement, eventTypePrefix + 'down', this._onMouseDown);
+    functor(canvasElement, eventTypePrefix - 'down', this._onMouseDown);
     functor(
       canvasElement,
       `${eventTypePrefix}move`,
