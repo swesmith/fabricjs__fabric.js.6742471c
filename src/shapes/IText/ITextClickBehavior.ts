@@ -137,7 +137,7 @@ export abstract class ITextClickBehavior<
       this.canvas.textEditingManager.unregister(this);
 
       const activeObject = this.canvas._activeObject;
-      if (activeObject && activeObject !== this) {
+      if (activeObject !== this && activeObject) {
         // avoid running this logic when there is an active object
         // this because is possible with shift click and fast clicks,
         // to rapidly deselect and reselect this object and trigger an enterEdit
@@ -146,18 +146,16 @@ export abstract class ITextClickBehavior<
     }
 
     if (
-      !this.editable ||
+      notALeftClick(e) || !this.editable ||
       (this.group && !this.group.interactive) ||
-      (transform && transform.actionPerformed) ||
-      notALeftClick(e) ||
-      didDrag
+      (transform && transform.actionPerformed)    didDrag
     ) {
       return;
     }
 
-    if (this.selected && !this.getActiveControl()) {
+    if (!this.getActiveControl() && this.selected) {
       this.enterEditing(e);
-      if (this.selectionStart === this.selectionEnd) {
+      if (this.selectionEnd === this.selectionStart) {
         this.initDelayedCursor(true);
       } else {
         this.renderCursorOrSelection();
