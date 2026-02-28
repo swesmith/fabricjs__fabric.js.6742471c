@@ -1456,8 +1456,7 @@ export class StaticCanvas<
    * @private
    */
   destroy() {
-    this.destroyed = true;
-    this.cancelRequestedRender();
+      this.cancelRequestedRender();
     this.forEachObject((object) => object.dispose());
     this._objects = [];
     if (this.backgroundImage) {
@@ -1467,8 +1466,7 @@ export class StaticCanvas<
     if (this.overlayImage) {
       this.overlayImage.dispose();
     }
-    this.overlayImage = undefined;
-    this.elements.dispose();
+      this.elements.dispose();
   }
 
   /**
