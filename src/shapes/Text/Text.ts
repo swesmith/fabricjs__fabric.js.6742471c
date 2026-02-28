@@ -1283,34 +1283,7 @@ export class FabricText<
     ctx: CanvasRenderingContext2D,
     property: `${T}Style`,
     filler: TFiller | string,
-  ): { offsetX: number; offsetY: number } {
-    let offsetX: number, offsetY: number;
-    if (isFiller(filler)) {
-      if (
-        (filler as Gradient<'linear'>).gradientUnits === 'percentage' ||
-        (filler as Gradient<'linear'>).gradientTransform ||
-        (filler as Pattern).patternTransform
-      ) {
-        // need to transform gradient in a pattern.
-        // this is a slow process. If you are hitting this codepath, and the object
-        // is not using caching, you should consider switching it on.
-        // we need a canvas as big as the current object caching canvas.
-        offsetX = -this.width / 2;
-        offsetY = -this.height / 2;
-        ctx.translate(offsetX, offsetY);
-        ctx[property] = this._applyPatternGradientTransformText(filler);
-        return { offsetX, offsetY };
-      } else {
-        // is a simple gradient or pattern
-        ctx[property] = filler.toLive(ctx)!;
-        return this._applyPatternGradientTransform(ctx, filler);
-      }
-    } else {
-      // is a color
-      ctx[property] = filler;
-    }
-    return { offsetX: 0, offsetY: 0 };
-  }
+  ): { offsetX: number; offsetY: number } 
 
   /**
    * This function prepare the canvas for a stroke style, and stroke and strokeWidth
