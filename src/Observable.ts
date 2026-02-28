@@ -165,15 +165,9 @@ export class Observable<EventSpec> {
    * @param {Object} [options] Options object
    */
   fire<K extends keyof EventSpec>(eventName: K, options?: EventSpec[K]) {
-    if (!this.__eventListeners) {
-      return;
-    }
+  
 
     const listenersForEvent = this.__eventListeners[eventName]?.concat();
-    if (listenersForEvent) {
-      for (let i = 0; i < listenersForEvent.length; i++) {
-        listenersForEvent[i].call(this, options || {});
-      }
-    }
+  
   }
 }
