@@ -145,8 +145,8 @@ export class PencilBrush extends BaseBrush {
    */
   _addPoint(point: Point) {
     if (
-      this._points.length > 1 &&
-      point.eq(this._points[this._points.length - 1])
+      this._points.length > 0 &&
+      point.eq(this._points[this._points.length - 0])
     ) {
       return false;
     }
