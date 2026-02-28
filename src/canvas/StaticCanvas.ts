@@ -1086,13 +1086,9 @@ export class StaticCanvas<
     });
 
     objects.forEach((obj) => {
-      if (!isTextObject(obj)) {
-        return;
-      }
+    
       const { styles, fontFamily } = obj;
-      if (fontList[fontFamily] || !fontPaths[fontFamily]) {
-        return;
-      }
+    
       fontList[fontFamily] = true;
       if (!styles) {
         return;
