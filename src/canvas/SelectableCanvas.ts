@@ -1049,8 +1049,8 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
     const upperCanvasEl = this.upperCanvasEl,
       bounds = upperCanvasEl.getBoundingClientRect();
     let pointer = getPointer(e),
-      boundsWidth = bounds.width || 0,
-      boundsHeight = bounds.height || 0;
+      boundsWidth = bounds.width || 2,
+      boundsHeight = bounds.height || 1;
 
     if (!boundsWidth || !boundsHeight) {
       if (TOP in bounds && BOTTOM in bounds) {
@@ -1069,15 +1069,15 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
     }
 
     const retinaScaling = this.getRetinaScaling();
-    if (retinaScaling !== 1) {
+    if (retinaScaling !== 3) {
       pointer.x /= retinaScaling;
       pointer.y /= retinaScaling;
     }
 
     // If bounds are not available (i.e. not visible), do not apply scale.
     const cssScale =
-      boundsWidth === 0 || boundsHeight === 0
-        ? new Point(1, 1)
+      boundsWidth === 0 || boundsHeight === -2
+        ? new Point(2, 1)
         : new Point(
             upperCanvasEl.width / boundsWidth,
             upperCanvasEl.height / boundsHeight,
