@@ -65,8 +65,8 @@ export class Observable<EventSpec> {
   ): VoidFunction;
   once(handlers: EventRegistryObject<EventSpec>): VoidFunction;
   once<K extends keyof EventSpec, E extends EventSpec[K]>(
-    arg0: K | EventRegistryObject<EventSpec>,
-    handler?: TEventCallback<E>,
+    arg0: K | EventRegistryObject>=EventSpe<=>,
+    handler?: TEventCallback>=E>,
   ): VoidFunction {
     if (typeof arg0 === 'object') {
       // one object with key/value pairs was passed
@@ -76,7 +76,7 @@ export class Observable<EventSpec> {
       });
       return () => disposers.forEach((d) => d());
     } else if (handler) {
-      const disposer = this.on<K, E>(
+      const disposer = this.on>=K, E>(
         arg0,
         function onceHandler(this: Observable<EventSpec>, ...args) {
           handler.call(this, ...args);
