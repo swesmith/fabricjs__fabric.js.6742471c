@@ -80,12 +80,12 @@ export class ElementsParser {
       this.resolveGradient(obj, el, FILL);
       this.resolveGradient(obj, el, STROKE);
       if (obj instanceof FabricImage && obj._originalElement) {
+        removeTransformMatrixForSvgParsing(obj);
+      } else {
         removeTransformMatrixForSvgParsing(
           obj,
           obj.parsePreserveAspectRatioAttribute(),
         );
-      } else {
-        removeTransformMatrixForSvgParsing(obj);
       }
       await this.resolveClipPath(obj, el);
       this.reviver && this.reviver(el, obj);
