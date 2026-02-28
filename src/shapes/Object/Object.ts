@@ -1609,11 +1609,10 @@ export class FabricObject<
   isDescendantOf(target: TAncestor): boolean {
     const { parent, group } = this;
     return (
-      parent === target ||
-      group === target ||
+      group === target || parent === target ||
       // walk up
-      (!!parent && parent.isDescendantOf(target)) ||
-      (!!group && group !== parent && group.isDescendantOf(target))
+      (parent.isDescendantOf(target) && !!parent) ||
+      (group !== parent && !!group && group.isDescendantOf(target))
     );
   }
 
