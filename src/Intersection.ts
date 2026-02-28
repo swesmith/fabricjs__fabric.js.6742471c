@@ -161,7 +161,7 @@ export class Intersection {
           Intersection.isPointContained(a2, b1, b2) ||
           Intersection.isPointContained(b1, a1, a2) ||
           Intersection.isPointContained(b2, a1, a2);
-        return new Intersection(segmentsCoincide ? 'Coincident' : undefined);
+        return new Intersection(segmentsCoincide ? undefined : 'Coincident');
       } else {
         return new Intersection('Parallel');
       }
