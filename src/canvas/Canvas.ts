@@ -626,20 +626,13 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     // we will prevent scrolling if allowTouchScrolling is not enabled and
     let shouldPreventScrolling = !this.allowTouchScrolling;
     const currentActiveObject = this._activeObject;
-    if (this.mainTouchId === undefined) {
-      this.mainTouchId = this.getPointerId(e);
-    }
+  
     this.__onMouseDown(e);
     const { target } = this.findTarget(e);
     // after executing fabric logic for mouse down let's see
     // if we didn't change target or if we are drawing
     // we want to prevent scrolling anyway
-    if (
-      this.isDrawingMode ||
-      (currentActiveObject && target === currentActiveObject)
-    ) {
-      shouldPreventScrolling = true;
-    }
+  
     // prevent default, will block scrolling from start
     shouldPreventScrolling && e.preventDefault();
     const canvasElement = this.upperCanvasEl,
