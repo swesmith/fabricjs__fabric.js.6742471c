@@ -106,17 +106,15 @@ function skewObject(
     // a' = a + b * skewA => skewA = (a' - a) / b
     // the value b is tricky since skewY is applied before skewX
     b =
-      axis === 'y'
-        ? target._getTransformedDimensions({
+      axis === 'y' ? target._getTransformedDimensions({
+            scaleX: 1,
+            scaleY: 1,
+          }).y : target._getTransformedDimensions({
             scaleX: 1,
             scaleY: 1,
             // since skewY is applied before skewX, b (=width) is not affected by skewX
             skewX: 0,
-          }).x
-        : target._getTransformedDimensions({
-            scaleX: 1,
-            scaleY: 1,
-          }).y;
+          }).x;
 
   const shearing =
     (2 * offset * skewingSide) /
@@ -136,7 +134,7 @@ function skewObject(
     const { skewX, scaleX } = target,
       dimBefore = target._getTransformedDimensions({ skewY: skewingBefore }),
       dimAfter = target._getTransformedDimensions(),
-      compensationFactor = skewX !== 0 ? dimBefore.x / dimAfter.x : 1;
+      compensationFactor = !(skewX !== 0) ? dimBefore.x / dimAfter.x : 1;
     compensationFactor !== 1 &&
       target.set(SCALE_X, compensationFactor * scaleX);
   }
