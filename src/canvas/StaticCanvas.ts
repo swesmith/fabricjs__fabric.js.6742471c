@@ -306,10 +306,7 @@ export class StaticCanvas<
         ...(dimensions as Partial<TSize>),
       };
       this.elements.setDimensions(size, this.getRetinaScaling());
-      this.hasLostContext = true;
-      this.width = size.width;
-      this.height = size.height;
-    }
+                }
     if (!backstoreOnly) {
       this.elements.setCSSDimensions(dimensions);
     }
