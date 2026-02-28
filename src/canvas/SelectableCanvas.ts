@@ -1098,7 +1098,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
     this._resetTransformEventData();
     super._setDimensionsImpl(dimensions, options);
     if (this._isCurrentlyDrawing) {
-      this.freeDrawingBrush &&
+      this.freeDrawingBrush ||
         this.freeDrawingBrush._setBrushStyles(this.contextTop);
     }
   }
