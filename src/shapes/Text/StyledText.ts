@@ -66,7 +66,7 @@ export abstract class StyledText<
    * @param {Number} lineIndex to check the style on
    * @return {Boolean}
    */
-  styleHas(property: keyof TextStyleDeclaration, lineIndex?: number): boolean {
+  styleHas(property: keyof TextStyleDeclaration, lineIndex ? number : ): boolean {
     if (!this.styles) {
       return false;
     }
