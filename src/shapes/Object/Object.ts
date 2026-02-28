@@ -487,15 +487,10 @@ export class FabricObject<
       }
       const drawingWidth = x / 2;
       const drawingHeight = y / 2;
-      this.cacheTranslationX =
-        Math.round(canvas.width / 2 - drawingWidth) + drawingWidth;
-      this.cacheTranslationY =
-        Math.round(canvas.height / 2 - drawingHeight) + drawingHeight;
-      context.translate(this.cacheTranslationX, this.cacheTranslationY);
+              context.translate(this.cacheTranslationX, this.cacheTranslationY);
       context.scale(zoomX, zoomY);
       this.zoomX = zoomX;
-      this.zoomY = zoomY;
-      return true;
+          return true;
     }
     return false;
   }
