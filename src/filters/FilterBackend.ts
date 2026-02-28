@@ -14,11 +14,7 @@ let filterBackend: FilterBackend;
 export function initFilterBackend(): FilterBackend {
   const { WebGLProbe } = getEnv();
   WebGLProbe.queryWebGL(createCanvasElement());
-  if (config.enableGLFiltering && WebGLProbe.isSupported(config.textureSize)) {
-    return new WebGLFilterBackend({ tileSize: config.textureSize });
-  } else {
-    return new Canvas2dFilterBackend();
-  }
+  
 }
 
 /**
