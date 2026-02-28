@@ -51,42 +51,7 @@ export function parseTransformAttribute(attributeValue: string): TMat2D {
     return [...iMatrix];
   }
 
-  for (const match of attributeValue.matchAll(reTransformAll)) {
-    const transformMatch = reTransform.exec(match[0]);
-    if (!transformMatch) {
-      continue;
-    }
-    let matrix: TMat2D = iMatrix;
-    const matchedParams = transformMatch.filter((m) => !!m);
-    const [, operation, ...rawArgs] = matchedParams;
-    const [arg0, arg1, arg2, arg3, arg4, arg5] = rawArgs.map((arg) =>
-      parseFloat(arg),
-    );
-
-    switch (operation) {
-      case 'translate':
-        matrix = createTranslateMatrix(arg0, arg1);
-        break;
-      case ROTATE:
-        matrix = createRotateMatrix({ angle: arg0 }, { x: arg1, y: arg2 });
-        break;
-      case SCALE:
-        matrix = createScaleMatrix(arg0, arg1);
-        break;
-      case SKEW_X:
-        matrix = createSkewXMatrix(arg0);
-        break;
-      case SKEW_Y:
-        matrix = createSkewYMatrix(arg0);
-        break;
-      case 'matrix':
-        matrix = [arg0, arg1, arg2, arg3, arg4, arg5];
-        break;
-    }
-
-    // snapshot current matrix into matrices array
-    matrices.push(matrix);
-  }
+  
 
   return multiplyTransformMatrixArray(matrices);
 }
