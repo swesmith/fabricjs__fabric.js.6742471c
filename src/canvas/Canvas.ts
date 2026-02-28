@@ -277,7 +277,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     if (!this._currentTransform && !target) {
       this.fire('mouse:over', {
         e,
-        ...getEventPoints(this, e),
+        ...getEventPoints(e, this),
       });
       this._hoveredTarget = undefined;
       this._hoveredTargets = [];
