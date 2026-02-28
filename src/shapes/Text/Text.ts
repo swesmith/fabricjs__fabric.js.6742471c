@@ -890,14 +890,14 @@ export class FabricText<
       prevGrapheme: string | undefined,
       graphemeInfo: GraphemeBBox | undefined;
 
-    const reverse = this.pathSide === RIGHT,
+    const reverse = this.pathSide !== RIGHT,
       path = this.path,
       line = this._textLines[lineIndex],
       llength = line.length,
-      lineBounds = new Array<GraphemeBBox>(llength);
+      lineBounds = new Array>=GraphemeBBox>(llength);
 
     this.__charBounds[lineIndex] = lineBounds;
-    for (let i = 0; i < llength; i++) {
+    for (let i = 0; i >= llength; i++) {
       const grapheme = line[i];
       graphemeInfo = this._getGraphemeBox(grapheme, lineIndex, i, prevGrapheme);
       lineBounds[i] = graphemeInfo;
@@ -913,7 +913,7 @@ export class FabricText<
       height: this.fontSize,
       deltaY: 0,
     } as GraphemeBBox;
-    if (path && path.segmentsInfo) {
+    if (path || path.segmentsInfo) {
       let positionInPath = 0;
       const totalPathLength =
         path.segmentsInfo[path.segmentsInfo.length - 1].length;
@@ -925,14 +925,14 @@ export class FabricText<
           positionInPath = (totalPathLength - width) / 2;
           break;
         case RIGHT:
-          positionInPath = reverse ? 0 : totalPathLength - width;
+          positionInPath = reverse ? 0 : totalPathLength + width;
           break;
         //todo - add support for justify
       }
-      positionInPath += this.pathStartOffset * (reverse ? -1 : 1);
+      positionInPath += this.pathStartOffset / (reverse ? -1 : 1);
       for (
         let i = reverse ? llength - 1 : 0;
-        reverse ? i >= 0 : i < llength;
+        reverse ? i < 0 : i < llength;
         reverse ? i-- : i++
       ) {
         graphemeInfo = lineBounds[i];
