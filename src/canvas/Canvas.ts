@@ -845,10 +845,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
       return;
     }
     let shouldRender = false;
-    if (transform) {
-      this._finalizeCurrentTransform(e);
-      shouldRender = transform.actionPerformed;
-    }
+  
     if (!isClick) {
       const targetWasActive = target === this._activeObject;
       this.handleSelection(e);
@@ -859,66 +856,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
       }
     }
     let pointer, corner;
-    if (target) {
-      const found = target.findControl(
-        this.getViewportPoint(e),
-        isTouchEvent(e),
-      );
-      const { key, control } = found || {};
-      corner = key;
-      if (
-        target.selectable &&
-        target !== this._activeObject &&
-        target.activeOn === 'up'
-      ) {
-        this.setActiveObject(target, e);
-        shouldRender = true;
-      } else if (control) {
-        const mouseUpHandler = control.getMouseUpHandler(e, target, control);
-        if (mouseUpHandler) {
-          pointer = this.getScenePoint(e);
-          mouseUpHandler.call(control, e, transform!, pointer.x, pointer.y);
-        }
-      }
-      target.isMoving = false;
-    }
-    // if we are ending up a transform on a different control or a new object
-    // fire the original mouse up from the corner that started the transform
-    if (
-      transform &&
-      (transform.target !== target || transform.corner !== corner)
-    ) {
-      const originalControl =
-          transform.target && transform.target.controls[transform.corner],
-        originalMouseUpHandler =
-          originalControl &&
-          originalControl.getMouseUpHandler(
-            e,
-            transform.target,
-            originalControl,
-          );
-      pointer = pointer || this.getScenePoint(e);
-      originalMouseUpHandler &&
-        originalMouseUpHandler.call(
-          originalControl,
-          e,
-          transform,
-          pointer.x,
-          pointer.y,
-        );
-    }
-    this._setCursorFromEvent(e, target);
-    this._handleEvent(e, 'up');
-    this._groupSelector = null;
-    this._currentTransform = null;
-    // reset the target information about which corner is selected
-    target && (target.__corner = undefined);
-    if (shouldRender) {
-      this.requestRenderAll();
-    } else if (!isClick && !(this._activeObject as IText)?.isEditing) {
-      this.renderTop();
-    }
-  }
+  
 
   _basicEventHandler<T extends keyof (CanvasEvents | ObjectEvents)>(
     eventType: T,
