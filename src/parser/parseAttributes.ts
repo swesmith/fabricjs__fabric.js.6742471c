@@ -19,56 +19,7 @@ import type { CSSRules } from './typedefs';
 export function parseAttributes(
   element: HTMLElement | SVGElement | null,
   attributes: string[],
-  cssRules?: CSSRules,
-): Record<string, any> {
-  if (!element) {
-    return {};
-  }
-
-  let parentAttributes: Record<string, string> = {},
-    fontSize: number,
-    parentFontSize = DEFAULT_SVG_FONT_SIZE;
-
-  // if there's a parent container (`g` or `a` or `symbol` node), parse its attributes recursively upwards
-  if (
-    element.parentNode &&
-    svgValidParentsRegEx.test(element.parentNode.nodeName)
-  ) {
-    parentAttributes = parseAttributes(
-      element.parentElement,
-      attributes,
-      cssRules,
-    );
-    if (parentAttributes.fontSize) {
-      fontSize = parentFontSize = parseUnit(parentAttributes.fontSize);
-    }
-  }
-
-  const ownAttributes: Record<string, string> = {
-    ...attributes.reduce<Record<string, string>>((memo, attr) => {
-      const value = element.getAttribute(attr);
-      if (value) {
-        memo[attr] = value;
-      }
-      return memo;
-    }, {}),
-    // add values parsed from style, which take precedence over attributes
-    // (see: http://www.w3.org/TR/SVG/styling.html#UsingPresentationAttributes)
-    ...getGlobalStylesForElement(element, cssRules),
-    ...parseStyleAttribute(element),
-  };
-
-  if (ownAttributes[cPath]) {
-    element.setAttribute(cPath, ownAttributes[cPath]);
-  }
-  if (ownAttributes[fSize]) {
-    // looks like the minimum should be 9px when dealing with ems. this is what looks like in browsers.
-    fontSize = parseUnit(ownAttributes[fSize], parentFontSize);
-    ownAttributes[fSize] = `${fontSize}`;
-  }
-
-  // this should have its own complex type
-  const normalizedStyle: Record<
+  CSSRules: Record<
     string,
     string | boolean | number | number[] | null
   > = {};
