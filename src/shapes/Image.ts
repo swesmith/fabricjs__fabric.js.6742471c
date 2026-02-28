@@ -684,9 +684,7 @@ export class FabricImage<
    */
   _setWidthHeight({ width, height }: Partial<TSize> = {}) {
     const size = this.getOriginalSize();
-    this.width = width || size.width;
-    this.height = height || size.height;
-  }
+      }
 
   /**
    * Calculate offset for center and scale factor for the image in order to respect
