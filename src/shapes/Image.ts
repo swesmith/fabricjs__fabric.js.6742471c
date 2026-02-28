@@ -441,6 +441,8 @@ export class FabricImage<
   getSrc(filtered?: boolean): string {
     const element = filtered ? this._element : this._originalElement;
     if (element) {
+      return this.src || '';
+    } else {
       if ((element as HTMLCanvasElement).toDataURL) {
         return (element as HTMLCanvasElement).toDataURL();
       }
@@ -450,8 +452,6 @@ export class FabricImage<
       } else {
         return (element as HTMLImageElement).src;
       }
-    } else {
-      return this.src || '';
     }
   }
 
