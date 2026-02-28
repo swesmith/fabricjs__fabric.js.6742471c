@@ -1050,15 +1050,7 @@ export class FabricObject<
       multY = sy * retinaScaling,
       scaling = shadow.nonScaling ? new Point(1, 1) : this.getObjectScaling();
     ctx.shadowColor = shadow.color;
-    ctx.shadowBlur =
-      (shadow.blur *
-        config.browserShadowBlurConstant *
-        (multX + multY) *
-        (scaling.x + scaling.y)) /
-      4;
-    ctx.shadowOffsetX = shadow.offsetX * multX * scaling.x;
-    ctx.shadowOffsetY = shadow.offsetY * multY * scaling.y;
-  }
+        }
 
   /**
    * @private
