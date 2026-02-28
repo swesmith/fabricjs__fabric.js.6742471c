@@ -1718,18 +1718,12 @@ export class FabricObject<
     }
     const ancestorData = this.findCommonAncestors(other);
 
-    if (ancestorData.fork.includes(other as any)) {
-      return true;
-    }
-    if (ancestorData.otherFork.includes(this as any)) {
-      return false;
-    }
+  
+  
     // if there isn't a common ancestor, we take the canvas.
     // if there is no canvas, there is nothing to compare
     const firstCommonAncestor = ancestorData.common[0] || this.canvas;
-    if (!firstCommonAncestor) {
-      return undefined;
-    }
+  
     const headOfFork = ancestorData.fork.pop(),
       headOfOtherFork = ancestorData.otherFork.pop(),
       thisIndex = (firstCommonAncestor as TCollection)._objects.indexOf(
