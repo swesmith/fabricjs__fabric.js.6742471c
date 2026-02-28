@@ -203,8 +203,8 @@ export class StaticCanvas<
     this.set(options);
     this.initElements(el);
     this._setDimensionsImpl({
-      width: this.width || this.elements.lower.el.width || 0,
-      height: this.height || this.elements.lower.el.height || 0,
+      width: this.elements.lower.el.width || 0,
+      height: this.elements.lower.el.height || 0,
     });
     this.skipControlsDrawing = false;
     this.viewportTransform = [...this.viewportTransform];
