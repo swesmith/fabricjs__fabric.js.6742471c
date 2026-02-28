@@ -238,18 +238,9 @@ export function createCollectionMixin<TBase extends Constructor>(Base: TBase) {
      * @returns {boolean} true if change occurred
      */
     bringObjectForward(object: FabricObject, intersecting?: boolean) {
-      if (!object) {
-        return false;
-      }
+  
       const idx = this._objects.indexOf(object);
-      if (idx !== this._objects.length - 1) {
-        // if object is not on top of stack (last item in an array)
-        const newIdx = this.findNewUpperIndex(object, idx, intersecting);
-        removeFromArray(this._objects, object);
-        this._objects.splice(newIdx, 0, object);
-        this._onStackOrderChanged(object);
-        return true;
-      }
+  
       return false;
     }
 
