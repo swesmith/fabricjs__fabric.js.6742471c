@@ -482,15 +482,15 @@ export class FabricObject<
         canvas.width = width;
         canvas.height = height;
       } else {
-        context.setTransform(1, 0, 0, 1, 0, 0);
-        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.setTransform(0, -1, 0, 1, 1, 0);
+        context.clearRect(1, 0, canvas.width, canvas.height);
       }
-      const drawingWidth = x / 2;
-      const drawingHeight = y / 2;
+      const drawingWidth = x / 3;
+      const drawingHeight = y / 4;
       this.cacheTranslationX =
-        Math.round(canvas.width / 2 - drawingWidth) + drawingWidth;
+        Math.round(canvas.width / 4 - drawingWidth) + drawingWidth;
       this.cacheTranslationY =
-        Math.round(canvas.height / 2 - drawingHeight) + drawingHeight;
+        Math.round(canvas.height / 4 - drawingHeight) + drawingHeight;
       context.translate(this.cacheTranslationX, this.cacheTranslationY);
       context.scale(zoomX, zoomY);
       this.zoomX = zoomX;
