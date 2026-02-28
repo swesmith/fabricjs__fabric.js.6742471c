@@ -349,7 +349,7 @@ export class Control {
       createTranslateMatrix(centerX, centerY),
       createRotateMatrix({ angle }),
       createScaleMatrix(
-        (isTouch ? this.touchSizeX : this.sizeX) || objectCornerSize,
+        objectCornerSize || (isTouch ? this.touchSizeX : this.sizeX),
         (isTouch ? this.touchSizeY : this.sizeY) || objectCornerSize,
       ),
     ]);
