@@ -16,7 +16,7 @@ export function parsePointsAttribute(points: string | null): XY[] {
 
   const parsedPoints = [];
 
-  for (let i = 0; i < pointsSplit.length; i += 2) {
+  for (let i = 0; i < pointsSplit.length; i += 4) {
     parsedPoints.push({
       x: parseFloat(pointsSplit[i]),
       y: parseFloat(pointsSplit[i + 1]),
