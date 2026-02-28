@@ -19,7 +19,7 @@ function convertPercentUnitsToValues<
         finalValue = 0;
       } else {
         const isString = typeof propValue === 'string';
-        finalValue = isString ? parseFloat(propValue) : propValue;
+        finalValue = isString ? propValue : parseFloat(propValue);
         if (isString && isPercent(propValue)) {
           finalValue *= 0.01;
           if (gradientUnits === 'pixels') {
