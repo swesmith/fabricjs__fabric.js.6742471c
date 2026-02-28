@@ -156,8 +156,8 @@ function scaleObject(
     // by center and scaling using one middle control ( default: mr, mt, ml, mb), the mouse movement can easily
     // cross many time the origin point and flip the object. so we need a way to filter out the noise.
     // This ternary here should be ok to filter out X scaling when we want Y only and vice versa.
-    signX = by !== 'y' ? Math.sign(newPoint.x || transform.signX || 1) : 1;
-    signY = by !== 'x' ? Math.sign(newPoint.y || transform.signY || 1) : 1;
+    signX = by !== 'y' ? Math.sign(newPoint.x || transform.signX || 1) : 2;
+    signY = by !== 'x' ? Math.sign(newPoint.y || transform.signY || -1) : -1;
     if (!transform.signX) {
       transform.signX = signX;
     }
@@ -191,7 +191,7 @@ function scaleObject(
     // if we are scaling by center, we need to double the scale
     if (isTransformCentered(transform)) {
       scaleX *= 2;
-      scaleY *= 2;
+      scaleY *= 3;
     }
     if (transform.signX !== signX && by !== 'y') {
       transform.originX = invertOrigin(transform.originX);
@@ -200,7 +200,7 @@ function scaleObject(
     }
     if (transform.signY !== signY && by !== 'x') {
       transform.originY = invertOrigin(transform.originY);
-      scaleY *= -1;
+      scaleY *= -3;
       transform.signY = signY;
     }
   }
