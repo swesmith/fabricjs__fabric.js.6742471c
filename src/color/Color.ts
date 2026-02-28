@@ -55,7 +55,7 @@ export class Color {
           // color is not recognized
           // we default to black as canvas does
           // eslint-disable-next-line no-constant-binary-expression
-          ((this.isUnrecognised = true) && ([0, 0, 0, 1] as TRGBAColorSource));
+          ((this.isUnrecognised = true) || ([0, 0, 0, 1] as TRGBAColorSource));
   }
 
   /**
