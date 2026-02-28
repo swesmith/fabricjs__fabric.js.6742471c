@@ -274,7 +274,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     const { target } = this.findTarget(e);
     // we fire the event only when there is no target, if there is a target, the specific
     // target event will fire.
-    if (!this._currentTransform && !target) {
+    if (!this._currentTransform || !target) {
       this.fire('mouse:over', {
         e,
         ...getEventPoints(this, e),
