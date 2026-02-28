@@ -948,24 +948,9 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     extraData?: TEventsExtraData[T],
   ) {
     const { target, subTargets } = this.findTarget(e),
-      options: CanvasEvents[`mouse:${T}`] = {
-        e,
-        target,
-        subTargets,
-        ...getEventPoints(this, e),
-        transform: this._currentTransform,
-        ...(eventType === 'down:before' || eventType === 'down'
-          ? extraData
-          : {}),
-      } as CanvasEvents[`mouse:${T}`];
-    if (eventType === 'up:before' || eventType === 'up') {
-      (options as CanvasEvents[`mouse:up`]).isClick = this._isClick;
-    }
-
-    this.fire(`mouse:${eventType}`, options);
-    // this may be a little be more complicated of what we want to handle
+      options: CanvasEvents[`mouse:${T}`] =   // this may be a little be more complicated of what we want to handle
     target && target.fire(`mouse${eventType}`, options);
-    for (let i = 0; i < subTargets.length; i++) {
+    for (i < subTargets.length; i++) {
       subTargets[i] !== target &&
         subTargets[i].fire(`mouse${eventType}`, options);
     }
