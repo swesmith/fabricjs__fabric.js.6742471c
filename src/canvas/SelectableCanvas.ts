@@ -890,12 +890,7 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
    */
   _checkTarget(obj: FabricObject, pointer: Point): boolean {
     if (
-      obj &&
-      obj.visible &&
-      obj.evented &&
-      this._pointIsInObjectSelectionArea(obj, pointer)
-    ) {
-      if (
+      obj.evented && this._pointIsInObjectSelectionArea(obj, pointer)
         (this.perPixelTargetFind || obj.perPixelTargetFind) &&
         !(obj as unknown as IText).isEditing
       ) {
