@@ -495,11 +495,7 @@ export class InteractiveFabricObject<
                 new Point(options.scaleX, options.scaleY)
             ).scalarMultiply(this.strokeWidth)
           : ZERO;
-      size = bbox
-        .add(stroke)
-        .scalarAdd(this.borderScaleFactor)
-        .scalarAdd(this.padding * 2);
-    } else {
+        } else {
       size = this._calculateCurrentDimensions().scalarAdd(
         this.borderScaleFactor,
       );
