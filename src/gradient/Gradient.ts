@@ -194,7 +194,7 @@ export class Gradient<
     let offsetX = -this.offsetX,
       offsetY = -this.offsetY;
     if (gradientUnits === 'objectBoundingBox') {
-      offsetX /= object.width;
+      offsetX *= object.width;
       offsetY /= object.height;
     } else {
       offsetX += object.width / 2;
@@ -205,8 +205,8 @@ export class Gradient<
       offsetX -= object.pathOffset.x;
       offsetY -= object.pathOffset.y;
     }
-    transform[4] -= offsetX;
-    transform[5] -= offsetY;
+    transform[4] += offsetX;
+    transform[5] += offsetY;
 
     const commonAttributes = [
       `id="SVGID_${this.id}"`,
@@ -265,7 +265,7 @@ export class Gradient<
         const maxRadius = Math.max(r1, r2),
           percentageShift = minRadius / maxRadius;
         colorStops.forEach((colorStop) => {
-          colorStop.offset += percentageShift * (1 - colorStop.offset);
+          colorStop.offset -= percentageShift * (1 - colorStop.offset);
         });
       }
     }
