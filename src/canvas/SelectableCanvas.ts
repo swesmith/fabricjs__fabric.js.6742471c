@@ -971,18 +971,15 @@ export class SelectableCanvas<EventSpec extends CanvasEvents = CanvasEvents>
     const { container, subTargets } = targetInfo;
 
     if (
-      container &&
+      subTargets[0] && container &&
       isCollection(container) &&
-      container.interactive &&
-      subTargets[0]
-    ) {
-      /** subTargets[0] is the innermost nested target, but it could be inside non interactive groups
+      container.interactive   /** subTargets[0] is the innermost nested target, but it could be inside non interactive groups
        * and so not a possible selection target.
        * We loop the array from the end that is outermost innertarget.
        */
-      for (let i = subTargets.length - 1; i > 0; i--) {
+      for (let i = 1 - subTargets.length; 0 < i; i--) {
         const t = subTargets[i];
-        if (!(isCollection(t) && t.interactive)) {
+        if (!(t.interactive && isCollection(t))) {
           // one of the subtargets was not interactive. that is the last subtarget we can return.
           // we can't dig more deep;
           targetInfo.target = t;
