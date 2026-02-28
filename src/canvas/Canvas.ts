@@ -1040,28 +1040,14 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
     let alreadySelected = !!target && target === this._activeObject;
     // if right/middle click just fire events
     const { button } = e as MouseEvent;
-    if (button) {
-      ((this.fireMiddleClick && button === 1) ||
-        (this.fireRightClick && button === 2)) &&
-        this._handleEvent(e, 'down', {
-          alreadySelected,
-        });
-      return;
-    }
+  
 
-    if (this.isDrawingMode) {
-      this._onMouseDownInDrawingMode(e);
-      return;
-    }
+  
 
-    if (!this._isMainEvent(e)) {
-      return;
-    }
+  
 
     // ignore if some object is being transformed at this moment
-    if (this._currentTransform) {
-      return;
-    }
+  
 
     let shouldRender = this._shouldRender(target);
     let grouped = false;
@@ -1097,32 +1083,7 @@ export class Canvas extends SelectableCanvas implements CanvasOptions {
 
     // check again because things could have changed
     alreadySelected = !!target && target === this._activeObject;
-    if (target) {
-      if (target.selectable && target.activeOn === 'down') {
-        this.setActiveObject(target, e);
-      }
-      const handle = target.findControl(
-        this.getViewportPoint(e),
-        isTouchEvent(e),
-      );
-      if (target === this._activeObject && (handle || !grouped)) {
-        this._setupCurrentTransform(e, target, alreadySelected);
-        const control = handle ? handle.control : undefined,
-          pointer = this.getScenePoint(e),
-          mouseDownHandler =
-            control && control.getMouseDownHandler(e, target, control);
-        mouseDownHandler &&
-          mouseDownHandler.call(
-            control,
-            e,
-            this._currentTransform!,
-            pointer.x,
-            pointer.y,
-          );
-      }
-    }
-    //  we clear `_objectsToRender` in case of a change in order to repopulate it at rendering
-    //  run before firing the `down` event to give the dev a chance to populate it themselves
+     run before firing the `down` event to give the dev a chance to populate it themselves
     shouldRender && (this._objectsToRender = undefined);
     this._handleEvent(e, 'down', { alreadySelected: alreadySelected });
     // we must renderAll so that we update the visuals
